@@ -3,68 +3,33 @@ import { siteConfig } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.urls.siteUrl;
+  const lastModified = new Date();
 
-  return [
+  const routes: Array<{
+    path: string;
+    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+    priority: number;
+  }> = [
+    { path: "", changeFrequency: "weekly", priority: 1.0 },
+    { path: "/plans-and-pricing", changeFrequency: "daily", priority: 0.95 },
+    { path: "/facilities", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/kuravankonam-study-cabins", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/areas/kowdiar-pattom-plamood-ambalamukku", changeFrequency: "monthly", priority: 0.85 },
+    { path: "/exams/upsc-kas-study-hall-trivandrum", changeFrequency: "monthly", priority: 0.85 },
+    { path: "/exams/neet-pg-kpsc-ca-reading-room", changeFrequency: "monthly", priority: 0.85 },
+    { path: "/reviews", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/guides", changeFrequency: "monthly", priority: 0.8 },
     {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/#about`,
-      lastModified: new Date(),
+      path: "/guides/public-libraries-vs-paid-reading-rooms-trivandrum",
       changeFrequency: "monthly",
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#cabin-experience`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/#the-space`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#facilities`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#how-to-book`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/#pricing`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/#location`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/#franchise`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/#faq`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
     },
   ];
-}
 
+  return routes.map((route) => ({
+    url: `${baseUrl}${route.path}`,
+    lastModified,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+  }));
+}

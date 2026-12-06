@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Maximize2, X, Eye, Sparkles, MapPin, Camera } from "lucide-react";
+import { Maximize2, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export interface GalleryItem {
@@ -10,8 +10,7 @@ export interface GalleryItem {
   src: string;
   title: string;
   category: "Study Hall" | "Cabins" | "Amenities" | "Location";
-  badge: string;
-  description: string;
+  caption: string;
   specs: string[];
 }
 
@@ -19,70 +18,58 @@ export const REAL_INTERIOR_PHOTOS: GalleryItem[] = [
   {
     id: "study-hall-aisle",
     src: "/gallery/resilience-study-hall-aisle.jpg",
-    title: "Central Study Hall & Aisle",
+    title: "Central Study Hall",
     category: "Study Hall",
-    badge: "129 Desks · Kuravankonam Flagship",
-    description:
-      "Symmetrical layout of individual study cabins (numbered 12 to 33) featuring high acoustic isolation partitions, ergonomic mesh task chairs, ceiling fans, continuous split AC cooling, and glare-free overhead LED lighting.",
-    specs: ["129 Total Cabins", "Split AC Cooling", "Glare-Free Lighting", "Ergonomic Mesh Chairs"],
+    caption: "129 numbered cabins with split AC, ceiling fans, and mesh chairs.",
+    specs: ["129 Cabins", "Split AC", "LED Lighting"],
   },
   {
     id: "cabin-storage-locker",
     src: "/gallery/resilience-cabin-storage-locker.jpg",
-    title: "Personal Overhead Locker & Desk Anatomy",
+    title: "Overhead Locker & Desk",
     category: "Cabins",
-    badge: "Lockable Storage · 4000K LED",
-    description:
-      "Every cabin features an upper dual-shelf lockable overhead storage cabinet to securely store books and study notes, an intermediate book shelf, integrated 4000K warm-white LED task lighting, and a wide anti-glare desktop.",
-    specs: ["Dual-Shelf Overhead Locker", "4000K Warm LED Bar", "Integrated Book Ledge", "Dual Power Sockets"],
+    caption: "Lockable dual-shelf locker, book ledge, 4000K LED bar, and socket.",
+    specs: ["Lockable Storage", "4000K LED", "Power Socket"],
   },
   {
     id: "cabins-side-perspective",
     src: "/gallery/resilience-cabins-side-perspective.jpg",
-    title: "Acoustic Partition Wings & Task Lighting",
+    title: "Acoustic Privacy Wings",
     category: "Cabins",
-    badge: "Zero Peripheral Distraction",
-    description:
-      "High-density matte wood-grain acoustic privacy wings engineered to block peripheral vision, maintain silence, and support marathon 12-hour study sessions for UPSC, NEET, and competitive exam rank-seekers.",
-    specs: ["High Acoustic Wings", "Ergonomic Desk Height", "Numbered Cabin Grid", "CCTV Monitored Zone"],
+    caption: "Side partitions block peripheral movement during long study runs.",
+    specs: ["Acoustic Wings", "Numbered Grid", "CCTV"],
   },
   {
     id: "exterior-signboard",
     src: "/gallery/resilience-exterior-signboard.jpg",
-    title: "Market Road Flagship Signage",
+    title: "Market Road Entrance",
     category: "Location",
-    badge: "TC 24/1816-4 · Kowdiar P.O. 695003",
-    description:
-      "Official Resilience Reading Room backlit rooftop landmark signage overlooking Market Road in Kuravankonam, situated steps from Fortune IAS Academy and directly opposite Blinkit in the Kowdiar P.O. postal zone.",
-    specs: ["Opposite Blinkit", "Near Fortune IAS", "Market Road Access", "2-Wheeler Parking"],
+    caption: "TC 24/1816-4, Market Road entrance (~320m from Kuravankonam Junction, Kowdiar 695003).",
+    specs: ["Market Road", "PIN 695003", "2-Wheeler Parking"],
   },
   {
     id: "ro-water-purifier",
     src: "/gallery/resilience-ro-water-purifier.jpg",
-    title: "RO Drinking Water Station & Hygiene Corridor",
+    title: "RO Water & Washrooms",
     category: "Amenities",
-    badge: "Multi-Stage Filtered · Sanitized Hall",
-    description:
-      "Clean, tiled service corridor featuring a wall-mounted multi-stage RO purified drinking water station and direct access to hygienic, ventilated washrooms equipped with exhaust fans.",
-    specs: ["RO Purified Drinking Water", "Ventilated Washrooms", "Sanitized Floorway", "Daily Housekeeping"],
+    caption: "Filtered RO drinking water and exhaust-ventilated washrooms.",
+    specs: ["RO Water", "Exhaust Fans", "Daily Cleaning"],
   },
   {
     id: "printing-scanning-station",
     src: "/gallery/resilience-printing-scanning-station.jpg",
-    title: "On-Premise Printing & Scanning Hub",
+    title: "Print & Scan Hub",
     category: "Amenities",
-    badge: "Konica Minolta bizhub 195",
-    description:
-      "Heavy-duty commercial Konica Minolta bizhub 195 digital multi-function printing, photocopying, and scanning utility ready for immediate test paper printouts, syllabus copies, and mock exam materials.",
-    specs: ["High-Speed Printing", "A4 / Legal Scanning", "Photocopying Utility", "Mock Exam Ready"],
+    caption: "Konica Minolta bizhub 195 self-service print station from ₹0.85/pg.",
+    specs: ["QR Self-Print", "From ₹0.85/pg", "Copy & Scan"],
   },
 ];
+
+const CATEGORIES = ["All", "Study Hall", "Cabins", "Amenities", "Location"] as const;
 
 export default function TheSpaceGallery() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
-
-  const categories = ["All", "Study Hall", "Cabins", "Amenities", "Location"];
 
   const filteredItems =
     activeCategory === "All"
@@ -90,144 +77,121 @@ export default function TheSpaceGallery() {
       : REAL_INTERIOR_PHOTOS.filter((item) => item.category === activeCategory);
 
   return (
-    <section id="gallery" className="relative bg-[#050505] py-20 sm:py-28 border-t border-white/[0.08]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-wider text-emerald-400">
-              On-Premise Architectural Record
-            </span>
-            <h2 className="mt-2 text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white/95">
-              Inside Resilience Reading Room
-            </h2>
-            <p className="mt-2.5 text-xs sm:text-sm text-white/60 max-w-2xl leading-relaxed">
-              Photographed on-site at Market Road, Kuravankonam. 129 air-conditioned cabins,
-              individual lockable overhead storage, 4000K warm LED lighting, RO water station, and Konica Minolta printing hub.
-            </p>
-          </div>
-
-          {/* Understated Segmented Tabs */}
-          <div className="flex items-center gap-1 border border-white/[0.08] bg-[#0c0d10] p-1 rounded-lg shrink-0">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
-                  activeCategory === cat
-                    ? "bg-white/[0.12] text-white"
-                    : "text-white/50 hover:text-white/80"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+    <section
+      id="gallery"
+      className="scroll-mt-16 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 border-t border-white/[0.08]"
+    >
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span className="text-xs font-medium text-white/50">The Space</span>
+          <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white/95">
+            Inside Resilience
+          </h2>
+          <p className="mt-1 text-xs sm:text-sm text-white/60">
+            On-site photos from Market Road, Kuravankonam.
+          </p>
         </div>
 
-        {/* 6-Photo Masonry / Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item, idx) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: idx * 0.05 }}
-              onClick={() => setSelectedImage(item)}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#0c0d10] transition-colors hover:border-white/20 cursor-pointer"
+        <div className="flex flex-wrap items-center gap-1 rounded-lg border border-white/[0.08] bg-[#111318] p-1 w-fit">
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActiveCategory(cat)}
+              className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                activeCategory === cat
+                  ? "bg-white/[0.12] text-white"
+                  : "text-white/50 hover:text-white/80"
+              }`}
             >
-              {/* Clean Image Frame with No Slop Badges */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
-                <Image
-                  src={item.src}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover object-center transition-opacity duration-300 group-hover:opacity-90"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-                {/* Enlarge Icon Hover */}
-                <div className="absolute top-3 right-3 rounded-md bg-black/60 border border-white/[0.1] p-1.5 text-white/80 opacity-0 transition-opacity group-hover:opacity-100 backdrop-blur-sm">
-                  <Maximize2 className="h-3.5 w-3.5" />
-                </div>
-              </div>
-
-              {/* Caption & Specs */}
-              <div className="p-5 flex flex-col justify-between flex-1">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400">
-                      {item.category}
-                    </span>
-                    <span className="text-[11px] font-mono text-white/40">
-                      {item.specs[0]}
-                    </span>
-                  </div>
-                  <h3 className="mt-1 text-sm sm:text-base font-semibold text-white/90 group-hover:text-white transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-white/60 line-clamp-2">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] text-white/50">
-                  <span className="font-mono">
-                    {item.specs.slice(1, 3).join(" · ")}
-                  </span>
-                  <span className="text-white/40 group-hover:text-white/80 transition-colors flex items-center gap-1 font-mono">
-                    Inspect ↗
-                  </span>
-                </div>
-              </div>
-            </motion.div>
+              {cat}
+            </button>
           ))}
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {filteredItems.map((item, idx) => (
+          <motion.button
+            key={item.id}
+            type="button"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.3, delay: idx * 0.04 }}
+            onClick={() => setSelectedImage(item)}
+            className="group text-left flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#111318] hover:border-white/20 transition-colors"
+          >
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <Image
+                src={item.src}
+                alt={item.title}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover object-center transition-opacity duration-200 group-hover:opacity-90"
+              />
+              <div className="absolute top-3 right-3 rounded-md bg-black/60 border border-white/[0.1] p-1.5 text-white/80 opacity-0 group-hover:opacity-100 transition-opacity">
+                <Maximize2 className="h-3.5 w-3.5" />
+              </div>
+            </div>
+
+            <div className="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span className="text-[11px] font-mono text-emerald-400">
+                  {item.category}
+                </span>
+                <h3 className="mt-0.5 text-sm font-semibold text-white/95">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-xs text-white/60 leading-relaxed">
+                  {item.caption}
+                </p>
+              </div>
+            </div>
+          </motion.button>
+        ))}
+      </div>
+
       <AnimatePresence>
         {selectedImage && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-8 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-8 backdrop-blur-sm"
             onClick={() => setSelectedImage(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedImage.title}
           >
             <motion.div
               initial={{ scale: 0.97, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.97, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="relative max-w-4xl w-full overflow-hidden rounded-xl border border-white/[0.12] bg-[#0c0d10] shadow-2xl"
+              transition={{ duration: 0.18 }}
+              className="relative max-w-3xl w-full overflow-hidden rounded-xl border border-white/[0.12] bg-[#111318]"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Modal Header */}
-              <div className="flex items-center justify-between border-b border-white/[0.08] p-5 sm:p-6">
+              <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
                 <div>
-                  <span className="text-xs font-mono uppercase tracking-widest text-emerald-400">
-                    {selectedImage.category} · Spec Sheet
+                  <span className="text-[11px] font-mono text-emerald-400">
+                    {selectedImage.category}
                   </span>
-                  <h3 className="mt-1 text-base sm:text-xl font-semibold text-white/95">
+                  <h3 className="text-base font-semibold text-white/95">
                     {selectedImage.title}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedImage(null)}
-                  className="rounded-lg border border-white/[0.1] bg-white/[0.05] p-2 text-white/80 hover:bg-white/[0.1] transition-colors"
-                  aria-label="Close photo preview"
+                  className="rounded-lg border border-white/[0.1] bg-white/[0.05] p-1.5 text-white/80 hover:bg-white/[0.1]"
+                  aria-label="Close photo"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              {/* Modal Image View */}
-              <div className="relative h-[50vh] sm:h-[60vh] w-full bg-black/80 flex items-center justify-center p-2">
+              <div className="relative h-[50vh] sm:h-[58vh] w-full bg-black/80">
                 <Image
                   src={selectedImage.src}
                   alt={selectedImage.title}
@@ -236,16 +200,13 @@ export default function TheSpaceGallery() {
                 />
               </div>
 
-              {/* Modal Footer */}
-              <div className="border-t border-white/[0.08] bg-[#08080a] p-5 sm:p-6">
-                <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
-                  {selectedImage.description}
-                </p>
-                <div className="mt-3 pt-3 border-t border-white/[0.06] flex flex-wrap items-center gap-2 text-xs font-mono text-white/50">
+              <div className="border-t border-white/[0.08] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p className="text-xs text-white/70">{selectedImage.caption}</p>
+                <div className="flex flex-wrap gap-1.5 shrink-0">
                   {selectedImage.specs.map((sp) => (
                     <span
                       key={sp}
-                      className="rounded border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] text-white/70"
+                      className="rounded border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[11px] font-mono text-white/70"
                     >
                       {sp}
                     </span>

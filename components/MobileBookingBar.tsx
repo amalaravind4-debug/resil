@@ -43,7 +43,7 @@ export const MobileBookingBar: React.FC = () => {
           className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-emerald-600/20 text-emerald-300 font-medium text-xs hover:bg-emerald-600/30 transition-colors border border-emerald-500/30"
         >
           <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
-          <span>WhatsApp Desk</span>
+          <span>WhatsApp</span>
         </a>
 
         <a
@@ -52,7 +52,7 @@ export const MobileBookingBar: React.FC = () => {
           rel="noopener noreferrer"
           className="flex-[1.4] inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors shadow-sm"
         >
-          <span>Book a Seat</span>
+          <span>Book Seat</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </a>
       </div>

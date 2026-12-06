@@ -1,0 +1,185 @@
+import { siteConfig, type FAQItem, type PricingPlan } from "@/lib/site-config";
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+export function buildOrganizationSchemaNode(
+  plans: PricingPlan[] = siteConfig.pricing,
+  includeAggregateRating = false
+) {
+  const { siteUrl, bookMyCabin, google, whatsapp } = siteConfig.urls;
+
+  const node: Record<string, unknown> = {
+    "@type": ["Library", "LocalBusiness", "EducationalOrganization"],
+    "@id": `${siteUrl}/#organization`,
+    name: siteConfig.brand.name,
+    legalName: siteConfig.brand.legalName,
+    alternateName: [
+      "Resilience Reading Room Kuravankonam",
+      "Resilience Study Hall Kowdiar",
+      "Resilience Reading Room Thiruvananthapuram",
+    ],
+    description:
+      "India's first AI integrated reading room at Market Road, Kuravankonam, Kowdiar, Thiruvananthapuram, Kerala (695003). Deliberately sized within a 50–150 seat range (~130 cabins) on an above-ground floor to curb repeated walk-outs, with spacious cabins allowing members to lean back and nap in back-and-spine ergonomic chairs (without headrests), 24/7 access, 13h AC, Bookie AI (BMC), Bookiementor (TES), and live BookMyCabin booking.",
+    url: siteUrl,
+    mainEntityOfPage: siteUrl,
+    logo: `${siteUrl}/images/resilience-logo.png`,
+    image: [
+      `${siteUrl}/gallery/resilience-study-hall-aisle.jpg`,
+      `${siteUrl}/gallery/resilience-cabin-storage-locker.jpg`,
+      `${siteUrl}/gallery/resilience-exterior-signboard.jpg`,
+    ],
+    telephone: siteConfig.location.phone,
+    email: siteConfig.location.email,
+    priceRange: "₹800 - ₹1,800/month",
+    currenciesAccepted: "INR",
+    paymentAccepted: "UPI, Bank Transfer, Online via BookMyCabin",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: siteConfig.location.streetAddress,
+      addressLocality: `${siteConfig.location.locality}, ${siteConfig.location.postalZone}`,
+      addressRegion: siteConfig.location.state,
+      postalCode: siteConfig.location.postalCode,
+      addressCountry: siteConfig.location.country,
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: siteConfig.location.coordinates.latitude,
+      longitude: siteConfig.location.coordinates.longitude,
+    },
+    hasMap: google.businessProfileUrl,
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "00:00",
+        closes: "23:59",
+      },
+    ],
+    sameAs: [
+      bookMyCabin.branchUrl,
+      google.businessProfileUrl,
+      whatsapp.chatUrl,
+    ],
+    areaServed: siteConfig.location.feederLocalities.map((loc) => ({
+      "@type": "AdministrativeArea",
+      name: `${loc}, Thiruvananthapuram, Kerala`,
+    })),
+    amenityFeature: siteConfig.attributes.map((attr) => ({
+      "@type": "LocationFeatureSpecification",
+      name: attr,
+      value: true,
+    })),
+    knowsAbout: [
+      "UPSC Civil Services exam preparation study environment",
+      "Kerala Administrative Service (KAS) study cabins",
+      "NEET-PG, FMGE, KPSC, CA and GATE self-study workspace",
+      "Remote work quiet desk setup in Kuravankonam Kowdiar",
+      "Ergonomic spine-focused study seating with recline spacing",
+      "Distraction-free 50-150 seat reading room capacity design",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Resilience Reading Room Plans (BookMyCabin Synced)",
+      itemListElement: plans.map((plan) => ({
+        "@type": "Offer",
+        name: plan.name,
+        description: `${plan.highlight} · ${plan.billing}`,
+        price: String(plan.price),
+        priceCurrency: "INR",
+        url: bookMyCabin.branchUrl,
+        availability: "https://schema.org/InStock",
+      })),
+    },
+  };
+
+  if (includeAggregateRating) {
+    node.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: siteConfig.location.telemetry.rating,
+      reviewCount: String(siteConfig.location.telemetry.reviewCount),
+      bestRating: "5",
+      worstRating: "1",
+    };
+  }
+
+  return node;
+}
+
+export function buildWebsiteNode() {
+  const { siteUrl } = siteConfig.urls;
+  return {
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    url: siteUrl,
+    name: siteConfig.brand.name,
+    publisher: { "@id": `${siteUrl}/#organization` },
+  };
+}
+
+export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
+  const { siteUrl } = siteConfig.urls;
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.path.startsWith("http") ? item.path : `${siteUrl}${item.path}`,
+    })),
+  };
+}
+
+export function buildFaqSchema(faqs: FAQItem[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
+export function buildPageGraph({
+  plans = siteConfig.pricing,
+  includeAggregateRating = false,
+  breadcrumbs,
+  faqs,
+}: {
+  plans?: PricingPlan[];
+  includeAggregateRating?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  faqs?: FAQItem[];
+}) {
+  const graph: Record<string, unknown>[] = [
+    buildOrganizationSchemaNode(plans, includeAggregateRating),
+    buildWebsiteNode(),
+  ];
+
+  if (breadcrumbs && breadcrumbs.length > 0) {
+    graph.push(buildBreadcrumbSchema(breadcrumbs));
+  }
+
+  if (faqs && faqs.length > 0) {
+    graph.push(buildFaqSchema(faqs));
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
+  };
+}

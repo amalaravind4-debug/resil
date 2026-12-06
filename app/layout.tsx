@@ -1,24 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
+const manrope = localFont({
+  src: "./fonts/manrope-latin.woff2",
   variable: "--font-manrope",
+  weight: "400 700",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#090a0d",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -27,30 +20,27 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.urls.siteUrl),
   title: {
-    default: "Resilience Reading Room | 24/7 AC Study Cabins in Kuravankonam, Kowdiar, Trivandrum",
+    default: "Resilience Reading Room | 24/7 AC Study Cabins in Kuravankonam, Kowdiar",
     template: "%s | Resilience Reading Room",
   },
   description:
-    "24/7 quiet study space in Kuravankonam, Kowdiar, Thiruvananthapuram (PIN: 695003). 129 private cabins, live BookMyCabin seat map, 13 hours daily AC (8:30 AM to 9:30 PM), and optical fiber Wi-Fi from ₹800/month.",
+    "India's first AI integrated reading room at Market Road, Kuravankonam, Kowdiar, Thiruvananthapuram (695003). Capped within a distraction-free 50–150 seat standard (~130 cabins), 24/7 open, 13h daily AC, Bookie AI (BMC), Bookiementor (TES), QR print from ₹0.85/pg, and live BookMyCabin booking from ₹800/mo.",
   keywords: [
     "Resilience Reading Room",
-    "Resilience Reading Room Kuravankonam",
-    "reading room in Kuravankonam",
-    "reading room in Kowdiar",
-    "reading room in Trivandrum",
-    "24 hour reading room in Thiruvananthapuram",
+    "reading room Kuravankonam",
+    "reading room Kowdiar",
+    "reading room Thiruvananthapuram",
     "24/7 AC study space Trivandrum",
-    "study cabin Kuravankonam",
-    "reading library near Fortune IAS Academy",
-    "reading room Pattom",
-    "reading room Plammoodu",
-    "reading room Kesavadasapuram",
-    "reading room Ambalamukku",
-    "reading room Nanthankode",
-    "study center Kowdiar 695003",
+    "Why just 130 cabins",
+    "50-150 seats reading room Trivandrum",
+    "ergonomic study chair back spine recline reading room",
+    "above ground floor reading room Kuravankonam",
     "UPSC reading room Trivandrum",
-    "NEET study space Thiruvananthapuram",
+    "NEET PG study hall Kuravankonam",
+    "Kerala PSC reading room Kowdiar",
     "BookMyCabin Resilience",
+    "AI integrated reading room India",
+    "Bookie AI Bookiementor",
   ],
   authors: [{ name: "Resilience Reading Room" }],
   creator: "Resilience Reading Room",
@@ -66,31 +56,31 @@ export const metadata: Metadata = {
   other: {
     "geo.region": "IN-KL",
     "geo.placename": "Kuravankonam, Kowdiar, Thiruvananthapuram",
-    "geo.position": "8.5231;76.9536",
-    ICBM: "8.5231, 76.9536",
+    "geo.position": "8.525861;76.954972",
+    ICBM: "8.525861, 76.954972",
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: siteConfig.urls.siteUrl,
-    title: "Resilience Reading Room | Focus. Discipline. Success.",
+    title: "Resilience Reading Room | 24/7 Study Cabins in Kuravankonam",
     description:
-      "24/7 quiet study space in Kuravankonam, Kowdiar, Thiruvananthapuram. 129 dedicated cabins with live seat availability on BookMyCabin.",
+      "129 private study cabins in Kuravankonam, Kowdiar (695003). Open 24/7 with 13h daily AC and live BookMyCabin booking.",
     siteName: "Resilience Reading Room",
     images: [
       {
         url: "/resil-animation/ezgif-frame-001.jpg",
         width: 1080,
         height: 1920,
-        alt: "Resilience Reading Room ergonomic study cabin workstation in Kuravankonam",
+        alt: "Resilience Reading Room study cabin in Kuravankonam",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Resilience Reading Room | 24/7 Study Space in Kuravankonam, Trivandrum",
+    title: "Resilience Reading Room | 24/7 Study Space in Kuravankonam",
     description:
-      "129 dedicated study cabins, 13-hour continuous AC (8:30 AM – 9:30 PM), low-latency fiber Wi-Fi, and live seat reservation via BookMyCabin from ₹800/month.",
+      "129 private study cabins, 13h daily AC (8:30 AM – 9:30 PM), fiber Wi-Fi, and live booking on BookMyCabin from ₹800/mo.",
     images: ["/resil-animation/ezgif-frame-001.jpg"],
   },
   icons: {
@@ -103,103 +93,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": ["Library", "LocalBusiness", "EducationalOrganization"],
-        "@id": `${siteConfig.urls.siteUrl}/#organization`,
-        name: siteConfig.brand.name,
-        legalName: siteConfig.brand.legalName,
-        alternateName: [
-          "Resilience Reading Room Kuravankonam",
-          "Resilience Study Space Kowdiar",
-        ],
-        description: siteConfig.brand.subtagline,
-        url: siteConfig.urls.siteUrl,
-        logo: `${siteConfig.urls.siteUrl}/resil-animation/ezgif-frame-001.jpg`,
-        image: `${siteConfig.urls.siteUrl}/resil-animation/ezgif-frame-001.jpg`,
-        telephone: siteConfig.location.phone,
-        email: siteConfig.location.email,
-        priceRange: "₹800 - ₹1,800/month",
-        currenciesAccepted: "INR",
-        paymentAccepted: "UPI, Credit Card, Net Banking via BookMyCabin, Cash",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: siteConfig.location.streetAddress,
-          addressLocality: siteConfig.location.locality,
-          addressRegion: siteConfig.location.state,
-          postalCode: siteConfig.location.postalCode, // 695003 strictly
-          addressCountry: siteConfig.location.country,
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: siteConfig.location.coordinates.latitude,
-          longitude: siteConfig.location.coordinates.longitude,
-        },
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-              "Sunday",
-            ],
-            opens: "00:00",
-            closes: "23:59",
-          },
-        ],
-        hasMap: siteConfig.urls.google.businessProfileUrl,
-        sameAs: [
-          siteConfig.urls.bookMyCabin.branchUrl,
-          siteConfig.urls.google.businessProfileUrl,
-          siteConfig.urls.whatsapp.chatUrl,
-        ],
-        areaServed: siteConfig.location.feederLocalities.map((loc) => ({
-          "@type": "AdministrativeArea",
-          name: `${loc}, Thiruvananthapuram`,
-        })),
-        amenityFeature: siteConfig.attributes.map((attr) => ({
-          "@type": "LocationFeatureSpecification",
-          name: attr,
-          value: true,
-        })),
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.8",
-          reviewCount: "16",
-          bestRating: "5",
-          worstRating: "1",
-        },
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${siteConfig.urls.siteUrl}/#faq`,
-        mainEntity: siteConfig.faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      },
-    ],
-  };
-
   return (
-    <html lang="en" className={`${playfair.variable} ${manrope.variable}`}>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
-      </head>
-      <body className="font-sans bg-[#050505] text-white antialiased selection:bg-white/20 selection:text-white">
+    <html lang="en" className={manrope.variable}>
+      <body className="font-sans bg-[#090a0d] text-white antialiased selection:bg-white/20 selection:text-white">
         {children}
       </body>
     </html>
