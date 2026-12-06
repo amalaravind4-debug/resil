@@ -1,404 +1,464 @@
 "use client";
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
-import NextImage from "next/image";
 import {
+  AnimatePresence,
   motion,
   useScroll,
   useSpring,
-  useTransform,
   useMotionValueEvent,
 } from "framer-motion";
-import { ArrowUpRight, MessageCircle, Sparkles, Layers, Cpu } from "lucide-react";
+import { ArrowUpRight, MessageCircle, MoveHorizontal } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
-// Configured exclusively for 80 extracted frames in /public/resil-animation/
 const TOTAL_FRAMES = 80;
-
-const BOOKMYCABIN_ROOM_URL =
-  "https://bookmycabin.in/rooms/resilience-reading-room-kuravankonam";
-const CONTACT_PHONE = "+918281208267";
-const DISPLAY_PHONE = "+91 82812 08267";
 
 const getFrameUrl = (index: number): string => {
   const paddedIndex = String(index + 1).padStart(3, "0");
   return `/resil-animation/ezgif-frame-${paddedIndex}.jpg`;
 };
 
-export default function CabinScrollCanvas() {
-  const containerRef = useRef<HTMLDivElement>(null);
+export default function CabinScrollExperience() {
+  const containerRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(TOTAL_FRAMES).fill(null));
-  const currentDrawnFrameRef = useRef<number>(-1);
+  const bgColorsRef = useRef<(string | null)[]>(new Array(TOTAL_FRAMES).fill(null));
+  const canvasBgRef = useRef<string>("rgb(239, 239, 237)");
+  const currentDrawnFrameRef = useRef<number>(0);
   const rafIdRef = useRef<number | null>(null);
+  const canvasDimsRef = useRef<{ w: number; h: number; dpr: number }>({ w: 0, h: 0, dpr: 1 });
+  const dragStateRef = useRef<{ active: boolean; startX: number; startFrame: number }>({
+    active: false,
+    startX: 0,
+    startFrame: 0,
+  });
+  const manualModeRef = useRef(false);
+  const lastScrollValRef = useRef(0);
+  const activePhaseRef = useRef(0);
 
-  const [canvasBg, setCanvasBg] = useState("#E6E6E4");
+  const [activePhase, setActivePhase] = useState<number>(0);
+  const [isManualMode, setIsManualMode] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
   });
 
-  // Smooth spring physics to eliminate wheel-scroll frame jitter
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 28,
+    stiffness: 300,
+    damping: 38,
+    mass: 0.25,
     restDelta: 0.0005,
   });
 
-  // Draw current frame onto HTML5 Canvas with responsive "contain" scaling
-  // If target frame is still downloading, fall back to the nearest loaded frame seamlessly
-  const drawFrame = useCallback(
-    (frameIndex: number) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
+  const sampleEdgeColor = (img: HTMLImageElement): string => {
+    try {
+      const offscreen = document.createElement("canvas");
+      offscreen.width = 1;
+      offscreen.height = 1;
+      const oCtx = offscreen.getContext("2d");
+      if (oCtx) {
+        const y = Math.round((img.naturalHeight || 1920) * 0.5);
+        oCtx.drawImage(img, 8, y, 1, 1, 0, 0, 1, 1);
+        const [r, g, b] = oCtx.getImageData(0, 0, 1, 1).data;
+        return `rgb(${r}, ${g}, ${b})`;
+      }
+    } catch {
+      // ignore
+    }
+    return "rgb(239, 239, 237)";
+  };
 
-      // Find target frame or closest loaded frame
-      let image = imagesRef.current[frameIndex];
-      if (!image || !image.complete) {
-        let bestDist = Infinity;
-        let fallback: HTMLImageElement | null = null;
-        for (let i = 0; i < TOTAL_FRAMES; i++) {
-          const candidate = imagesRef.current[i];
-          if (candidate && candidate.complete) {
-            const dist = Math.abs(i - frameIndex);
-            if (dist < bestDist) {
-              bestDist = dist;
-              fallback = candidate;
-            }
+  // Stable callback with zero state dependencies so frame loader never resets
+  const drawFrame = useCallback((frameIndex: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    let image = imagesRef.current[frameIndex];
+    if (!image || !image.complete) {
+      let bestDist = Infinity;
+      for (let i = 0; i < TOTAL_FRAMES; i++) {
+        const candidate = imagesRef.current[i];
+        if (candidate && candidate.complete) {
+          const dist = Math.abs(i - frameIndex);
+          if (dist < bestDist) {
+            bestDist = dist;
+            image = candidate;
           }
         }
-        image = fallback;
       }
+    }
 
-      if (!image || !image.complete) return;
+    if (!image || !image.complete) return;
 
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+    // Keep background steady from Frame 0 to prevent per-frame brightness flicker
+    const frameBg = canvasBgRef.current;
+    const transparentBg = frameBg.replace("rgb(", "rgba(").replace(")", ", 0)");
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = window.innerWidth;
-      const height = window.innerHeight;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-      }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = Math.max(1, Math.round(canvas.clientWidth || window.innerWidth));
+    const height = Math.max(1, Math.round(canvas.clientHeight || window.innerHeight));
 
-      ctx.save();
-      ctx.scale(dpr, dpr);
+    const prevDims = canvasDimsRef.current;
+    if (
+      Math.abs(prevDims.w - width) > 2 ||
+      Math.abs(prevDims.h - height) > 2 ||
+      prevDims.dpr !== dpr ||
+      canvas.width === 0
+    ) {
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      canvasDimsRef.current = { w: width, h: height, dpr };
+    }
 
-      // Fill canvas background to match sampled corner pixel exactly
-      ctx.fillStyle = canvasBg;
-      ctx.fillRect(0, 0, width, height);
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = frameBg;
+    ctx.fillRect(0, 0, width, height);
 
-      const imgWidth = image.naturalWidth || 1080;
-      const imgHeight = image.naturalHeight || 1920;
-      const imgRatio = imgWidth / imgHeight;
-      const viewRatio = width / height;
+    const imgWidth = image.naturalWidth || 1080;
+    const imgHeight = image.naturalHeight || 1920;
+    const imgRatio = imgWidth / imgHeight;
+    const viewRatio = width / height;
 
-      let renderW: number;
-      let renderH: number;
+    let renderW: number;
+    let renderH: number;
 
-      if (viewRatio > imgRatio) {
-        renderH = height;
-        renderW = height * imgRatio;
-      } else {
-        renderW = width;
-        renderH = width / imgRatio;
-      }
+    if (viewRatio > imgRatio) {
+      renderH = height;
+      renderW = height * imgRatio;
+    } else {
+      renderW = width;
+      renderH = width / imgRatio;
+    }
 
-      const offsetX = (width - renderW) / 2;
-      const offsetY = (height - renderH) / 2;
+    const offsetX = (width - renderW) / 2;
+    const offsetY = (height - renderH) / 2;
 
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(image, offsetX, offsetY, renderW, renderH);
-      ctx.restore();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(image, offsetX, offsetY, renderW, renderH);
 
-      currentDrawnFrameRef.current = frameIndex;
-    },
-    [canvasBg]
-  );
+    // Feather left & right edges smoothly into viewport background
+    const feather = Math.max(24, renderW * 0.12);
+    const leftGrad = ctx.createLinearGradient(offsetX, 0, offsetX + feather, 0);
+    leftGrad.addColorStop(0, frameBg);
+    leftGrad.addColorStop(1, transparentBg);
+    ctx.fillStyle = leftGrad;
+    ctx.fillRect(offsetX, offsetY, feather, renderH);
 
-  // Progressive high-speed loader: Load Frame 0 immediately (0ms blocking),
-  // then asynchronously stream remaining frames in background idle batches
+    const rightGrad = ctx.createLinearGradient(
+      offsetX + renderW - feather,
+      0,
+      offsetX + renderW,
+      0
+    );
+    rightGrad.addColorStop(0, transparentBg);
+    rightGrad.addColorStop(1, frameBg);
+    ctx.fillStyle = rightGrad;
+    ctx.fillRect(offsetX + renderW - feather, offsetY, feather, renderH);
+
+    ctx.restore();
+    currentDrawnFrameRef.current = frameIndex;
+  }, []);
+
   useEffect(() => {
     let mounted = true;
 
-    // 1. Immediately load Frame 0 for instant initial paint
     const frame0 = new Image();
-    frame0.crossOrigin = "anonymous";
     frame0.src = getFrameUrl(0);
-
     frame0.onload = () => {
       if (!mounted) return;
       imagesRef.current[0] = frame0;
-
-      // Sample pixel (2,2) for exact edge-blending background color
-      try {
-        const offscreen = document.createElement("canvas");
-        offscreen.width = 1;
-        offscreen.height = 1;
-        const oCtx = offscreen.getContext("2d");
-        if (oCtx) {
-          oCtx.drawImage(frame0, 2, 2, 1, 1, 0, 0, 1, 1);
-          const [r, g, b] = oCtx.getImageData(0, 0, 1, 1).data;
-          setCanvasBg(`rgb(${r}, ${g}, ${b})`);
-        }
-      } catch {
-        setCanvasBg("#E6E6E4");
+      const c0 = sampleEdgeColor(frame0);
+      bgColorsRef.current[0] = c0;
+      canvasBgRef.current = c0;
+      if (containerRef.current) {
+        containerRef.current.style.backgroundColor = c0;
       }
-
       requestAnimationFrame(() => drawFrame(0));
 
-      // 2. Stream remaining frames asynchronously in staggered batches
       let currentIdx = 1;
-      const batchSize = 6;
+      const batchSize = 12;
 
       const loadNextBatch = () => {
         if (!mounted || currentIdx >= TOTAL_FRAMES) return;
-
         const end = Math.min(TOTAL_FRAMES, currentIdx + batchSize);
         for (let i = currentIdx; i < end; i++) {
-          const img = new Image();
-          img.crossOrigin = "anonymous";
           const targetIndex = i;
+          const img = new Image();
           img.src = getFrameUrl(targetIndex);
           img.onload = () => {
             if (!mounted) return;
             imagesRef.current[targetIndex] = img;
+            if (typeof img.decode === "function") {
+              img.decode().catch(() => {});
+            }
           };
-          if (typeof img.decode === "function") {
-            img.decode().catch(() => {});
-          }
         }
-
         currentIdx = end;
         if (currentIdx < TOTAL_FRAMES) {
-          if ("requestIdleCallback" in window) {
-            (window as unknown as { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(loadNextBatch);
-          } else {
-            setTimeout(loadNextBatch, 25);
-          }
+          setTimeout(loadNextBatch, 10);
         }
       };
 
-      if ("requestIdleCallback" in window) {
-        (window as unknown as { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(loadNextBatch);
-      } else {
-        setTimeout(loadNextBatch, 30);
-      }
+      setTimeout(loadNextBatch, 10);
     };
 
     return () => {
       mounted = false;
-      if (rafIdRef.current) {
-        cancelAnimationFrame(rafIdRef.current);
-      }
+      if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
     };
   }, [drawFrame]);
 
-  // Window resize handler with DPR scaling
   useEffect(() => {
     const onResize = () => {
-      const idx = currentDrawnFrameRef.current >= 0 ? currentDrawnFrameRef.current : 0;
-      drawFrame(idx);
+      drawFrame(currentDrawnFrameRef.current);
     };
     window.addEventListener("resize", onResize, { passive: true });
     return () => window.removeEventListener("resize", onResize);
   }, [drawFrame]);
 
-  // Update canvas frame on scroll ticks
   useMotionValueEvent(smoothProgress, "change", (latest) => {
+    if (Math.abs(latest - lastScrollValRef.current) > 0.003) {
+      if (manualModeRef.current) {
+        manualModeRef.current = false;
+        setIsManualMode(false);
+      }
+      lastScrollValRef.current = latest;
+    }
+
+    if (manualModeRef.current) return;
+
     const frameIndex = Math.min(
       TOTAL_FRAMES - 1,
-      Math.max(0, Math.floor(latest * (TOTAL_FRAMES - 1)))
+      Math.max(0, Math.round(latest * (TOTAL_FRAMES - 1)))
     );
     if (frameIndex !== currentDrawnFrameRef.current) {
-      if (rafIdRef.current) {
-        cancelAnimationFrame(rafIdRef.current);
-      }
+      if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
       rafIdRef.current = requestAnimationFrame(() => drawFrame(frameIndex));
+    }
+
+    const nextPhase =
+      latest < 0.18 ? 0 : latest < 0.45 ? 1 : latest < 0.72 ? 2 : 3;
+    if (nextPhase !== activePhaseRef.current) {
+      activePhaseRef.current = nextPhase;
+      setActivePhase(nextPhase);
     }
   });
 
-  // Scroll-Synced Story Text Animations with strict clamping and display toggling
-  // 0% Scroll: Hero Headline (Centered) - strictly hides past 22%
-  const s0Opacity = useTransform(scrollYProgress, [0, 0.14, 0.22, 1], [1, 1, 0, 0], {
-    clamp: true,
-  });
-  const s0Y = useTransform(scrollYProgress, [0, 0.22, 1], [0, -35, -35], {
-    clamp: true,
-  });
-  const s0Display = useTransform(s0Opacity, (v) => (v <= 0.01 ? "none" : "flex"));
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("a, button")) return;
+    dragStateRef.current = {
+      active: true,
+      startX: e.clientX,
+      startFrame: currentDrawnFrameRef.current,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
 
-  // 30% Scroll: Feature #1 (Left aligned -> Product begins expanding)
-  const s30Opacity = useTransform(
-    scrollYProgress,
-    [0, 0.20, 0.28, 0.42, 0.50, 1],
-    [0, 0, 1, 1, 0, 0],
-    { clamp: true }
-  );
-  const s30Y = useTransform(
-    scrollYProgress,
-    [0, 0.20, 0.28, 0.42, 0.50, 1],
-    [35, 35, 0, 0, -35, -35],
-    { clamp: true }
-  );
-  const s30Display = useTransform(s30Opacity, (v) => (v <= 0.01 ? "none" : "flex"));
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStateRef.current.active) return;
+    const dx = e.clientX - dragStateRef.current.startX;
+    if (Math.abs(dx) > 4 && !manualModeRef.current) {
+      manualModeRef.current = true;
+      setIsManualMode(true);
+    }
+    const sensitivity = Math.max(180, window.innerWidth * 0.36);
+    const deltaFrames = Math.round((dx / sensitivity) * (TOTAL_FRAMES - 1));
+    const nextFrame = Math.min(
+      TOTAL_FRAMES - 1,
+      Math.max(0, dragStateRef.current.startFrame + deltaFrames)
+    );
+    if (nextFrame !== currentDrawnFrameRef.current) {
+      if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = requestAnimationFrame(() => drawFrame(nextFrame));
+      const p = nextFrame / (TOTAL_FRAMES - 1);
+      const nextPhase = p < 0.18 ? 0 : p < 0.45 ? 1 : p < 0.72 ? 2 : 3;
+      if (nextPhase !== activePhaseRef.current) {
+        activePhaseRef.current = nextPhase;
+        setActivePhase(nextPhase);
+      }
+    }
+  };
 
-  // 60% Scroll: Feature #2 (Right aligned -> Product fully exploded)
-  const s60Opacity = useTransform(
-    scrollYProgress,
-    [0, 0.48, 0.56, 0.72, 0.80, 1],
-    [0, 0, 1, 1, 0, 0],
-    { clamp: true }
-  );
-  const s60Y = useTransform(
-    scrollYProgress,
-    [0, 0.48, 0.56, 0.72, 0.80, 1],
-    [35, 35, 0, 0, -35, -35],
-    { clamp: true }
-  );
-  const s60Display = useTransform(s60Opacity, (v) => (v <= 0.01 ? "none" : "flex"));
-
-  // 90% Scroll: CTA / Final Message (Centered -> Product smoothly reassembles)
-  const s90Opacity = useTransform(
-    scrollYProgress,
-    [0, 0.78, 0.88, 1],
-    [0, 0, 1, 1],
-    { clamp: true }
-  );
-  const s90Y = useTransform(
-    scrollYProgress,
-    [0, 0.78, 0.88, 1],
-    [35, 35, 0, 0],
-    { clamp: true }
-  );
-  const s90Display = useTransform(s90Opacity, (v) => (v <= 0.01 ? "none" : "flex"));
+  const onPointerUp = () => {
+    dragStateRef.current.active = false;
+  };
 
   return (
-    <div
+    <section
+      id="cabin"
       ref={containerRef}
-      style={{ backgroundColor: canvasBg }}
-      className="relative h-[400vh] w-full select-none transition-colors duration-300"
+      style={{ backgroundColor: "rgb(239, 239, 237)" }}
+      className="scroll-mt-16 relative h-[260vh] w-full select-none"
     >
-      {/* Sticky Full-Screen Canvas */}
-      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
-        <canvas
-          ref={canvasRef}
-          className="h-screen w-full object-contain"
-        />
+      <div
+        className="sticky top-0 flex h-[100svh] sm:h-screen w-full items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing touch-pan-y"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+      >
+        <canvas ref={canvasRef} className="h-full w-full block" />
 
-        {/* Subtle Dark Vignette for Cinematic Text Contrast */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-[#090a0d]" />
 
-        {/* Seamless bottom fade into #050505 page section */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#050505]" />
+        <div className="pointer-events-none absolute top-20 right-4 sm:right-6 flex items-center gap-2 rounded-full bg-[#0b0c10]/90 px-3 py-1 text-[11px] font-mono text-white/80 border border-white/[0.14] shadow-lg backdrop-blur-sm">
+          <MoveHorizontal className="h-3 w-3 text-emerald-400 shrink-0" />
+          <span className="hidden sm:inline">
+            {isManualMode ? "Swiping cabin · Scroll to resume" : "Scroll or swipe"}
+          </span>
+          <span className="flex items-center gap-1">
+            {[0, 1, 2, 3].map((idx) => (
+              <span
+                key={idx}
+                className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ${
+                  activePhase === idx ? "w-3.5 bg-emerald-400" : "w-1.5 bg-white/30"
+                }`}
+              />
+            ))}
+          </span>
+        </div>
 
-        {/* 0% SCROLL: HERO HEADLINE (Clean, Human-Designed Architectural Canvas) */}
-        <motion.div
-          style={{ opacity: s0Opacity, y: s0Y, display: s0Display }}
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-between px-4 pt-28 pb-8 sm:pt-36 sm:pb-12 text-center"
-        >
-          {/* Subtle Monospace Spec Kicker */}
-          <p className="text-[11px] font-mono tracking-widest uppercase text-white/50">
-            Market Road, Kuravankonam · Kowdiar P.O. 695003
-          </p>
+        {/* Discrete Phase Captions (zero semi-transparent ghosting between phases) */}
+        <AnimatePresence mode="wait" initial={false}>
+          {activePhase === 0 && (
+            <motion.div
+              key="phase-0"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.14, ease: "easeOut" }}
+              className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center px-4 pb-4 sm:pb-6 text-center"
+            >
+              <div className="pointer-events-auto max-w-lg w-full rounded-2xl border border-white/[0.14] bg-[#0b0c10] px-5 py-4 shadow-2xl">
+                <span className="inline-block text-[11px] font-mono text-emerald-400">
+                  India&apos;s First AI Integrated Reading Room · Kuravankonam
+                </span>
+                <h1 className="mt-1 text-xl sm:text-3xl font-semibold tracking-tight text-white">
+                  Private 24/7 Study Cabins in Kuravankonam
+                </h1>
+                <p className="mt-1 text-xs sm:text-sm text-white/70">
+                  129 seats (50–150 cap) · 13h AC · Bookie AI &amp; Bookiementor
+                </p>
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                  <a
+                    href={siteConfig.urls.bookMyCabin.branchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-neutral-200 transition-colors"
+                  >
+                    <span>Book Seat</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={siteConfig.urls.whatsapp.chatUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/15 px-3.5 py-2 text-xs font-medium text-emerald-300 hover:bg-emerald-500/25 transition-colors"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
+                    <span>WhatsApp</span>
+                  </a>
+                  <span className="text-[11px] font-mono text-white/50 ml-1">
+                    Scroll to explore ↓
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          )}
 
-          {/* Headline & Description: Floating gracefully on canvas with zero clunky glass boxes */}
-          <div className="max-w-2xl mx-auto px-4">
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-medium tracking-tight text-white/95 leading-tight">
-              Built for unbroken focus
-            </h1>
-            <p className="mx-auto mt-3 sm:mt-4 max-w-lg text-xs sm:text-sm text-white/60 leading-relaxed font-normal">
-              129 private study cabins engineered with acoustic isolation wings, continuous 13-hour air conditioning, and BookMyCabin digital booking.
-            </p>
-          </div>
+          {activePhase === 1 && (
+            <motion.div
+              key="phase-1"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.14, ease: "easeOut" }}
+              className="pointer-events-none absolute inset-x-0 bottom-0 sm:inset-0 mx-auto flex max-w-7xl items-end sm:items-center justify-start px-4 pb-5 sm:px-6 lg:px-10 sm:pb-0"
+            >
+              <div className="max-w-xs lg:max-w-[270px] w-full rounded-xl border border-white/[0.14] bg-[#0b0c10] p-4 shadow-2xl">
+                <span className="text-[11px] font-mono text-emerald-400">
+                  01 · Acoustic Privacy
+                </span>
+                <h2 className="mt-1 text-base sm:text-lg font-semibold text-white">
+                  Zero peripheral distraction
+                </h2>
+                <p className="mt-1 text-xs text-white/65 leading-relaxed">
+                  Privacy wings and lockable overhead cabinets keep long study sessions calm and organized.
+                </p>
+              </div>
+            </motion.div>
+          )}
 
-          {/* Quiet Scroll Prompt */}
-          <div className="flex flex-col items-center gap-1.5 pb-2">
-            <span className="text-[11px] text-white/40 font-mono tracking-wider">
-              Scroll to explore interior ↓
-            </span>
-            <div className="h-5 w-[1px] bg-gradient-to-b from-white/30 to-transparent" />
-          </div>
-        </motion.div>
+          {activePhase === 2 && (
+            <motion.div
+              key="phase-2"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.14, ease: "easeOut" }}
+              className="pointer-events-none absolute inset-x-0 bottom-0 sm:inset-0 mx-auto flex max-w-7xl items-end sm:items-center justify-end px-4 pb-5 sm:px-6 lg:px-10 sm:pb-0"
+            >
+              <div className="max-w-xs lg:max-w-[270px] w-full rounded-xl border border-white/[0.14] bg-[#0b0c10] p-4 shadow-2xl">
+                <span className="text-[11px] font-mono text-emerald-400">
+                  02 · Climate &amp; Power
+                </span>
+                <h2 className="mt-1 text-base sm:text-lg font-semibold text-white">
+                  13-hour AC &amp; desk power
+                </h2>
+                <p className="mt-1 text-xs text-white/65 leading-relaxed">
+                  Daily AC (8:30 AM – 9:30 PM), fiber Wi-Fi, 4000K LED bar, and dedicated desk socket.
+                </p>
+              </div>
+            </motion.div>
+          )}
 
-        {/* 30% SCROLL: FEATURE #1 (Left Aligned Architectural Spec) */}
-        <motion.div
-          style={{ opacity: s30Opacity, y: s30Y, display: s30Display }}
-          className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl items-center justify-start px-4 sm:px-12"
-        >
-          <div className="max-w-md w-full rounded-xl border border-white/[0.08] bg-[#0c0d10]/95 p-6 sm:p-7 backdrop-blur-md shadow-xl">
-            <span className="text-[11px] font-mono tracking-wider uppercase text-emerald-400">
-              01 / Acoustic Architecture
-            </span>
-            <h2 className="mt-1.5 text-lg sm:text-2xl font-semibold tracking-tight text-white/95">
-              Zero peripheral distraction
-            </h2>
-            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-white/60">
-              High-density matte timber acoustic partitions shield your direct line of sight. Tested for 12-hour uninterrupted preparation runs for UPSC, NEET, and CA candidates.
-            </p>
-          </div>
-        </motion.div>
-
-        {/* 60% SCROLL: FEATURE #2 (Right Aligned Architectural Spec) */}
-        <motion.div
-          style={{ opacity: s60Opacity, y: s60Y, display: s60Display }}
-          className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl items-center justify-end px-4 sm:px-12"
-        >
-          <div className="max-w-md w-full rounded-xl border border-white/[0.08] bg-[#0c0d10]/95 p-6 sm:p-7 backdrop-blur-md shadow-xl">
-            <span className="text-[11px] font-mono tracking-wider uppercase text-emerald-400">
-              02 / Climate &amp; Power
-            </span>
-            <h2 className="mt-1.5 text-lg sm:text-2xl font-semibold tracking-tight text-white/95">
-              Concealed power &amp; 13-hour AC
-            </h2>
-            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-white/60">
-              Continuous air conditioning from 8:30 AM to 9:30 PM daily, low-latency dual-band optical fiber, flicker-free 4000K warm LED lighting, and individual surge sockets.
-            </p>
-          </div>
-        </motion.div>
-
-        {/* 90% SCROLL: CTA / FINAL MESSAGE (Centered Reservation Docket) */}
-        <motion.div
-          style={{ opacity: s90Opacity, y: s90Y, display: s90Display }}
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-end px-4 pb-12 sm:pb-16 text-center"
-        >
-          <div className="pointer-events-auto max-w-xl w-full rounded-2xl border border-white/[0.08] bg-[#0c0d10]/95 p-6 sm:p-8 backdrop-blur-md shadow-2xl mx-2">
-            <span className="text-[11px] font-mono tracking-wider uppercase text-emerald-400">
-              Reservation Docket · 129 Cabins
-            </span>
-            <h2 className="mt-1.5 text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-white/95">
-              Reserve your cabin on BookMyCabin
-            </h2>
-            <p className="mt-2 text-xs sm:text-sm text-white/60 max-w-md mx-auto leading-relaxed">
-              Inspect the live 129-seat availability map, select your AC zone, and lock your reservation starting at ₹800/month.
-            </p>
-            <div className="mt-5 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
-              <a
-                href={BOOKMYCABIN_ROOM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-white px-5 py-2.5 text-xs font-semibold text-black transition-colors hover:bg-neutral-200 shadow-sm"
-              >
-                <span>Book Seat on BookMyCabin</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href="https://wa.me/918281208267?text=Hi%20Resilience%20Reading%20Room%2C%20I%20would%20like%20to%20inquire%20about%20cabin%20availability%20and%20plans"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-white/80 transition-colors hover:bg-white/[0.08]"
-              >
-                <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
-                <span>WhatsApp Desk: {DISPLAY_PHONE}</span>
-              </a>
-            </div>
-          </div>
-        </motion.div>
+          {activePhase === 3 && (
+            <motion.div
+              key="phase-3"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.14, ease: "easeOut" }}
+              className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center px-4 pb-4 sm:pb-6 text-center"
+            >
+              <div className="pointer-events-auto max-w-md w-full rounded-2xl border border-white/[0.14] bg-[#0b0c10] p-5 shadow-2xl">
+                <span className="text-[11px] font-mono text-emerald-400">
+                  129 Cabins · BookMyCabin Live Map
+                </span>
+                <h2 className="mt-1 text-lg sm:text-xl font-semibold text-white">
+                  Reserve your cabin from ₹800/mo
+                </h2>
+                <div className="mt-3.5 flex flex-col sm:flex-row items-center justify-center gap-2">
+                  <a
+                    href={siteConfig.urls.bookMyCabin.branchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-neutral-200 transition-colors"
+                  >
+                    <span>Open 129-Seat Map</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={siteConfig.urls.whatsapp.chatUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-white/[0.14] bg-white/[0.05] px-4 py-2 text-xs font-medium text-white/85 hover:bg-white/[0.1] transition-colors"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
+                    <span>{siteConfig.location.displayPhone}</span>
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-    </div>
+    </section>
   );
 }
