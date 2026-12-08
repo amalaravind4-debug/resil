@@ -5,14 +5,14 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "UPSC & KAS Study Hall in Trivandrum (Kuravankonam) | Resilience Reading Room",
   description:
-    "Focused UPSC & Kerala Administrative Service (KAS) study cabins in Kuravankonam. Intentionally kept within 50–150 seats (~130 cabins) for zero distraction, lockable storage, 13h AC, ₹0.85/pg QR PDF printing, and Bookiementor (TES).",
+    "Focused UPSC & Kerala Administrative Service (KAS) study cabins in Kuravankonam. Intentionally kept within 50–150 seats (130 cabins) for zero distraction, lockable storage, 13h AC, ₹0.85/pg QR PDF printing, and Bookiementor (TES).",
   alternates: {
     canonical: `${siteConfig.urls.siteUrl}/exams/upsc-kas-study-hall-trivandrum`,
   },
   openGraph: {
     title: "UPSC & KAS Study Hall in Kuravankonam | Resilience Reading Room",
     description:
-      "50–150 seat zero-distraction study hall (~130 cabins) in Kuravankonam with spine-focused ergonomic chairs, lockable storage, and ₹0.85/pg QR printing.",
+      "50–150 seat zero-distraction study hall (130 cabins) in Kuravankonam with spine-focused ergonomic chairs, lockable storage, and ₹0.85/pg QR printing.",
     url: `${siteConfig.urls.siteUrl}/exams/upsc-kas-study-hall-trivandrum`,
   },
 };
@@ -21,7 +21,7 @@ const UPSC_FEATURES = [
   {
     title: "50–150 Seat Distraction-Free Scale",
     detail:
-      "We limit every branch we operate or plan strictly within 50–150 seats (~130 cabins in Kuravankonam) so hall movement stays calm without oversized crowd noise.",
+      "We limit every branch we operate or plan strictly within 50–150 seats (130 cabins in Kuravankonam) so hall movement stays calm without oversized crowd noise.",
   },
   {
     title: "Lockable Two-Door Storage for Mains Books",
@@ -49,7 +49,7 @@ export default function UpscKasStudyHallPage() {
       ]}
       eyebrow="Civil Services Preparation · Market Road 695003"
       title="UPSC &amp; KAS quiet study cabins in Kuravankonam"
-      directAnswer="Resilience Reading Room gives UPSC and Kerala Administrative Service (KAS) aspirants in Thiruvananthapuram private wooden cabins kept intentionally within a 50–150 seat range (~130 cabins total) for zero distraction. Every desk includes acoustic side panels, a lockable overhead book cabinet, 13-hour daily AC (8:30 AM – 9:30 PM), 24/7 access, ₹0.85/page QR note printing, and Bookiementor (TES)."
+      directAnswer="Resilience Reading Room gives UPSC and Kerala Administrative Service (KAS) aspirants in Thiruvananthapuram private wooden cabins kept intentionally within a 50–150 seat range (130 cabins total) for zero distraction. Every desk includes acoustic side panels, a lockable overhead book cabinet, 13-hour daily AC (8:30 AM – 9:30 PM), 24/7 access, ₹0.85/page QR note printing, and Bookiementor (TES)."
     >
       <section className="grid gap-4 sm:grid-cols-2">
         {UPSC_FEATURES.map((f) => (

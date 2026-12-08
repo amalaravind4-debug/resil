@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Facilities, Clean Washrooms, 50–150 Seat Focus & Wi-Fi Specs | Resilience",
   description:
-    "Verified reading room specs in Kuravankonam, Thiruvananthapuram: ~130 cabins within our 50–150 seat distraction-free standard, 13-hour AC (8:30 AM–9:30 PM), exhaust-ventilated washrooms, discussion & dining rooms, Bookie AI & Bookiementor.",
+    "Verified reading room specs in Kuravankonam, Thiruvananthapuram: 130 cabins within our 50–150 seat distraction-free standard, 13-hour AC (8:30 AM–9:30 PM), exhaust-ventilated washrooms, discussion & dining rooms, Bookie AI & Bookiementor.",
   alternates: {
     canonical: `${siteConfig.urls.siteUrl}/facilities`,
   },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const FACILITY_SPEC_ROWS = [
   {
     category: "Curated Seat Capacity",
-    spec: "We deliberately keep each Resilience branch—including affiliated or planned future spaces—within 50–150 seats (~130 cabins total here) to guarantee a distraction-free environment.",
+    spec: "We deliberately keep each Resilience branch—including affiliated or planned future spaces—within 50–150 seats (130 cabins total here) to guarantee a distraction-free environment.",
   },
   {
     category: "Private Cabins & Ergonomics",
@@ -65,7 +65,7 @@ export default function FacilitiesPage() {
       ]}
       eyebrow="Verified Infrastructure · Kuravankonam 695003"
       title="Built for 12-hour exam focus without distraction"
-      directAnswer="Resilience Reading Room is intentionally sized within 50–150 seats (~130 cabins) at Market Road, Kuravankonam so students stay free from large-hall distractions. Amenities include 13-hour daily AC (8:30 AM – 9:30 PM), 24/7 access with inverter backup, individual desk sockets, dual-band fiber Wi-Fi, exhaust-ventilated washrooms, RO water, separated discussion/dining/prayer zones, and ₹0.85/page QR printing."
+      directAnswer="Resilience Reading Room is intentionally sized within 50–150 seats (130 cabins) at Market Road, Kuravankonam so students stay free from large-hall distractions. Amenities include 13-hour daily AC (8:30 AM – 9:30 PM), 24/7 access with inverter backup, individual desk sockets, dual-band fiber Wi-Fi, exhaust-ventilated washrooms, RO water, separated discussion/dining/prayer zones, and ₹0.85/page QR printing."
     >
       <section className="space-y-4">
         <h2 className="text-xl sm:text-2xl font-semibold text-white/95">

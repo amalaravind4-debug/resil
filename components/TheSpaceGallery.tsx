@@ -20,8 +20,8 @@ export const REAL_INTERIOR_PHOTOS: GalleryItem[] = [
     src: "/gallery/resilience-study-hall-aisle.jpg",
     title: "Central Study Hall",
     category: "Study Hall",
-    caption: "129 numbered cabins with split AC, ceiling fans, and mesh chairs.",
-    specs: ["129 Cabins", "Split AC", "LED Lighting"],
+    caption: "130 numbered cabins with split AC, ceiling fans, and mesh chairs.",
+    specs: ["130 Cabins", "Split AC", "LED Lighting"],
   },
   {
     id: "cabin-storage-locker",

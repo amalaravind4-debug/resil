@@ -49,7 +49,7 @@ export const siteConfig = {
   },
 
   urls: {
-    siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://resiliencereadingroom.com",
+    siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://resiliencereadingroom.in",
     bookMyCabin: {
       baseUrl: "https://bookmycabin.in",
       branchUrl: "https://bookmycabin.in/rooms/resilience-reading-room-kuravankonam",
@@ -95,7 +95,7 @@ export const siteConfig = {
       is24Hours: true,
     },
     telemetry: {
-      totalSeats: 129,
+      totalSeats: 130,
       rating: "4.8",
       reviewCount: 21,
       featuredReview:
@@ -138,14 +138,14 @@ export const siteConfig = {
     "Back & Spine Ergonomic Chairs (Recline-Friendly, No Headrest)",
     "Spacious Cabins for Brief Study Naps",
     "Above-Ground Hall (Fewer Outside Breaks)",
-    "50–150 Seat Distraction-Free Standard (~130 Cabins)",
+    "50–150 Seat Distraction-Free Standard (130 Cabins)",
   ],
 
   facilities: [
     {
       id: "ac",
       title: "13-Hour AC",
-      detail: "8:30 AM – 9:30 PM daily across all 129 cabins",
+      detail: "8:30 AM – 9:30 PM daily across all 130 cabins",
       iconName: "wind",
     },
     {
@@ -175,7 +175,7 @@ export const siteConfig = {
     {
       id: "cabins",
       title: "Spacious Ergonomic Cabins",
-      detail: "Capped at ~130 seats (50–150 max) above ground; lean back & nap in spine-focused chairs",
+      detail: "Capped at 130 seats (50–150 max) above ground; lean back & nap in spine-focused chairs",
       iconName: "users",
     },
   ] as Facility[],
@@ -242,7 +242,7 @@ export const siteConfig = {
       pinLabel: "Kowdiar · 695003",
       hoursAndAc: "24/7 · 13h AC (8:30 AM–9:30 PM)",
       hasLiveMap: true,
-      liveMapLabel: "129 seats (BookMyCabin)",
+      liveMapLabel: "130 seats (BookMyCabin)",
       hygieneAndAir: "Exhaust-ventilated",
       flexiPass: "₹800/mo (4h)",
       isResilience: true,
@@ -294,12 +294,12 @@ export const siteConfig = {
     {
       question: "What chair should students choose for long hours—back & spine support or a headrest?",
       answer:
-        "For long 10–14 hour daily study sessions, choose an ergonomic chair focused on lumbar back and spine support rather than a headrest, keeping posture aligned while reading and writing upright. Combined with spacious cabins, you can still lean back comfortably for a quick nap—which is why all 129 cabins at Resilience Reading Room follow this spine-focused ergonomic standard.",
+        "For long 10–14 hour daily study sessions, choose an ergonomic chair focused on lumbar back and spine support rather than a headrest, keeping posture aligned while reading and writing upright. Combined with spacious cabins, you can still lean back comfortably for a quick nap—which is why all 130 cabins at Resilience Reading Room follow this spine-focused ergonomic standard.",
     },
     {
       question: "How much cabin spacing and depth should a good reading room provide?",
       answer:
-        "Cramped desks force upright stiffness when the chair hits the aisle partition. Ideal cabins give enough clearance behind each ergonomic chair so you can lean back comfortably and take a brief nap between sessions—a spacing standard built into every cabin at Resilience Reading Room, Kuravankonam.",
+        "Cramped desks force upright stiffness when the chair hits the aisle partition. Ideal cabins give enough clearance behind each ergonomic chair so you can lean back comfortably and take a brief nap between sessions—a spacing standard built into every one of our 130 cabins at Resilience Reading Room, Kuravankonam.",
     },
     {
       question: "Should aspirants choose a ground-floor or above-ground study hall? Why not ground floor?",

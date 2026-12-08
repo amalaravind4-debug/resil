@@ -97,7 +97,7 @@ export default function AiEcosystemSection() {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
-              &ldquo;Hi — I&apos;m Bookie AI on BookMyCabin (BMC). I help you check live 129-seat cabin availability, compare passes from ₹800/mo, and answer reading-room queries fast.&rdquo;
+              &ldquo;Hi — I&apos;m Bookie AI on BookMyCabin (BMC). I help you check live 130-seat cabin availability, compare passes from ₹800/mo, and answer reading-room queries fast.&rdquo;
             </p>
             <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-mono text-white/50">
               <span className="rounded border border-white/[0.08] bg-white/[0.02] px-2 py-0.5">
