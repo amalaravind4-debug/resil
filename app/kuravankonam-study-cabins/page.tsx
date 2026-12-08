@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "24/7 Reading Room on Market Road, Kuravankonam | Resilience",
     description:
-      "129 study cabins within a 50–150 seat zero-distraction design on Market Road, Kuravankonam 695003. Above-ground floor, 13h AC, and back-and-spine ergonomic chairs.",
+      "130 study cabins within a 50–150 seat zero-distraction design on Market Road, Kuravankonam 695003. Above-ground floor, 13h AC, and back-and-spine ergonomic chairs.",
     url: `${siteConfig.urls.siteUrl}/kuravankonam-study-cabins`,
   },
 };
@@ -58,7 +58,7 @@ export default function KuravankonamStudyCabinsPage() {
       ]}
       eyebrow="Kuravankonam Catchment · PIN 695003"
       title="24/7 reading room on Market Road, Kuravankonam"
-      directAnswer="Located at TC 24/1816-4, Market Road, Kuravankonam (~320m from Kuravankonam Junction, Kowdiar P.O.), Resilience Reading Room stays deliberately within our 50–150 seat distraction-free standard (~130 cabins total). Open 24/7 with 13-hour daily AC, live BookMyCabin seat selection, and plans starting from ₹800/month."
+      directAnswer="Located at TC 24/1816-4, Market Road, Kuravankonam (~320m from Kuravankonam Junction, Kowdiar P.O.), Resilience Reading Room stays deliberately within our 50–150 seat distraction-free standard (130 cabins total). Open 24/7 with 13-hour daily AC, live BookMyCabin seat selection, and plans starting from ₹800/month."
       faqs={LOCAL_FAQS}
     >
       <section className="space-y-4">

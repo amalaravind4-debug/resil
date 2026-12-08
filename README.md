@@ -16,16 +16,11 @@ This repository contains the standalone, high-performance website for **Resilien
   - `ResizeObserver` responsive containment preserving aspect ratio without cropping.
   - Reversible scroll navigation and reduced-motion static fallback.
 - **Strict BookMyCabin Transactional Integration:**
-  - Branch Booking CTA linked directly to verified room ID `room-1784439666314`: `https://bookmycabin.in/rooms/room-1784439666314`.
-  - Student authentication linked to official BookMyCabin login: `https://bookmycabin.in/login`.
-  - Zero local credential storage, zero payment token duplication, and zero fake availability indicators.
-- **Authentic Asset Integrity:**
-  - Strictly limited to authentic assets provided in the project folder.
-  - Generic BookMyCabin hero stock photographs are explicitly omitted.
-- **Local & Technical SEO:**
-  - JSON-LD `LocalBusiness` schema with verified geo-coordinates (`8.5231, 76.9536`) in Kuravankonam, Thiruvananthapuram.
-  - Dynamic `sitemap.ts` and `robots.ts`.
-  - Semantic crawlable HTML text outside the canvas pipeline.
+  - Branch Booking CTA linked directly to verified room slug: `https://bookmycabin.in/rooms/resilience-reading-room-kuravankonam`.
+  - Auto-synced plans pulled from `https://bookmycabin.in/api/public/rooms/resilience-reading-room-kuravankonam` (`/api/plans` + Server ISR).
+- **Local & Technical SEO & GEO:**
+  - Unified JSON-LD `@graph` (`Library`, `LocalBusiness`, `EducationalOrganization`, `WebSite`, `BreadcrumbList`, `FAQPage`) with verified coordinates (`8.525861, 76.954972`) on `https://resiliencereadingroom.in`.
+  - Crawler-ready `sitemap.xml`, `robots.ts`, `/llms.txt`, and `/llms-full.txt` across 10 indexable routes.
 
 ---
 
@@ -70,14 +65,14 @@ npm run start
 ## 4. Configuration (`lib/site-config.ts` & `.env.example`)
 All public endpoints and branch metadata are centralized in `lib/site-config.ts`. Override any property using environment variables:
 ```bash
-NEXT_PUBLIC_SITE_URL=https://resiliencereadingroom.com
+NEXT_PUBLIC_SITE_URL=https://resiliencereadingroom.in
 NEXT_PUBLIC_BMC_BASE_URL=https://bookmycabin.in
-NEXT_PUBLIC_BMC_BRANCH_URL=https://bookmycabin.in/rooms/room-1784439666314
+NEXT_PUBLIC_BMC_BRANCH_URL=https://bookmycabin.in/rooms/resilience-reading-room-kuravankonam
 NEXT_PUBLIC_BMC_LOGIN_URL=https://bookmycabin.in/login
 NEXT_PUBLIC_GOOGLE_BUSINESS_PROFILE_URL=https://maps.google.com/?q=Resilience+Reading+Room+Kuravankonam+Thiruvananthapuram
 NEXT_PUBLIC_GOOGLE_MAPS_DIRECTION_URL=https://www.google.com/maps/dir/?api=1&destination=Resilience+Reading+Room+Kuravankonam+Thiruvananthapuram
-NEXT_PUBLIC_PHONE=+919447123456
-NEXT_PUBLIC_EMAIL=contact@resiliencereadingroom.com
+NEXT_PUBLIC_PHONE=+918281208267
+NEXT_PUBLIC_EMAIL=resiliencereadingroom@gmail.com
 ```
 
 ---

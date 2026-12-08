@@ -34,7 +34,7 @@ export default async function ReviewsPage() {
       ]}
       eyebrow={`Public Reputation · ${telemetry.rating}/5 Rating`}
       title={`Rated ${telemetry.rating} out of 5 across ${telemetry.reviewCount} public reviews`}
-      directAnswer={`Resilience Reading Room in Kuravankonam, Kowdiar maintains a ${telemetry.rating}/5.0 average rating across ${telemetry.reviewCount} public member ratings. Students highlight distraction-free silence across our compact ~130-cabin layout, steady 13-hour air conditioning (8:30 AM – 9:30 PM), exhaust-ventilated washrooms, and personal desk sockets.`}
+      directAnswer={`Resilience Reading Room in Kuravankonam, Kowdiar maintains a ${telemetry.rating}/5.0 average rating across ${telemetry.reviewCount} public member ratings. Students highlight distraction-free silence across our compact 130-cabin layout, steady 13-hour air conditioning (8:30 AM – 9:30 PM), exhaust-ventilated washrooms, and personal desk sockets.`}
       plans={live.plans}
       includeAggregateRating={true}
     >

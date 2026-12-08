@@ -343,7 +343,7 @@ export default function CabinScrollExperience() {
                   Private 24/7 Study Cabins in Kuravankonam
                 </h1>
                 <p className="mt-1 text-xs sm:text-sm text-white/70">
-                  129 seats (50–150 cap) · 13h AC · Bookie AI &amp; Bookiementor
+                  130 seats (50–150 cap) · 13h AC · Bookie AI &amp; Bookiementor
                 </p>
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                   <a
@@ -429,7 +429,7 @@ export default function CabinScrollExperience() {
             >
               <div className="pointer-events-auto max-w-md w-full rounded-2xl border border-white/[0.14] bg-[#0b0c10] p-5 shadow-2xl">
                 <span className="text-[11px] font-mono text-emerald-400">
-                  129 Cabins · BookMyCabin Live Map
+                  130 Cabins · BookMyCabin Live Map
                 </span>
                 <h2 className="mt-1 text-lg sm:text-xl font-semibold text-white">
                   Reserve your cabin from ₹800/mo
@@ -441,7 +441,7 @@ export default function CabinScrollExperience() {
                     rel="noopener noreferrer"
                     className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-neutral-200 transition-colors"
                   >
-                    <span>Open 129-Seat Map</span>
+                    <span>Open 130-Seat Map</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                   <a

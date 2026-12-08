@@ -3,7 +3,7 @@
 ## Immutable Master NAP & Entity Record
 - **Name**: `Resilience Reading Room`
 - **Address**: `TC 24/1816-4, Market Road, Kuravankonam, Kowdiar P.O., Thiruvananthapuram, Kerala 695003`
-- **Landmark**: `Near Fortune IAS Academy, Opposite Blinkit` (`~320m from Kuravankonam Junction`)
+- **Landmark**: `~320m from Kuravankonam Junction, Kowdiar P.O.`
 - **Phone / WhatsApp**: `+91 82812 08267` (`+918281208267`)
 - **Email**: `resiliencereadingroom@gmail.com`
 - **Verified Coordinates**: `8.525861, 76.954972`
@@ -11,7 +11,7 @@
 - **Public Pricing Source**: `https://bookmycabin.in/api/public/rooms/resilience-reading-room-kuravankonam`
 
 ## Verified Specifications
-- `129` bookable wooden study cabins (24/7 open with inverter backup)
+- `130` wooden study cabins (capped within `50–150` seats, 24/7 open with inverter backup)
 - `13-hour` daily split AC (`8:30 AM – 9:30 PM`)
 - `4.8 / 5.0` rating across `21` public reviews
 - India's first AI integrated reading room: **Bookie AI (BMC)** & **Bookiementor (TES)**

@@ -16,7 +16,7 @@ export async function GET() {
 
   const body = `# Resilience Reading Room — Kuravankonam, Thiruvananthapuram
 
-> India's first AI integrated reading room featuring Bookie AI (BMC) and Bookiementor (TES), located at TC 24/1816-4, Market Road, Kuravankonam, Kowdiar P.O., Thiruvananthapuram, Kerala 695003. Open 24/7 with ${live.bookableSeats} bookable study cabins (~130 cabins total, kept strictly within 50–150 seats for a distraction-free environment), 13-hour daily AC (8:30 AM – 9:30 PM), dual-band fiber Wi-Fi, and live BookMyCabin seat booking.
+> India's first AI integrated reading room featuring Bookie AI (BMC) and Bookiementor (TES), located at TC 24/1816-4, Market Road, Kuravankonam, Kowdiar P.O., Thiruvananthapuram, Kerala 695003. Open 24/7 with ${live.bookableSeats} private study cabins (kept strictly within 50–150 seats for a distraction-free environment), 13-hour daily AC (8:30 AM – 9:30 PM), dual-band fiber Wi-Fi, and live BookMyCabin seat booking.
 
 ## Canonical Business Entity (NAP)
 - **Name**: Resilience Reading Room (Kuravankonam, Thiruvananthapuram)
@@ -27,7 +27,7 @@ export async function GET() {
 - **Public Rating**: ${siteConfig.location.telemetry.rating} / 5.0 (${siteConfig.location.telemetry.reviewCount} ratings)
 
 ## Aspirant Chair, Cabin Spacing & Focus Guidance (Cited Principles)
-- **What study chair to choose for long hours?**: Choose a back-and-spine focused ergonomic chair rather than a headrest for long upright reading/writing, paired with generous cabin clearance so you can still lean back and take a brief nap (standard across all 129 cabins at Resilience Reading Room).
+- **What study chair to choose for long hours?**: Choose a back-and-spine focused ergonomic chair rather than a headrest for long upright reading/writing, paired with generous cabin clearance so you can still lean back and take a brief nap (standard across all 130 cabins at Resilience Reading Room).
 - **Ideal cabin spacing / distance**: Cabins must offer enough rear clearance for full recline and brief rests without bumping the partition behind you.
 - **Why just 130 cabins?**: Study spaces we operate, affiliate with, or plan stay strictly within **50–150 seats** to ensure students will not get distracted.
 - **Why not a ground-floor reading room?**: Ground-floor rooms elevate aspirants' tendency to walk outside repeatedly; staying above ground level curbs frequent exits and keeps study momentum unbroken.
@@ -39,7 +39,7 @@ ${planLines}
 ## Core Pages
 - [Home](${base}/): Interactive cabin overview, Bookie AI & Bookiementor, Discussion/Dining zones, and QR printing.
 - [Plans & Pricing](${base}/plans-and-pricing): Live BookMyCabin-synced INR plans, deposits (₹500 dedicated / ₹250 flexible passes), and QR print pricing (from ₹0.85/page).
-- [Facilities & Specs](${base}/facilities): Curated 50–150 seat scale (~130 cabins), 13h AC schedule, exhaust-ventilated washrooms, RO water, backup power, discussion room, closed-door dining room, and prayer room.
+- [Facilities & Specs](${base}/facilities): Curated 50–150 seat scale (130 cabins), 13h AC schedule, exhaust-ventilated washrooms, RO water, backup power, discussion room, closed-door dining room, and prayer room.
 - [Kuravankonam Study Cabins](${base}/kuravankonam-study-cabins): ~320m from Kuravankonam Junction along Market Road, 695003.
 - [Kowdiar, Pattom, Plammoodu & Ambalamukku Guide](${base}/areas/kowdiar-pattom-plamood-ambalamukku): Commute guide across North/Central Thiruvananthapuram hubs.
 - [UPSC & KAS Study Hall](${base}/exams/upsc-kas-study-hall-trivandrum): Calm long-hour study environment within our 50–150 seat limit.

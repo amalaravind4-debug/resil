@@ -22,7 +22,7 @@ export function buildOrganizationSchemaNode(
       "Resilience Reading Room Thiruvananthapuram",
     ],
     description:
-      "India's first AI integrated reading room at Market Road, Kuravankonam, Kowdiar, Thiruvananthapuram, Kerala (695003). Deliberately sized within a 50–150 seat range (~130 cabins) on an above-ground floor to curb repeated walk-outs, with spacious cabins allowing members to lean back and nap in back-and-spine ergonomic chairs (without headrests), 24/7 access, 13h AC, Bookie AI (BMC), Bookiementor (TES), and live BookMyCabin booking.",
+      "India's first AI integrated reading room at Market Road, Kuravankonam, Kowdiar, Thiruvananthapuram, Kerala (695003). Deliberately sized within a 50–150 seat range (130 cabins) on an above-ground floor to curb repeated walk-outs, with spacious cabins allowing members to lean back and nap in back-and-spine ergonomic chairs (without headrests), 24/7 access, 13h AC, Bookie AI (BMC), Bookiementor (TES), and live BookMyCabin booking.",
     url: siteUrl,
     mainEntityOfPage: siteUrl,
     logo: `${siteUrl}/images/resilience-logo.png`,

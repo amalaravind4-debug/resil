@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Thiruvananthapuram Study Room, Chair Ergonomics & Aspirant Guides | Resilience",
   description:
-    "Guides on choosing an ergonomic study chair (back & spine support vs headrest), ideal cabin spacing for leaning back & napping, ground-floor vs above-ground study halls, why Resilience caps at 50–150 seats (~130 cabins), and bilingual FAQs.",
+    "Guides on choosing an ergonomic study chair (back & spine support vs headrest), ideal cabin spacing for leaning back & napping, ground-floor vs above-ground study halls, why Resilience caps at 50–150 seats (130 cabins), and bilingual FAQs.",
   alternates: {
     canonical: `${siteConfig.urls.siteUrl}/guides`,
   },
@@ -34,7 +34,7 @@ const DESIGN_PRINCIPLES = [
   {
     question: "Why above ground floor & only 50–150 seats?",
     answer:
-      "Ground-floor halls increase the tendency for aspirants to step outside repeatedly, breaking study flow. Combined with capping branches strictly within 50–150 seats (~130 cabins here), an above-ground layout preserves quiet, distraction-free concentration.",
+      "Ground-floor halls increase the tendency for aspirants to step outside repeatedly, breaking study flow. Combined with capping branches strictly within 50–150 seats (130 cabins here), an above-ground layout preserves quiet, distraction-free concentration.",
   },
 ];
 
@@ -80,7 +80,7 @@ export default function GuidesIndexPage() {
       ]}
       eyebrow="Thiruvananthapuram Resource Hub"
       title="Local study space guides &amp; FAQs"
-      directAnswer="Explore objective Thiruvananthapuram study-space comparisons, why Resilience caps seating strictly within 50–150 seats (~130 cabins), Kuravankonam walking routes, exam-specific guides for UPSC, KAS, NEET-PG, KPSC, CA, and bilingual English/Malayalam FAQs for Market Road, Kowdiar 695003."
+      directAnswer="Explore objective Thiruvananthapuram study-space comparisons, why Resilience caps seating strictly within 50–150 seats (130 cabins), Kuravankonam walking routes, exam-specific guides for UPSC, KAS, NEET-PG, KPSC, CA, and bilingual English/Malayalam FAQs for Market Road, Kowdiar 695003."
       faqs={guideFaqs}
     >
       <section className="grid gap-4 sm:grid-cols-2">

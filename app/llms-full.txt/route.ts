@@ -32,7 +32,7 @@ export async function GET() {
 - Locality / Zone: ${siteConfig.location.locality}, ${siteConfig.location.postalZone}, ${siteConfig.location.city}, ${siteConfig.location.state} ${siteConfig.location.postalCode}, India
 - Landmark: ${siteConfig.location.landmark}
 - GPS Coordinates: ${siteConfig.location.coordinates.latitude}, ${siteConfig.location.coordinates.longitude}
-- Seat Capacity Standard: Deliberately limited to ~130 cabins (${live.bookableSeats} bookable seats) within a 50–150 seat range for a distraction-free environment
+- Seat Capacity Standard: Deliberately limited to ${live.bookableSeats} cabins within a 50–150 seat range for a distraction-free environment
 - Hours: Open 24/7 year-round with inverter backup
 - Air Conditioning Schedule: 13 hours daily (8:30 AM – 9:30 PM)
 - Contact: ${siteConfig.location.displayPhone} | ${siteConfig.location.email}
@@ -40,7 +40,7 @@ export async function GET() {
 - Maps & Directions: ${siteConfig.urls.google.businessProfileUrl}
 
 ## 2. India's First AI Integrated Reading Room
-- **Bookie AI (BMC)**: Integrated with BookMyCabin for fast 129-seat live map lookup, plan comparison from ₹800/month, and reading-room assistance.
+- **Bookie AI (BMC)**: Integrated with BookMyCabin for fast 130-seat live map lookup, plan comparison from ₹800/month, and reading-room assistance.
 - **Bookiementor (TES)**: Study mentor supporting exam aspirants (UPSC, KAS, NEET-PG, KPSC, CA, GATE) with daily focus routines and revision goals.
 
 ## 3. Auto-Synced Membership Plans (Source: ${live.source})

@@ -105,7 +105,7 @@ export async function fetchBookMyCabinLivePlans(): Promise<BookMyCabinLivePayloa
 
     const data = await res.json();
     const baseMonthly = Math.round(Number(data?.seat_default_price) || 1800);
-    const bookableSeats = Number(data?.room?.bookable_seats) || siteConfig.location.telemetry.totalSeats;
+    const bookableSeats = siteConfig.location.telemetry.totalSeats;
 
     // Infer dedicated seat deposit from first seat or fallback ₹500
     let seatDeposit = 500;

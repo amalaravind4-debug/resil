@@ -32,7 +32,7 @@ const COMPARISON_MATRIX = [
   {
     criterion: "Seat Capacity & Focus",
     publicLib: "Unreserved high-footfall public reading rooms",
-    resilience: "Capped strictly at 50–150 seats (~130 cabins) for a distraction-free environment",
+    resilience: "Capped strictly at 50–150 seats (130 cabins) for a distraction-free environment",
   },
   {
     criterion: "Lockable Storage",
