@@ -25,8 +25,10 @@ export async function GET() {
 ## Canonical Business Entity (NAP)
 - **Name**: Resilience Reading Room (Kuravankonam, Thiruvananthapuram)
 - **Address**: ${siteConfig.location.fullAddressDisplay}
+- **Landmark**: ${siteConfig.location.landmark}
 - **Coordinates**: ${siteConfig.location.coordinates.latitude}, ${siteConfig.location.coordinates.longitude}
 - **Phone / WhatsApp**: ${siteConfig.location.displayPhone} (${siteConfig.urls.whatsapp.chatUrl})
+- **Email**: ${siteConfig.location.email}
 - **Live Booking**: ${siteConfig.urls.bookMyCabin.branchUrl}
 - **Public Rating**: ${liveReviews.rating} / 5.0 (${liveReviews.reviewCount} Google reviews, synced: ${liveReviews.source})
 

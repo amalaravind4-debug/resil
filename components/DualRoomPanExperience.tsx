@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import {
-  motion,
   useScroll,
   useSpring,
   useMotionValueEvent,
@@ -208,40 +207,72 @@ function RoomPanCard({
 
   useEffect(() => {
     let mounted = true;
-    const f0 = new Image();
-    f0.src = getFrameSrc(0);
-    f0.onload = () => {
-      if (!mounted) return;
-      imagesRef.current[0] = f0;
-      requestAnimationFrame(() => drawFrame(0));
+    let started = false;
+    let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
 
-      let cursor = 1;
-      const loadBatch = () => {
-        if (!mounted || cursor >= room.frameCount) return;
-        const end = Math.min(room.frameCount, cursor + 8);
-        for (let i = cursor; i < end; i++) {
-          const idx = i;
-          const img = new Image();
-          img.src = getFrameSrc(idx);
-          img.onload = () => {
-            if (!mounted) return;
-            if (typeof img.decode === "function") {
-              img.decode().catch(() => {}).finally(() => {
-                if (mounted) imagesRef.current[idx] = img;
-              });
-            } else {
-              imagesRef.current[idx] = img;
-            }
-          };
-        }
-        cursor = end;
-        if (cursor < room.frameCount) setTimeout(loadBatch, 25);
+    const startLoading = () => {
+      if (started || !mounted) return;
+      started = true;
+
+      const f0 = new Image();
+      f0.src = getFrameSrc(0);
+      f0.onload = () => {
+        if (!mounted) return;
+        imagesRef.current[0] = f0;
+        requestAnimationFrame(() => drawFrame(0));
+
+        let cursor = 1;
+        const loadBatch = () => {
+          if (!mounted || cursor >= room.frameCount) return;
+          const end = Math.min(room.frameCount, cursor + 8);
+          for (let i = cursor; i < end; i++) {
+            const idx = i;
+            const img = new Image();
+            img.src = getFrameSrc(idx);
+            img.onload = () => {
+              if (!mounted) return;
+              if (typeof img.decode === "function") {
+                img.decode().catch(() => {}).finally(() => {
+                  if (mounted) imagesRef.current[idx] = img;
+                });
+              } else {
+                imagesRef.current[idx] = img;
+              }
+            };
+          }
+          cursor = end;
+          if (cursor < room.frameCount) {
+            timeoutHandle = setTimeout(loadBatch, 25);
+          }
+        };
+        timeoutHandle = setTimeout(loadBatch, 25);
       };
-      setTimeout(loadBatch, 25);
     };
 
+    const canvasEl = canvasRef.current;
+    if (canvasEl && typeof IntersectionObserver !== "undefined") {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            startLoading();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: "300px" }
+      );
+      observer.observe(canvasEl);
+      return () => {
+        mounted = false;
+        observer.disconnect();
+        if (timeoutHandle) clearTimeout(timeoutHandle);
+        if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      };
+    }
+
+    startLoading();
     return () => {
       mounted = false;
+      if (timeoutHandle) clearTimeout(timeoutHandle);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, [drawFrame, getFrameSrc, room.frameCount]);

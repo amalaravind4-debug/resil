@@ -5,8 +5,18 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MobileBookingBar from "@/components/MobileBookingBar";
 import { siteConfig, type FAQItem, type PricingPlan } from "@/lib/site-config";
-import { fetchGoogleReviewsLive } from "@/lib/google-reviews";
+import { fetchBookMyCabinLivePlans } from "@/lib/bookmycabin";
+import { fetchGoogleReviewsLive, type GoogleReviewItem } from "@/lib/google-reviews";
 import { buildPageGraph, type BreadcrumbItem, type ReviewStats } from "@/lib/schema";
+
+const RELATED_PAGES = [
+  { href: "/plans-and-pricing", label: "Plans & Live Pricing" },
+  { href: "/facilities", label: "Facilities & Specs" },
+  { href: "/reviews", label: "Student Reviews" },
+  { href: "/kuravankonam-study-cabins", label: "Kuravankonam Location" },
+  { href: "/exams/upsc-kas-study-hall-trivandrum", label: "UPSC & KAS Cabins" },
+  { href: "/guides", label: "All Study Guides" },
+];
 
 interface GeoPageShellProps {
   breadcrumbs: BreadcrumbItem[];
@@ -17,6 +27,7 @@ interface GeoPageShellProps {
   plans?: PricingPlan[];
   includeAggregateRating?: boolean;
   reviewStats?: ReviewStats;
+  reviews?: GoogleReviewItem[];
   children: React.ReactNode;
 }
 
@@ -29,18 +40,26 @@ export default async function GeoPageShell({
   plans,
   includeAggregateRating = false,
   reviewStats,
+  reviews,
   children,
 }: GeoPageShellProps) {
-  const resolvedReviewStats: ReviewStats =
-    reviewStats ??
-    (await fetchGoogleReviewsLive().then((r) => ({
-      rating: r.rating,
-      reviewCount: r.reviewCount,
-    })));
+  const [resolvedPlans, resolvedReviewStats] = await Promise.all([
+    plans ? Promise.resolve(plans) : fetchBookMyCabinLivePlans().then((r) => r.plans),
+    reviewStats
+      ? Promise.resolve(reviewStats)
+      : fetchGoogleReviewsLive().then((r) => ({
+          rating: r.rating,
+          reviewCount: r.reviewCount,
+        })),
+  ]);
+  const currentPath = breadcrumbs[breadcrumbs.length - 1]?.path ?? "/";
   const pageGraph = buildPageGraph({
-    plans,
+    plans: resolvedPlans,
     includeAggregateRating,
     reviewStats: resolvedReviewStats,
+    reviews: includeAggregateRating ? reviews : undefined,
+    pagePath: currentPath,
+    pageTitle: title,
     breadcrumbs,
     faqs,
   });
@@ -129,6 +148,27 @@ export default async function GeoPageShell({
 
           {/* Main Page Content */}
           <div className="pt-10 space-y-12">{children}</div>
+
+          {/* Contextual Related Pages */}
+          <nav
+            aria-label="Related pages"
+            className="mt-14 pt-8 border-t border-white/[0.08]"
+          >
+            <p className="text-xs font-medium text-white/50 mb-3">
+              Explore more at Resilience Reading Room
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {RELATED_PAGES.filter((p) => p.href !== currentPath).map((page) => (
+                <Link
+                  key={page.href}
+                  href={page.href}
+                  className="rounded-lg border border-white/[0.08] bg-[#111318] px-3 py-1.5 text-xs text-white/75 hover:border-white/20 hover:text-white transition-colors"
+                >
+                  {page.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
         </div>
       </main>
 

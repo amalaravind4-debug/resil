@@ -1,4 +1,5 @@
 import { siteConfig, type FAQItem, type PricingPlan } from "@/lib/site-config";
+import type { GoogleReviewItem } from "@/lib/google-reviews";
 
 export interface BreadcrumbItem {
   name: string;
@@ -13,9 +14,11 @@ export interface ReviewStats {
 export function buildOrganizationSchemaNode(
   plans: PricingPlan[] = siteConfig.pricing,
   includeAggregateRating = false,
-  reviewStats?: ReviewStats
+  reviewStats?: ReviewStats,
+  reviews?: GoogleReviewItem[]
 ) {
-  const { siteUrl, bookMyCabin, google, whatsapp } = siteConfig.urls;
+  const { siteUrl, bookMyCabin, google } = siteConfig.urls;
+  const cleanWhatsappUrl = `https://wa.me/${siteConfig.urls.whatsapp.number.replace(/[^\d]/g, "")}`;
 
   const node: Record<string, unknown> = {
     "@type": ["Library", "LocalBusiness", "EducationalOrganization"],
@@ -45,10 +48,17 @@ export function buildOrganizationSchemaNode(
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.location.streetAddress,
-      addressLocality: `${siteConfig.location.locality}, ${siteConfig.location.postalZone}`,
+      addressLocality: `${siteConfig.location.locality}, ${siteConfig.location.postalZone}, ${siteConfig.location.city}`,
       addressRegion: siteConfig.location.state,
       postalCode: siteConfig.location.postalCode,
       addressCountry: siteConfig.location.country,
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: siteConfig.location.phone,
+      contactType: "customer service",
+      areaServed: "IN-KL",
+      availableLanguage: ["English", "Malayalam"],
     },
     geo: {
       "@type": "GeoCoordinates",
@@ -75,7 +85,7 @@ export function buildOrganizationSchemaNode(
     sameAs: [
       bookMyCabin.branchUrl,
       google.businessProfileUrl,
-      whatsapp.chatUrl,
+      cleanWhatsappUrl,
     ],
     areaServed: siteConfig.location.feederLocalities.map((loc) => ({
       "@type": "AdministrativeArea",
@@ -103,6 +113,12 @@ export function buildOrganizationSchemaNode(
         description: `${plan.highlight} · ${plan.billing}`,
         price: String(plan.price),
         priceCurrency: "INR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: String(plan.price),
+          priceCurrency: "INR",
+          unitText: "MONTH",
+        },
         url: bookMyCabin.branchUrl,
         availability: "https://schema.org/InStock",
       })),
@@ -119,6 +135,23 @@ export function buildOrganizationSchemaNode(
       bestRating: "5",
       worstRating: "1",
     };
+
+    if (reviews && reviews.length > 0) {
+      node.review = reviews.map((r) => ({
+        "@type": "Review",
+        author: {
+          "@type": "Person",
+          name: r.authorName,
+        },
+        reviewRating: {
+          "@type": "Rating",
+          ratingValue: String(r.rating),
+          bestRating: "5",
+          worstRating: "1",
+        },
+        reviewBody: r.text,
+      }));
+    }
   }
 
   return node;
@@ -162,22 +195,43 @@ export function buildFaqSchema(faqs: FAQItem[]) {
   };
 }
 
+export function buildWebPageNode(path: string, name?: string) {
+  const { siteUrl } = siteConfig.urls;
+  const normalizedPath = path === "/" ? "" : path;
+  const url = `${siteUrl}${normalizedPath}`;
+  return {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: name ?? siteConfig.brand.name,
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    about: { "@id": `${siteUrl}/#organization` },
+  };
+}
+
 export function buildPageGraph({
   plans = siteConfig.pricing,
   includeAggregateRating = false,
   reviewStats,
+  reviews,
+  pagePath = "/",
+  pageTitle,
   breadcrumbs,
   faqs,
 }: {
   plans?: PricingPlan[];
   includeAggregateRating?: boolean;
   reviewStats?: ReviewStats;
+  reviews?: GoogleReviewItem[];
+  pagePath?: string;
+  pageTitle?: string;
   breadcrumbs?: BreadcrumbItem[];
   faqs?: FAQItem[];
 }) {
   const graph: Record<string, unknown>[] = [
-    buildOrganizationSchemaNode(plans, includeAggregateRating, reviewStats),
+    buildOrganizationSchemaNode(plans, includeAggregateRating, reviewStats, reviews),
     buildWebsiteNode(),
+    buildWebPageNode(pagePath, pageTitle),
   ];
 
   if (breadcrumbs && breadcrumbs.length > 0) {

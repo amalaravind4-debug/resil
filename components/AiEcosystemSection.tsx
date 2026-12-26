@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { RotateCcw, Sparkles } from "lucide-react";
+import { ArrowUpRight, RotateCcw, Sparkles } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 export default function AiEcosystemSection() {
   const [replayCount, setReplayCount] = useState(0);
@@ -99,13 +100,22 @@ export default function AiEcosystemSection() {
             <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
               &ldquo;Hi — I&apos;m Bookie AI on BookMyCabin (BMC). I help you check live 130-seat cabin availability, compare passes from ₹800/mo, and answer reading-room queries fast.&rdquo;
             </p>
-            <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-mono text-white/50">
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-mono text-white/50">
               <span className="rounded border border-white/[0.08] bg-white/[0.02] px-2 py-0.5">
                 Live Seat Lookup
               </span>
               <span className="rounded border border-white/[0.08] bg-white/[0.02] px-2 py-0.5">
                 Plan Guidance
               </span>
+              <a
+                href={siteConfig.urls.bookMyCabin.branchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+              >
+                <span>Open 130-Seat Map</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
             </div>
           </motion.div>
         </div>

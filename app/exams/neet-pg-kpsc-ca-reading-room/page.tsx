@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
 import GeoPageShell from "@/components/GeoPageShell";
-import { siteConfig } from "@/lib/site-config";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "NEET-PG, FMGE, KPSC, CA & Remote Work Cabins Kowdiar | Resilience",
+export const metadata: Metadata = buildPageMetadata({
+  title: "NEET-PG, KPSC, CA & Remote Work Cabins",
   description:
     "24/7 quiet AC study cabins in Kuravankonam, Kowdiar built for NEET-PG, FMGE, Kerala PSC, CA, GATE aspirants & remote workers. High-speed fiber Wi-Fi, desk sockets, from ₹800/mo.",
-  alternates: {
-    canonical: `${siteConfig.urls.siteUrl}/exams/neet-pg-kpsc-ca-reading-room`,
-  },
-  openGraph: {
-    title: "NEET-PG, KPSC, CA & Remote Work Cabins | Resilience Reading Room",
-    description:
-      "24/7 quiet AC study cabins in Kuravankonam with individual desk sockets, dual-band fiber Wi-Fi, recline spacing, and flexible passes from ₹800/mo.",
-    url: `${siteConfig.urls.siteUrl}/exams/neet-pg-kpsc-ca-reading-room`,
-  },
-};
+  path: "/exams/neet-pg-kpsc-ca-reading-room",
+  ogDescription:
+    "24/7 quiet AC study cabins in Kuravankonam with individual desk sockets, dual-band fiber Wi-Fi, recline spacing, and flexible passes from ₹800/mo.",
+});
 
 const COHORTS = [
   {

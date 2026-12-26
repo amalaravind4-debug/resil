@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
 import GeoPageShell from "@/components/GeoPageShell";
 import { siteConfig } from "@/lib/site-config";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Reading Room for Kowdiar, Pattom, Plammoodu & Ambalamukku | Resilience",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Kowdiar, Pattom, Plammoodu & Ambalamukku Study Hall",
   description:
     "Commute guide from Kowdiar, Pattom, Plammoodu, Ambalamukku, Nanthankode, Muttada, and Vellayambalam to Resilience Reading Room on Market Road, Kuravankonam 695003.",
-  alternates: {
-    canonical: `${siteConfig.urls.siteUrl}/areas/kowdiar-pattom-plamood-ambalamukku`,
-  },
-  openGraph: {
-    title: "Kowdiar, Pattom, Plammoodu & Ambalamukku Study Hall Guide | Resilience",
-    description:
-      "Commute times (4–8 minutes) to Resilience Reading Room on Market Road, Kuravankonam 695003 with 2-wheeler parking.",
-    url: `${siteConfig.urls.siteUrl}/areas/kowdiar-pattom-plamood-ambalamukku`,
-  },
-};
+  path: "/areas/kowdiar-pattom-plamood-ambalamukku",
+  ogDescription:
+    "Commute times (4–8 minutes) to Resilience Reading Room on Market Road, Kuravankonam 695003 with 2-wheeler parking.",
+});
 
 const CORRIDOR_ZONES = [
   { zone: "Kuravankonam & Kowdiar", details: "Major civil services coaching corridor, residential PGs, and student hostels within walking distance." },

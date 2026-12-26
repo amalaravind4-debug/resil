@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
 import GeoPageShell from "@/components/GeoPageShell";
-import { siteConfig } from "@/lib/site-config";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title:
-    "Public Reading Halls vs Paid Private Study Cabins in Thiruvananthapuram | Resilience",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Public Libraries vs Paid Study Cabins in Trivandrum",
   description:
     "Objective comparison between public institutional reading halls and private 24/7 AC study cabins capped at 50–150 seats at Resilience Reading Room Kuravankonam: laptops, outside books, sockets, Wi-Fi & hours.",
-  alternates: {
-    canonical: `${siteConfig.urls.siteUrl}/guides/public-libraries-vs-paid-reading-rooms-trivandrum`,
-  },
-  openGraph: {
-    title: "Public Reading Halls vs. Paid Study Cabins in Thiruvananthapuram",
-    description:
-      "Compare laptops, hours, desk sockets, lockable storage, and 50–150 seat quiet study standards in Kuravankonam.",
-    url: `${siteConfig.urls.siteUrl}/guides/public-libraries-vs-paid-reading-rooms-trivandrum`,
-  },
-};
+  path: "/guides/public-libraries-vs-paid-reading-rooms-trivandrum",
+  ogDescription:
+    "Compare laptops, hours, desk sockets, lockable storage, and 50–150 seat quiet study standards in Kuravankonam.",
+});
 
 const COMPARISON_MATRIX = [
   {

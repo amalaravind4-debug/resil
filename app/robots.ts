@@ -23,7 +23,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: AI_AND_SEARCH_CRAWLERS.map((userAgent) => ({
       userAgent,
       allow: ["/", "/llms.txt", "/llms-full.txt"],
-      disallow: ["/admin/"],
+      disallow: ["/admin/", "/api/"],
     })),
     sitemap: `${baseUrl}/sitemap.xml`,
     host: baseUrl,

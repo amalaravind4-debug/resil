@@ -165,7 +165,6 @@ export default function QrPrintExperience() {
                               fill
                               sizes="240px"
                               className="object-contain"
-                              priority
                             />
                           </div>
 
@@ -185,7 +184,6 @@ export default function QrPrintExperience() {
                             fill
                             sizes="270px"
                             className="object-contain object-top"
-                            priority
                           />
                         </div>
                       )}

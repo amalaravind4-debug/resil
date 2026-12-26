@@ -213,7 +213,7 @@ export const siteConfig = {
       billing: "24h full-day · ₹250 deposit",
       deposit: 250,
       highlight: "Full-day entry · Flexible desk",
-      ctaText: "Ask on BookMyCabin",
+      ctaText: "View on BookMyCabin",
     },
     {
       id: "four-hour-daily-pass",
@@ -224,7 +224,7 @@ export const siteConfig = {
       billing: "4 hrs/day · ₹250 deposit",
       deposit: 250,
       highlight: "4-hour daily AC & Wi-Fi access",
-      ctaText: "Ask on BookMyCabin",
+      ctaText: "View on BookMyCabin",
     },
   ] as PricingPlan[],
 

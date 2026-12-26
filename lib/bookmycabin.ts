@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { siteConfig, type PricingPlan } from "@/lib/site-config";
 
 export interface BookMyCabinScheme {
@@ -87,14 +88,14 @@ function mapSchemeToPlan(
     highlight: isFullDay
       ? "Full-day entry · Flexible desk"
       : `${Math.round(scheme.hours || 4)}-hour daily AC & Wi-Fi access`,
-    ctaText: "Ask on BookMyCabin",
+    ctaText: "View on BookMyCabin",
   };
 }
 
-export async function fetchBookMyCabinLivePlans(): Promise<BookMyCabinLivePayload> {
+async function fetchBookMyCabinLivePlansUncached(): Promise<BookMyCabinLivePayload> {
   try {
     const res = await fetch(BOOKMYCABIN_PUBLIC_ENDPOINT, {
-      next: { revalidate: 1800 },
+      next: { revalidate: 300 },
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(5000),
     });
@@ -145,7 +146,8 @@ export async function fetchBookMyCabinLivePlans(): Promise<BookMyCabinLivePayloa
       bookableSeats,
       plans: plans.length > 0 ? plans : siteConfig.pricing,
     };
-  } catch {
+  } catch (err) {
+    console.warn("[bookmycabin] Live plans fetch failed, using fallback:", err);
     return {
       source: "fallback",
       syncedAt: new Date().toISOString(),
@@ -154,3 +156,5 @@ export async function fetchBookMyCabinLivePlans(): Promise<BookMyCabinLivePayloa
     };
   }
 }
+
+export const fetchBookMyCabinLivePlans = cache(fetchBookMyCabinLivePlansUncached);

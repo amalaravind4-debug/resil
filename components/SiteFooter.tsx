@@ -24,6 +24,7 @@ export default function SiteFooter({
                   src="/images/resilience-logo.png"
                   alt="Resilience Reading Room"
                   fill
+                  sizes="32px"
                   className="object-contain"
                 />
               </div>

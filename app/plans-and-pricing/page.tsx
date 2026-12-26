@@ -4,23 +4,18 @@ import LivePricingSection from "@/components/LivePricingSection";
 import FaqAccordion from "@/components/FaqAccordion";
 import { fetchBookMyCabinLivePlans } from "@/lib/bookmycabin";
 import { siteConfig } from "@/lib/site-config";
+import { buildPageMetadata } from "@/lib/metadata";
 
 export const revalidate = 1800;
 
-export const metadata: Metadata = {
-  title: "Plans & Live Pricing | Resilience Reading Room Kuravankonam",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Plans & Live Pricing in Kuravankonam",
   description:
     "Live BookMyCabin-synced fees at Resilience Reading Room, Kuravankonam: 4-Hour Daily Pass ₹800/mo, Monthly Temporary Pass ₹1,200/mo, Dedicated Monthly Seat ₹1,800/mo, Super Saver ₹4,800/3 mo.",
-  alternates: {
-    canonical: `${siteConfig.urls.siteUrl}/plans-and-pricing`,
-  },
-  openGraph: {
-    title: "Plans & Live Pricing | Resilience Reading Room Kuravankonam",
-    description:
-      "Synced BookMyCabin tariffs from ₹800/mo plus self-service QR printing from ₹0.85/page in Kuravankonam, Kowdiar 695003.",
-    url: `${siteConfig.urls.siteUrl}/plans-and-pricing`,
-  },
-};
+  path: "/plans-and-pricing",
+  ogDescription:
+    "Synced BookMyCabin tariffs from ₹800/mo plus self-service QR printing from ₹0.85/page in Kuravankonam, Kowdiar 695003.",
+});
 
 export default async function PlansAndPricingPage() {
   const livePlansData = await fetchBookMyCabinLivePlans();

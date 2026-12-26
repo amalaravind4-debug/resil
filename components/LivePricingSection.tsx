@@ -16,6 +16,14 @@ export default function LivePricingSection({
   const [data, setData] = useState<BookMyCabinLivePayload>(initialData);
 
   useEffect(() => {
+    // Skip redundant mount re-fetch when SSR initialData is already fresh (<5 min)
+    const syncedTime = Date.parse(initialData.syncedAt);
+    const isFreshLive =
+      initialData.source === "bookmycabin" &&
+      !Number.isNaN(syncedTime) &&
+      Date.now() - syncedTime < 5 * 60 * 1000;
+    if (isFreshLive) return;
+
     let active = true;
     fetch("/api/plans", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
@@ -30,7 +38,7 @@ export default function LivePricingSection({
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialData.source, initialData.syncedAt]);
 
   const plans = data.plans;
   const gridColsClass =
@@ -103,7 +111,7 @@ export default function LivePricingSection({
               <p className="mt-1 text-[11px] font-mono text-white/50">
                 {plan.billing}
               </p>
-              <p className="mt-3 pt-3 border-t border-white/[0.08] text-xs text-white/65 truncate">
+              <p className="mt-3 pt-3 border-t border-white/[0.08] text-xs text-white/65 line-clamp-2">
                 {plan.highlight}
               </p>
             </div>

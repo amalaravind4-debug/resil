@@ -4,24 +4,19 @@ import GeoPageShell from "@/components/GeoPageShell";
 import { siteConfig } from "@/lib/site-config";
 import { fetchBookMyCabinLivePlans } from "@/lib/bookmycabin";
 import { fetchGoogleReviewsLive } from "@/lib/google-reviews";
+import { buildPageMetadata } from "@/lib/metadata";
 
 export const revalidate = 1800;
 
 export async function generateMetadata(): Promise<Metadata> {
   const liveReviews = await fetchGoogleReviewsLive();
 
-  return {
-    title: `Student Reviews & ${liveReviews.rating}★ Rating | Resilience Reading Room Kuravankonam`,
+  return buildPageMetadata({
+    title: `Student Reviews & ${liveReviews.rating}★ Google Rating`,
     description: `Resilience Reading Room holds a ${liveReviews.rating} out of 5.0 Google rating across ${liveReviews.reviewCount} reviews in Kuravankonam, Kowdiar, Thiruvananthapuram. Read verified highlights and ratings overview.`,
-    alternates: {
-      canonical: `${siteConfig.urls.siteUrl}/reviews`,
-    },
-    openGraph: {
-      title: `Student Reviews & ${liveReviews.rating}★ Rating | Resilience Reading Room Kuravankonam`,
-      description: `${liveReviews.rating} out of 5.0 average rating across ${liveReviews.reviewCount} Google reviews in Kuravankonam, Kowdiar, Thiruvananthapuram.`,
-      url: `${siteConfig.urls.siteUrl}/reviews`,
-    },
-  };
+    path: "/reviews",
+    ogDescription: `${liveReviews.rating} out of 5.0 average rating across ${liveReviews.reviewCount} Google reviews in Kuravankonam, Kowdiar, Thiruvananthapuram.`,
+  });
 }
 
 export default async function ReviewsPage() {
@@ -47,6 +42,7 @@ export default async function ReviewsPage() {
       plans={live.plans}
       includeAggregateRating={true}
       reviewStats={reviewStats}
+      reviews={liveReviews.reviews}
     >
       <section className="grid gap-5 md:grid-cols-2">
         <div className="rounded-xl border border-emerald-500/30 bg-[#111318] p-6 space-y-3">

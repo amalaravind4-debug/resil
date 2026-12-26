@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import { siteConfig } from "@/lib/site-config";
+
+export const DEFAULT_OG_IMAGE = {
+  url: "/images/og-resilience.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Resilience Reading Room 24/7 AC study cabins in Kuravankonam, Thiruvananthapuram",
+};
+
+interface BuildPageMetadataInput {
+  title: string;
+  description: string;
+  path: string;
+  ogTitle?: string;
+  ogDescription?: string;
+}
+
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  ogTitle,
+  ogDescription,
+}: BuildPageMetadataInput): Metadata {
+  const canonicalUrl = `${siteConfig.urls.siteUrl}${path}`;
+  const resolvedOgTitle = ogTitle ?? `${title} | ${siteConfig.brand.name}`;
+  const resolvedOgDesc = ogDescription ?? description;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      type: "website",
+      locale: "en_IN",
+      siteName: siteConfig.brand.name,
+      url: canonicalUrl,
+      title: resolvedOgTitle,
+      description: resolvedOgDesc,
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: resolvedOgTitle,
+      description: resolvedOgDesc,
+      images: [DEFAULT_OG_IMAGE.url],
+    },
+  };
+}

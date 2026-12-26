@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
 import GeoPageShell from "@/components/GeoPageShell";
-import { siteConfig } from "@/lib/site-config";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Facilities, Clean Washrooms, 50–150 Seat Focus & Wi-Fi Specs | Resilience",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Facilities, Ergonomic Cabins & Wi-Fi Specs",
   description:
     "Verified reading room specs in Kuravankonam, Thiruvananthapuram: 130 cabins within our 50–150 seat distraction-free standard, 13-hour AC (8:30 AM–9:30 PM), exhaust-ventilated washrooms, discussion & dining rooms, Bookie AI & Bookiementor.",
-  alternates: {
-    canonical: `${siteConfig.urls.siteUrl}/facilities`,
-  },
-  openGraph: {
-    title: "Facilities, Ergonomic Seating & 50–150 Seat Spec | Resilience",
-    description:
-      "Measured reading room specifications in Kuravankonam: back-and-spine ergonomic chairs, spacious recline clearance, above-ground hall, 13h AC, and RO water.",
-    url: `${siteConfig.urls.siteUrl}/facilities`,
-  },
-};
+  path: "/facilities",
+  ogDescription:
+    "Measured reading room specifications in Kuravankonam: back-and-spine ergonomic chairs, spacious recline clearance, above-ground hall, 13h AC, and RO water.",
+});
 
 const FACILITY_SPEC_ROWS = [
   {

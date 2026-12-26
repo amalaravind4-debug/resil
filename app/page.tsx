@@ -72,7 +72,7 @@ export default async function Page() {
 
       <main>
         {/* 1. Original Framer Motion 80-Frame Cabin Disassembly */}
-        <CabinScrollExperience />
+        <CabinScrollExperience reviewStats={reviewStats} />
 
         {/* 2. India's First AI Integrated Reading Room (Conversational Mascots) */}
         <AiEcosystemSection />

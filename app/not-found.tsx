@@ -13,6 +13,7 @@ export default function NotFound() {
               src="/images/resilience-logo.png"
               alt="Resilience Reading Room Emblem"
               fill
+              sizes="32px"
               className="object-contain"
             />
           </div>

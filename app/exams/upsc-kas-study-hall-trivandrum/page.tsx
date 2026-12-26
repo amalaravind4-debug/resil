@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
 import GeoPageShell from "@/components/GeoPageShell";
-import { siteConfig } from "@/lib/site-config";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "UPSC & KAS Study Hall in Trivandrum (Kuravankonam) | Resilience Reading Room",
+export const metadata: Metadata = buildPageMetadata({
+  title: "UPSC & KAS Study Hall in Trivandrum",
   description:
     "Focused UPSC & Kerala Administrative Service (KAS) study cabins in Kuravankonam. Intentionally kept within 50–150 seats (130 cabins) for zero distraction, lockable storage, 13h AC, ₹0.85/pg QR PDF printing, and Bookiementor (TES).",
-  alternates: {
-    canonical: `${siteConfig.urls.siteUrl}/exams/upsc-kas-study-hall-trivandrum`,
-  },
-  openGraph: {
-    title: "UPSC & KAS Study Hall in Kuravankonam | Resilience Reading Room",
-    description:
-      "50–150 seat zero-distraction study hall (130 cabins) in Kuravankonam with spine-focused ergonomic chairs, lockable storage, and ₹0.85/pg QR printing.",
-    url: `${siteConfig.urls.siteUrl}/exams/upsc-kas-study-hall-trivandrum`,
-  },
-};
+  path: "/exams/upsc-kas-study-hall-trivandrum",
+  ogDescription:
+    "50–150 seat zero-distraction study hall (130 cabins) in Kuravankonam with spine-focused ergonomic chairs, lockable storage, and ₹0.85/pg QR printing.",
+});
 
 const UPSC_FEATURES = [
   {

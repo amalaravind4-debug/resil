@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
 import GeoPageShell from "@/components/GeoPageShell";
 import FaqAccordion from "@/components/FaqAccordion";
-import { siteConfig, type FAQItem } from "@/lib/site-config";
+import { type FAQItem } from "@/lib/site-config";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Reading Room on Market Road, Kuravankonam | Resilience Reading Room",
+export const metadata: Metadata = buildPageMetadata({
+  title: "24/7 Reading Room on Market Road, Kuravankonam",
   description:
     "Quiet 24/7 AC reading room at TC 24/1816-4, Market Road, Kuravankonam, Kowdiar 695003 (~320m from Kuravankonam Junction). Deliberately capped within 50–150 seats for distraction-free study.",
-  alternates: {
-    canonical: `${siteConfig.urls.siteUrl}/kuravankonam-study-cabins`,
-  },
-  openGraph: {
-    title: "24/7 Reading Room on Market Road, Kuravankonam | Resilience",
-    description:
-      "130 study cabins within a 50–150 seat zero-distraction design on Market Road, Kuravankonam 695003. Above-ground floor, 13h AC, and back-and-spine ergonomic chairs.",
-    url: `${siteConfig.urls.siteUrl}/kuravankonam-study-cabins`,
-  },
-};
+  path: "/kuravankonam-study-cabins",
+  ogDescription:
+    "130 study cabins within a 50–150 seat zero-distraction design on Market Road, Kuravankonam 695003. Above-ground floor, 13h AC, and back-and-spine ergonomic chairs.",
+});
 
 const LANDMARKS = [
   { landmark: "Market Road Entrance (TC 24/1816-4)", proximity: "Branch location" },

@@ -1,11 +1,15 @@
 import { siteConfig } from "@/lib/site-config";
 import { fetchBookMyCabinLivePlans } from "@/lib/bookmycabin";
+import { fetchGoogleReviewsLive } from "@/lib/google-reviews";
 
 export const revalidate = 1800;
 
 export async function GET() {
   const base = siteConfig.urls.siteUrl;
-  const live = await fetchBookMyCabinLivePlans();
+  const [live, liveReviews] = await Promise.all([
+    fetchBookMyCabinLivePlans(),
+    fetchGoogleReviewsLive(),
+  ]);
 
   const planDetails = live.plans
     .map(
@@ -36,6 +40,7 @@ export async function GET() {
 - Hours: Open 24/7 year-round with inverter backup
 - Air Conditioning Schedule: 13 hours daily (8:30 AM – 9:30 PM)
 - Contact: ${siteConfig.location.displayPhone} | ${siteConfig.location.email}
+- Public Rating: ${liveReviews.rating} / 5.0 across ${liveReviews.reviewCount} Google reviews (source: ${liveReviews.source})
 - Live Map & Booking: ${siteConfig.urls.bookMyCabin.branchUrl}
 - Maps & Directions: ${siteConfig.urls.google.businessProfileUrl}
 

@@ -8,10 +8,25 @@ export const MobileBookingBar: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    const cabinSection = document.getElementById("cabin");
+
+    // On homepage, wait until user scrolls past the sticky #cabin hero
+    // so the bar never covers Phase 1–3 cards/CTAs on mobile.
+    if (cabinSection && typeof IntersectionObserver !== "undefined") {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          setIsVisible(!entry.isIntersecting && window.scrollY > 200);
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(cabinSection);
+      return () => observer.disconnect();
+    }
+
     const handleScroll = () => {
-      // Show only after scrolling past the first 200px
       setIsVisible(window.scrollY > 200);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -61,4 +76,3 @@ export const MobileBookingBar: React.FC = () => {
 };
 
 export default MobileBookingBar;
-

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
+import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
 
 const manrope = localFont({
   src: "./fonts/manrope-latin.woff2",
@@ -67,21 +68,14 @@ export const metadata: Metadata = {
     description:
       "130 private study cabins in Kuravankonam, Kowdiar (695003). Open 24/7 with 13h daily AC and live BookMyCabin booking.",
     siteName: "Resilience Reading Room",
-    images: [
-      {
-        url: "/resil-animation/ezgif-frame-001.jpg",
-        width: 1080,
-        height: 1920,
-        alt: "Resilience Reading Room study cabin in Kuravankonam",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Resilience Reading Room | 24/7 Study Space in Kuravankonam",
     description:
       "130 private study cabins, 13h daily AC (8:30 AM – 9:30 PM), fiber Wi-Fi, and live booking on BookMyCabin from ₹800/mo.",
-    images: ["/resil-animation/ezgif-frame-001.jpg"],
+    images: [DEFAULT_OG_IMAGE.url],
   },
   icons: {
     icon: "/favicon.ico",

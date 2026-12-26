@@ -196,6 +196,7 @@ export default function TheSpaceGallery() {
                   src={selectedImage.src}
                   alt={selectedImage.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 768px"
                   className="object-contain"
                 />
               </div>

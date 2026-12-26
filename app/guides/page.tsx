@@ -4,21 +4,16 @@ import { ArrowRight } from "lucide-react";
 import GeoPageShell from "@/components/GeoPageShell";
 import FaqAccordion from "@/components/FaqAccordion";
 import { siteConfig } from "@/lib/site-config";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Thiruvananthapuram Study Room, Chair Ergonomics & Aspirant Guides | Resilience",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Thiruvananthapuram Study Space Guides & FAQs",
   description:
     "Guides on choosing an ergonomic study chair (back & spine support vs headrest), ideal cabin spacing for leaning back & napping, ground-floor vs above-ground study halls, why Resilience caps at 50–150 seats (130 cabins), and bilingual FAQs.",
-  alternates: {
-    canonical: `${siteConfig.urls.siteUrl}/guides`,
-  },
-  openGraph: {
-    title: "Study Room Guides, Chair Ergonomics & FAQs | Resilience Reading Room",
-    description:
-      "How to pick an ergonomic study chair, ideal cabin recline spacing, above-ground vs ground-floor focus, and Thiruvananthapuram study comparisons.",
-    url: `${siteConfig.urls.siteUrl}/guides`,
-  },
-};
+  path: "/guides",
+  ogDescription:
+    "How to pick an ergonomic study chair, ideal cabin recline spacing, above-ground vs ground-floor focus, and Thiruvananthapuram study comparisons.",
+});
 
 const DESIGN_PRINCIPLES = [
   {
@@ -66,6 +61,20 @@ const GUIDE_CARDS = [
     title: "BookMyCabin Plans, Deposits & Self-Print Pricing",
     summary:
       "Live-synced ₹800–₹1,800/mo tariffs alongside Konica Minolta bizhub 195 QR print rates from ₹0.85/page.",
+  },
+  {
+    href: "/exams/upsc-kas-study-hall-trivandrum",
+    tag: "Exam Hub",
+    title: "UPSC & KAS Silent Study Hall in Trivandrum",
+    summary:
+      "50–150 seat zero-distraction study cabins, lockable Mains storage, Bookiementor (TES), and ₹0.85/page notes printing.",
+  },
+  {
+    href: "/exams/neet-pg-kpsc-ca-reading-room",
+    tag: "Exam & Work Hub",
+    title: "NEET-PG, KPSC, CA & Remote Work Cabins",
+    summary:
+      "24/7 quiet AC cabins with high-speed dual-band Wi-Fi, personal desk sockets, and flexible passes from ₹800/mo.",
   },
 ];
 

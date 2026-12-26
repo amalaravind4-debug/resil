@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
+import NextImage from "next/image";
+import Link from "next/link";
 import {
   AnimatePresence,
   motion,
@@ -8,8 +10,9 @@ import {
   useSpring,
   useMotionValueEvent,
 } from "framer-motion";
-import { ArrowUpRight, MessageCircle, MoveHorizontal } from "lucide-react";
+import { ArrowUpRight, MessageCircle, MoveHorizontal, Star } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import type { ReviewStats } from "@/lib/schema";
 import LiveSeatAvailabilityBadge from "@/components/LiveSeatAvailabilityBadge";
 
 const TOTAL_FRAMES = 80;
@@ -19,7 +22,14 @@ const getFrameUrl = (index: number): string => {
   return `/resil-animation/ezgif-frame-${paddedIndex}.jpg`;
 };
 
-export default function CabinScrollExperience() {
+export default function CabinScrollExperience({
+  reviewStats,
+}: {
+  reviewStats?: ReviewStats;
+}) {
+  const rating = reviewStats?.rating ?? siteConfig.location.telemetry.rating;
+  const reviewCount =
+    reviewStats?.reviewCount ?? siteConfig.location.telemetry.reviewCount;
   const containerRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(TOTAL_FRAMES).fill(null));
@@ -168,6 +178,16 @@ export default function CabinScrollExperience() {
 
   useEffect(() => {
     let mounted = true;
+    let idleHandle: number | null = null;
+    let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const navWithConn = navigator as Navigator & {
+      connection?: { saveData?: boolean };
+    };
+    const saveData = Boolean(navWithConn.connection?.saveData);
 
     const frame0 = new Image();
     frame0.src = getFrameUrl(0);
@@ -182,8 +202,11 @@ export default function CabinScrollExperience() {
       }
       requestAnimationFrame(() => drawFrame(0));
 
+      // Respect reduced motion / data saver by skipping 79-frame eager preload
+      if (prefersReducedMotion || saveData) return;
+
       let currentIdx = 1;
-      const batchSize = 12;
+      const batchSize = 8;
 
       const loadNextBatch = () => {
         if (!mounted || currentIdx >= TOTAL_FRAMES) return;
@@ -202,16 +225,38 @@ export default function CabinScrollExperience() {
         }
         currentIdx = end;
         if (currentIdx < TOTAL_FRAMES) {
-          setTimeout(loadNextBatch, 10);
+          timeoutHandle = setTimeout(loadNextBatch, 40);
         }
       };
 
-      setTimeout(loadNextBatch, 10);
+      const startPreload = () => {
+        if (mounted) loadNextBatch();
+      };
+
+      if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+        idleHandle = (
+          window as Window & {
+            requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number;
+          }
+        ).requestIdleCallback(startPreload, { timeout: 1200 });
+      } else {
+        timeoutHandle = setTimeout(startPreload, 200);
+      }
     };
 
     return () => {
       mounted = false;
       if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
+      if (timeoutHandle) clearTimeout(timeoutHandle);
+      if (
+        idleHandle !== null &&
+        typeof window !== "undefined" &&
+        "cancelIdleCallback" in window
+      ) {
+        (
+          window as Window & { cancelIdleCallback: (id: number) => void }
+        ).cancelIdleCallback(idleHandle);
+      }
     };
   }, [drawFrame]);
 
@@ -297,6 +342,9 @@ export default function CabinScrollExperience() {
       style={{ backgroundColor: "rgb(239, 239, 237)" }}
       className="scroll-mt-16 relative h-[260vh] w-full select-none"
     >
+      <h1 className="sr-only">
+        Resilience Reading Room — Private 24/7 AC Study Cabins in Kuravankonam, Thiruvananthapuram
+      </h1>
       <div
         className="sticky top-0 flex h-[100svh] sm:h-screen w-full items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing touch-pan-y"
         onPointerDown={onPointerDown}
@@ -304,11 +352,20 @@ export default function CabinScrollExperience() {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
       >
-        <canvas ref={canvasRef} className="h-full w-full block" />
+        {/* SSR Poster for immediate Hero LCP before canvas hydrates */}
+        <NextImage
+          src="/resil-animation/ezgif-frame-001.jpg"
+          alt="Resilience Reading Room private wooden study cabin in Kuravankonam"
+          fill
+          priority
+          sizes="100vw"
+          className="pointer-events-none object-contain"
+        />
+        <canvas ref={canvasRef} className="relative z-10 h-full w-full block" />
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-[#090a0d]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-b from-transparent to-[#090a0d]" />
 
-        <div className="pointer-events-none absolute top-20 right-4 sm:right-6 flex items-center gap-2 rounded-full bg-[#0b0c10]/90 px-3 py-1 text-[11px] font-mono text-white/80 border border-white/[0.14] shadow-lg backdrop-blur-sm">
+        <div className="pointer-events-none absolute top-20 right-4 sm:right-6 z-20 flex items-center gap-2 rounded-full bg-[#0b0c10]/90 px-3 py-1 text-[11px] font-mono text-white/80 border border-white/[0.14] shadow-lg backdrop-blur-sm">
           <MoveHorizontal className="h-3 w-3 text-emerald-400 shrink-0" />
           <span className="hidden sm:inline">
             {isManualMode ? "Swiping cabin · Scroll to resume" : "Scroll or swipe"}
@@ -334,20 +391,29 @@ export default function CabinScrollExperience() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.14, ease: "easeOut" }}
-              className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center px-4 pb-4 sm:pb-6 text-center"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center px-4 pb-4 sm:pb-6 text-center"
             >
               <div className="pointer-events-auto max-w-lg w-full rounded-2xl border border-white/[0.14] bg-[#0b0c10] px-5 py-4 shadow-2xl">
                 <span className="inline-block text-[11px] font-mono text-emerald-400">
                   India&apos;s First AI Integrated Reading Room · Kuravankonam
                 </span>
-                <h1 className="mt-1 text-xl sm:text-3xl font-semibold tracking-tight text-white">
+                <p className="mt-1 text-xl sm:text-3xl font-semibold tracking-tight text-white">
                   Private 24/7 Study Cabins in Kuravankonam
-                </h1>
+                </p>
                 <p className="mt-1 text-xs sm:text-sm text-white/70">
                   130 seats (50–150 cap) · 13h AC · Bookie AI &amp; Bookiementor
                 </p>
-                <div className="mt-2.5 flex justify-center">
+                <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
                   <LiveSeatAvailabilityBadge eager />
+                  <Link
+                    href="/reviews"
+                    className="inline-flex items-center gap-1 rounded-full border border-white/[0.12] bg-white/[0.04] px-2.5 py-1 text-[11px] font-mono text-emerald-300 hover:border-emerald-500/40 hover:text-emerald-200 transition-colors"
+                  >
+                    <Star className="h-3 w-3 fill-emerald-400 text-emerald-400" />
+                    <span>
+                      {rating} ({reviewCount} Google reviews)
+                    </span>
+                  </Link>
                 </div>
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                   <a
@@ -383,7 +449,7 @@ export default function CabinScrollExperience() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.14, ease: "easeOut" }}
-              className="pointer-events-none absolute inset-x-0 bottom-0 sm:inset-0 mx-auto flex max-w-7xl items-end sm:items-center justify-start px-4 pb-5 sm:px-6 lg:px-10 sm:pb-0"
+              className="pointer-events-none absolute inset-x-0 bottom-0 sm:inset-0 z-20 mx-auto flex max-w-7xl items-end sm:items-center justify-start px-4 pb-5 sm:px-6 lg:px-10 sm:pb-0"
             >
               <div className="max-w-xs lg:max-w-[270px] w-full rounded-xl border border-white/[0.14] bg-[#0b0c10] p-4 shadow-2xl">
                 <span className="text-[11px] font-mono text-emerald-400">
@@ -406,7 +472,7 @@ export default function CabinScrollExperience() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.14, ease: "easeOut" }}
-              className="pointer-events-none absolute inset-x-0 bottom-0 sm:inset-0 mx-auto flex max-w-7xl items-end sm:items-center justify-end px-4 pb-5 sm:px-6 lg:px-10 sm:pb-0"
+              className="pointer-events-none absolute inset-x-0 bottom-0 sm:inset-0 z-20 mx-auto flex max-w-7xl items-end sm:items-center justify-end px-4 pb-5 sm:px-6 lg:px-10 sm:pb-0"
             >
               <div className="max-w-xs lg:max-w-[270px] w-full rounded-xl border border-white/[0.14] bg-[#0b0c10] p-4 shadow-2xl">
                 <span className="text-[11px] font-mono text-emerald-400">
@@ -429,7 +495,7 @@ export default function CabinScrollExperience() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.14, ease: "easeOut" }}
-              className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center px-4 pb-4 sm:pb-6 text-center"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center px-4 pb-4 sm:pb-6 text-center"
             >
               <div className="pointer-events-auto max-w-md w-full rounded-2xl border border-white/[0.14] bg-[#0b0c10] p-5 shadow-2xl">
                 <span className="text-[11px] font-mono text-emerald-400">

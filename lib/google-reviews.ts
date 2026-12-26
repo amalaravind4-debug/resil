@@ -181,7 +181,8 @@ async function fetchGoogleReviewsLiveUncached(): Promise<GoogleReviewsLivePayloa
     }
 
     return mapPlaceToPayload(place);
-  } catch {
+  } catch (err) {
+    console.warn("[google-reviews] Places API fetch failed, using fallback:", err);
     return buildFallbackPayload();
   }
 }

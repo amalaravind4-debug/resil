@@ -9,9 +9,9 @@ import { siteConfig } from "@/lib/site-config";
 const NAV_LINKS = [
   { label: "Cabin", href: "/#cabin" },
   { label: "AI", href: "/#ai" },
-  { label: "Zones", href: "/#zones" },
-  { label: "QR Print", href: "/#printing" },
+  { label: "Facilities", href: "/facilities" },
   { label: "Plans", href: "/plans-and-pricing" },
+  { label: "Reviews", href: "/reviews" },
   { label: "Guides", href: "/guides" },
 ];
 
@@ -27,6 +27,7 @@ export default function SiteHeader() {
               src="/images/resilience-logo.png"
               alt="Resilience Reading Room"
               fill
+              sizes="32px"
               className="object-contain"
               priority
             />
@@ -106,6 +107,16 @@ export default function SiteHeader() {
               </Link>
             ))}
           </nav>
+          <a
+            href={siteConfig.urls.whatsapp.chatUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+            className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+          >
+            <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
+            <span>WhatsApp {siteConfig.location.displayPhone}</span>
+          </a>
         </div>
       )}
     </header>
