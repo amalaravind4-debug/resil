@@ -6,14 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --test tests/bookmycabin.test.mjs tests/showcase-invariants.test.mjs tests/seo-invariants.test.mjs",
+    "test:smoke": "node --test tests/smoke-routes.test.mjs"
   },
   "dependencies": {
+    "@types/three": "^0.188.0",
     "framer-motion": "^12.4.7",
     "lucide-react": "^1.16.0",
     "next": "^15.1.7",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@types/node": "^22.13.1",

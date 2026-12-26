@@ -22,6 +22,10 @@ export async function GET() {
     .map((h) => `- ${h.area}: ${h.time}`)
     .join("\n");
 
+  const extendedLines = siteConfig.extendedCorridors
+    .map((c) => `- ${c.area}: ${c.distance} (${c.route})`)
+    .join("\n");
+
   const faqLines = siteConfig.faqs
     .map((f) => `### ${f.question}\n${f.answer}`)
     .join("\n\n");
@@ -61,15 +65,20 @@ ${planDetails}
 ## 5. Catchment & Commute Times to Kuravankonam 695003
 ${transitLines}
 
+### Additional Thiruvananthapuram Corridors Served
+${extendedLines}
+
 ## 6. Frequently Asked Questions (English & Malayalam)
 ${faqLines}
 
 ## 7. Indexable URLs on ${base}
 - ${base}/
+- ${base}/best-reading-room-thiruvananthapuram
 - ${base}/plans-and-pricing
 - ${base}/facilities
 - ${base}/kuravankonam-study-cabins
 - ${base}/areas/kowdiar-pattom-plamood-ambalamukku
+- ${base}/areas/peroorkada-marappalam-palayam-thampanoor
 - ${base}/exams/upsc-kas-study-hall-trivandrum
 - ${base}/exams/neet-pg-kpsc-ca-reading-room
 - ${base}/reviews

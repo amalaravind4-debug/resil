@@ -3,11 +3,26 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  compress: true,
   outputFileTracingRoot: path.join(__dirname),
+  experimental: {
+    optimizePackageImports: ["lucide-react", "framer-motion"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+  },
+  async headers() {
+    const immutable = [
+      { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+    ];
+    return [
+      { source: "/showcase/:path*", headers: immutable },
+      { source: "/gallery/:path*", headers: immutable },
+      { source: "/frames/:path*", headers: immutable },
+      { source: "/images/:path*", headers: immutable },
+    ];
   },
 };
 

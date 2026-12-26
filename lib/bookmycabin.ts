@@ -20,17 +20,43 @@ export interface BookMyCabinScheme {
   full?: boolean;
 }
 
+export type SeatCellType = "seat" | "ac" | "entry" | "bathroom" | "other";
+
+export interface BookMyCabinSeatCell {
+  id: string;
+  label: string;
+  row: number;
+  col: number;
+  type: SeatCellType;
+  vacant: boolean;
+  held: boolean;
+}
+
+export interface BookMyCabinSeatSummary {
+  vacantCount: number;
+  queueWaiting: number;
+  bookableCount: number;
+}
+
+export interface BookMyCabinSeatLayout extends BookMyCabinSeatSummary {
+  rows: number;
+  cols: number;
+  items: BookMyCabinSeatCell[];
+}
+
 export interface BookMyCabinLivePayload {
   source: "bookmycabin" | "fallback";
   syncedAt: string;
   bookableSeats: number;
   plans: PricingPlan[];
+  seatSummary?: BookMyCabinSeatSummary;
+  seatLayout?: BookMyCabinSeatLayout;
 }
 
 const BOOKMYCABIN_PUBLIC_ENDPOINT =
   "https://bookmycabin.in/api/public/rooms/resilience-reading-room-kuravankonam";
 
-function normalizeSchemeName(raw: string): string {
+export function normalizeSchemeName(raw: string): string {
   return raw
     .trim()
     .replace(/\btemperory\b/gi, "Temporary")
@@ -38,13 +64,14 @@ function normalizeSchemeName(raw: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-function mapSchemeToPlan(
+export function mapSchemeToPlan(
   scheme: BookMyCabinScheme,
   baseMonthlyPrice: number
 ): PricingPlan {
   const name = normalizeSchemeName(scheme.name);
   const deposit = Math.round(scheme.deposit || 0);
-  const depositText = deposit > 0 ? `₹${deposit.toLocaleString("en-IN")} deposit` : "No deposit";
+  const depositText =
+    deposit > 0 ? `₹${deposit.toLocaleString("en-IN")} deposit` : "No deposit";
 
   if (scheme.kind === "long_term" && (scheme.duration_months ?? 0) > 1) {
     const months = scheme.duration_months!;
@@ -52,9 +79,18 @@ function mapSchemeToPlan(
       scheme.effective_monthly_price ?? scheme.price / months
     );
     const savings = Math.max(0, baseMonthlyPrice * months - scheme.price);
-    const periodLabel = months === 3 ? "Quarterly" : months === 6 ? "Half-Yearly" : months === 12 ? "Annual" : `${months} mo`;
+    const periodLabel =
+      months === 3
+        ? "Quarterly"
+        : months === 6
+          ? "Half-Yearly"
+          : months === 12
+            ? "Annual"
+            : `${months} mo`;
     const badge =
-      savings > 0 ? `Save ₹${savings.toLocaleString("en-IN")} · ${periodLabel}` : periodLabel;
+      savings > 0
+        ? `Save ₹${savings.toLocaleString("en-IN")} · ${periodLabel}`
+        : periodLabel;
 
     return {
       id: scheme.id,
@@ -92,60 +128,124 @@ function mapSchemeToPlan(
   };
 }
 
+/** Pure parser for BookMyCabin public room JSON — exposes no private owner/student fields. */
+export function parseBookMyCabinPayload(
+  data: Record<string, unknown>,
+  syncedAt = new Date().toISOString()
+): BookMyCabinLivePayload {
+  const baseMonthly = Math.round(Number(data?.seat_default_price) || 1800);
+  const bookableSeats = siteConfig.location.telemetry.totalSeats;
+
+  const rawSeats = Array.isArray(data?.seats)
+    ? (data.seats as Array<Record<string, unknown>>)
+    : [];
+
+  let seatDeposit = 500;
+  if (rawSeats.length > 0) {
+    const sampleDeposit = Number(rawSeats[0]?.deposit);
+    if (!Number.isNaN(sampleDeposit) && sampleDeposit > 0) {
+      seatDeposit = Math.round(sampleDeposit);
+    }
+  }
+
+  const monthlySeatPlan: PricingPlan = {
+    id: "monthly-seat",
+    name: "Monthly Seat",
+    badge: "Dedicated Cabin",
+    price: baseMonthly,
+    cycle: "/mo",
+    billing: `Billed monthly · ₹${seatDeposit.toLocaleString("en-IN")} deposit`,
+    deposit: seatDeposit,
+    highlight: "Fixed cabin · Lockable locker",
+    ctaText: "Book Monthly",
+  };
+
+  const rawSchemes = Array.isArray(data?.schemes)
+    ? (data.schemes as BookMyCabinScheme[])
+    : [];
+
+  const activeSchemes = rawSchemes
+    .filter((s) => s.active !== false && s.public_listing_enabled !== false)
+    .sort((a, b) => b.price - a.price)
+    .map((s) => mapSchemeToPlan(s, baseMonthly));
+
+  const plans = [monthlySeatPlan, ...activeSchemes];
+
+  let seatLayout: BookMyCabinSeatLayout | undefined;
+  let seatSummary: BookMyCabinSeatSummary | undefined;
+  const floors = Array.isArray(data?.floors)
+    ? (data.floors as Array<Record<string, unknown>>)
+    : [];
+  const floor = floors[0];
+
+  if (rawSeats.length > 0) {
+    const items: BookMyCabinSeatCell[] = rawSeats
+      .map((s) => {
+        const row = Number(s.row);
+        const col = Number(s.col);
+        if (Number.isNaN(row) || Number.isNaN(col)) return null;
+        const rawType = String(s.type || "seat").toLowerCase();
+        const type: SeatCellType =
+          rawType === "seat" ||
+          rawType === "ac" ||
+          rawType === "entry" ||
+          rawType === "bathroom"
+            ? rawType
+            : "other";
+        return {
+          id: String(s.id ?? `${row}-${col}`),
+          label: String(s.label ?? ""),
+          row,
+          col,
+          type,
+          vacant: Boolean(s.vacant),
+          held: Boolean(s.held),
+        };
+      })
+      .filter((x): x is BookMyCabinSeatCell => x !== null);
+
+    const maxRow = Math.max(0, ...items.map((i) => i.row));
+    const maxCol = Math.max(0, ...items.map((i) => i.col));
+    const vacantCount = Math.max(0, Math.round(Number(data?.vacant_count) || 0));
+    const queueWaiting = Math.max(0, Math.round(Number(data?.queue_waiting) || 0));
+    const bookableCount =
+      Math.max(0, Math.round(Number(data?.bookable_count) || 0)) || bookableSeats;
+
+    seatSummary = { vacantCount, queueWaiting, bookableCount };
+    seatLayout = {
+      rows: Math.max(Number(floor?.rows) || 0, maxRow + 1),
+      cols: Math.max(Number(floor?.cols) || 0, maxCol + 1),
+      vacantCount,
+      queueWaiting,
+      bookableCount,
+      items,
+    };
+  }
+
+  return {
+    source: "bookmycabin",
+    syncedAt,
+    bookableSeats,
+    plans: plans.length > 0 ? plans : siteConfig.pricing,
+    seatSummary,
+    seatLayout,
+  };
+}
+
 async function fetchBookMyCabinLivePlansUncached(): Promise<BookMyCabinLivePayload> {
   try {
     const res = await fetch(BOOKMYCABIN_PUBLIC_ENDPOINT, {
-      next: { revalidate: 300 },
+      next: { revalidate: 1800 },
       headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(2000),
     });
 
     if (!res.ok) {
       throw new Error(`BookMyCabin returned HTTP ${res.status}`);
     }
 
-    const data = await res.json();
-    const baseMonthly = Math.round(Number(data?.seat_default_price) || 1800);
-    const bookableSeats = siteConfig.location.telemetry.totalSeats;
-
-    // Infer dedicated seat deposit from first seat or fallback ₹500
-    let seatDeposit = 500;
-    if (Array.isArray(data?.seats) && data.seats.length > 0) {
-      const sampleDeposit = Number(data.seats[0]?.deposit);
-      if (!Number.isNaN(sampleDeposit) && sampleDeposit > 0) {
-        seatDeposit = Math.round(sampleDeposit);
-      }
-    }
-
-    const monthlySeatPlan: PricingPlan = {
-      id: "monthly-seat",
-      name: "Monthly Seat",
-      badge: "Dedicated Cabin",
-      price: baseMonthly,
-      cycle: "/mo",
-      billing: `Billed monthly · ₹${seatDeposit.toLocaleString("en-IN")} deposit`,
-      deposit: seatDeposit,
-      highlight: "Fixed cabin · Lockable locker",
-      ctaText: "Book Monthly",
-    };
-
-    const rawSchemes: BookMyCabinScheme[] = Array.isArray(data?.schemes)
-      ? data.schemes
-      : [];
-
-    const activeSchemes = rawSchemes
-      .filter((s) => s.active !== false && s.public_listing_enabled !== false)
-      .sort((a, b) => b.price - a.price)
-      .map((s) => mapSchemeToPlan(s, baseMonthly));
-
-    const plans = [monthlySeatPlan, ...activeSchemes];
-
-    return {
-      source: "bookmycabin",
-      syncedAt: new Date().toISOString(),
-      bookableSeats,
-      plans: plans.length > 0 ? plans : siteConfig.pricing,
-    };
+    const data = (await res.json()) as Record<string, unknown>;
+    return parseBookMyCabinPayload(data);
   } catch (err) {
     console.warn("[bookmycabin] Live plans fetch failed, using fallback:", err);
     return {

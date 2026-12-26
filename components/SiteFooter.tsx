@@ -110,10 +110,26 @@ export default function SiteFooter({
               </li>
               <li>
                 <Link
+                  href="/best-reading-room-thiruvananthapuram"
+                  className="hover:text-white transition-colors"
+                >
+                  Best Reading Room Guide
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/areas/kowdiar-pattom-plamood-ambalamukku"
                   className="hover:text-white transition-colors"
                 >
                   Kowdiar, Pattom &amp; Plammoodu Guide
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/areas/peroorkada-marappalam-palayam-thampanoor"
+                  className="hover:text-white transition-colors"
+                >
+                  Peroorkada, Palayam &amp; Thampanoor Routes
                 </Link>
               </li>
               <li>

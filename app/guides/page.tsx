@@ -35,6 +35,20 @@ const DESIGN_PRINCIPLES = [
 
 const GUIDE_CARDS = [
   {
+    href: "/best-reading-room-thiruvananthapuram",
+    tag: "Buyer's Guide",
+    title: "How to Choose the Best Reading Room in Trivandrum & Kerala",
+    summary:
+      "7-point benchmark covering seat density caps, 13h AC, spine-support seating, live online booking, masked comparisons, and verified reviews.",
+  },
+  {
+    href: "/areas/peroorkada-marappalam-palayam-thampanoor",
+    tag: "City-Wide Routes",
+    title: "Peroorkada, Parambikonam, Marappalam, Murinjapalam, Palayam, Statue & Thampanoor",
+    summary:
+      "Approximate road distances and direct corridors to Market Road, Kuravankonam 695003 from across North and Central Thiruvananthapuram.",
+  },
+  {
     href: "/guides/public-libraries-vs-paid-reading-rooms-trivandrum",
     tag: "Comparison Guide",
     title: "Public Reading Halls vs. Paid Private Study Cabins",
