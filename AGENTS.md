@@ -13,7 +13,7 @@
 ## Verified Specifications
 - `130` wooden study cabins (capped within `50–150` seats, 24/7 open with inverter backup)
 - `13-hour` daily split AC (`8:30 AM – 9:30 PM`)
-- `4.8 / 5.0` rating across `21` public reviews
+- `4.9 / 5.0` rating across `38` public reviews (auto-synced via `fetchGoogleReviewsLive()`)
 - India's first AI integrated reading room: **Bookie AI (BMC)** & **Bookiementor (TES)**
 - On-site Konica Minolta `bizhub 195` QR self-print from `₹0.85/page`
 - Partitioned Discussion Room (dedicated Wi-Fi router & plugs), Closed-Door Dining Space, and Prayer Room

@@ -1,11 +1,15 @@
 import { siteConfig } from "@/lib/site-config";
 import { fetchBookMyCabinLivePlans } from "@/lib/bookmycabin";
+import { fetchGoogleReviewsLive } from "@/lib/google-reviews";
 
 export const revalidate = 1800;
 
 export async function GET() {
   const base = siteConfig.urls.siteUrl;
-  const live = await fetchBookMyCabinLivePlans();
+  const [live, liveReviews] = await Promise.all([
+    fetchBookMyCabinLivePlans(),
+    fetchGoogleReviewsLive(),
+  ]);
 
   const planLines = live.plans
     .map(
@@ -24,7 +28,7 @@ export async function GET() {
 - **Coordinates**: ${siteConfig.location.coordinates.latitude}, ${siteConfig.location.coordinates.longitude}
 - **Phone / WhatsApp**: ${siteConfig.location.displayPhone} (${siteConfig.urls.whatsapp.chatUrl})
 - **Live Booking**: ${siteConfig.urls.bookMyCabin.branchUrl}
-- **Public Rating**: ${siteConfig.location.telemetry.rating} / 5.0 (${siteConfig.location.telemetry.reviewCount} ratings)
+- **Public Rating**: ${liveReviews.rating} / 5.0 (${liveReviews.reviewCount} Google reviews, synced: ${liveReviews.source})
 
 ## Aspirant Chair, Cabin Spacing & Focus Guidance (Cited Principles)
 - **What study chair to choose for long hours?**: Choose a back-and-spine focused ergonomic chair rather than a headrest for long upright reading/writing, paired with generous cabin clearance so you can still lean back and take a brief nap (standard across all 130 cabins at Resilience Reading Room).
@@ -44,7 +48,7 @@ ${planLines}
 - [Kowdiar, Pattom, Plammoodu & Ambalamukku Guide](${base}/areas/kowdiar-pattom-plamood-ambalamukku): Commute guide across North/Central Thiruvananthapuram hubs.
 - [UPSC & KAS Study Hall](${base}/exams/upsc-kas-study-hall-trivandrum): Calm long-hour study environment within our 50–150 seat limit.
 - [NEET-PG, KPSC, CA & Remote Work](${base}/exams/neet-pg-kpsc-ca-reading-room): High-speed Wi-Fi and individual desk power sockets for laptops and online coursework.
-- [Verified Student Reviews](${base}/reviews): Public rating overview (4.8 / 5.0 across 21 ratings) and facility feedback.
+- [Verified Student Reviews](${base}/reviews): Public rating overview (${liveReviews.rating} / 5.0 across ${liveReviews.reviewCount} Google reviews) and facility feedback.
 - [Trivandrum Study Guides](${base}/guides): Local study comparisons and bilingual Malayalam/English FAQs.
 - [Full Knowledge Reference](${base}/llms-full.txt): Complete structured facts, FAQs (including "Why just 130 cabins?"), and specifications.
 `;

@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { ArrowUpRight, MessageCircle, MoveHorizontal } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import LiveSeatAvailabilityBadge from "@/components/LiveSeatAvailabilityBadge";
 
 const TOTAL_FRAMES = 80;
 
@@ -345,6 +346,9 @@ export default function CabinScrollExperience() {
                 <p className="mt-1 text-xs sm:text-sm text-white/70">
                   130 seats (50–150 cap) · 13h AC · Bookie AI &amp; Bookiementor
                 </p>
+                <div className="mt-2.5 flex justify-center">
+                  <LiveSeatAvailabilityBadge eager />
+                </div>
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                   <a
                     href={siteConfig.urls.bookMyCabin.branchUrl}
@@ -434,6 +438,9 @@ export default function CabinScrollExperience() {
                 <h2 className="mt-1 text-lg sm:text-xl font-semibold text-white">
                   Reserve your cabin from ₹800/mo
                 </h2>
+                <div className="mt-2.5 flex justify-center">
+                  <LiveSeatAvailabilityBadge />
+                </div>
                 <div className="mt-3.5 flex flex-col sm:flex-row items-center justify-center gap-2">
                   <a
                     href={siteConfig.urls.bookMyCabin.branchUrl}

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { ArrowUpRight, RefreshCw } from "lucide-react";
 import { siteConfig, type PricingPlan } from "@/lib/site-config";
 import type { BookMyCabinLivePayload } from "@/lib/bookmycabin";
+import LiveSeatAvailabilityBadge from "@/components/LiveSeatAvailabilityBadge";
 
 export default function LivePricingSection({
   initialData,
@@ -54,19 +55,22 @@ export default function LivePricingSection({
           </p>
         </div>
 
-        <a
-          href={siteConfig.urls.bookMyCabin.branchUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full border border-emerald-500/30 bg-emerald-500/[0.08] px-3 py-1 text-[11px] font-mono text-emerald-300 hover:bg-emerald-500/[0.14] transition-colors"
-        >
-          <RefreshCw className="h-3 w-3" />
-          <span>
-            {data.source === "bookmycabin"
-              ? "Auto-synced · BookMyCabin"
-              : "BookMyCabin Rates"}
-          </span>
-        </a>
+        <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+          <LiveSeatAvailabilityBadge />
+          <a
+            href={siteConfig.urls.bookMyCabin.branchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/[0.08] px-3 py-1 text-[11px] font-mono text-emerald-300 hover:bg-emerald-500/[0.14] transition-colors"
+          >
+            <RefreshCw className="h-3 w-3" />
+            <span>
+              {data.source === "bookmycabin"
+                ? "Auto-synced · BookMyCabin"
+                : "BookMyCabin Rates"}
+            </span>
+          </a>
+        </div>
       </div>
 
       <div className={`grid gap-4 ${gridColsClass}`}>

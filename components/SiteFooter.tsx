@@ -3,8 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import type { ReviewStats } from "@/lib/schema";
 
-export default function SiteFooter() {
+export default function SiteFooter({
+  reviewStats,
+}: {
+  reviewStats?: ReviewStats;
+}) {
+  const rating = reviewStats?.rating ?? siteConfig.location.telemetry.rating;
+  const reviewCount =
+    reviewStats?.reviewCount ?? siteConfig.location.telemetry.reviewCount;
   return (
     <footer className="border-t border-white/[0.08] bg-[#07080a] py-12 px-4 sm:px-6 pb-24 lg:pb-12">
       <div className="mx-auto max-w-6xl space-y-8">
@@ -77,7 +85,7 @@ export default function SiteFooter() {
               </li>
               <li>
                 <Link href="/reviews" className="hover:text-white transition-colors">
-                  Reviews ({siteConfig.location.telemetry.rating}★ · {siteConfig.location.telemetry.reviewCount})
+                  Reviews ({rating}★ · {reviewCount})
                 </Link>
               </li>
               <li>

@@ -96,8 +96,8 @@ export const siteConfig = {
     },
     telemetry: {
       totalSeats: 130,
-      rating: "4.8",
-      reviewCount: 21,
+      rating: "4.9",
+      reviewCount: 38,
       featuredReview:
         "The best study cabin space in Trivandrum. Complete silence, reliable AC, and personal power sockets.",
     },

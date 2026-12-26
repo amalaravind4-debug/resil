@@ -5,7 +5,8 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MobileBookingBar from "@/components/MobileBookingBar";
 import { siteConfig, type FAQItem, type PricingPlan } from "@/lib/site-config";
-import { buildPageGraph, type BreadcrumbItem } from "@/lib/schema";
+import { fetchGoogleReviewsLive } from "@/lib/google-reviews";
+import { buildPageGraph, type BreadcrumbItem, type ReviewStats } from "@/lib/schema";
 
 interface GeoPageShellProps {
   breadcrumbs: BreadcrumbItem[];
@@ -15,10 +16,11 @@ interface GeoPageShellProps {
   faqs?: FAQItem[];
   plans?: PricingPlan[];
   includeAggregateRating?: boolean;
+  reviewStats?: ReviewStats;
   children: React.ReactNode;
 }
 
-export default function GeoPageShell({
+export default async function GeoPageShell({
   breadcrumbs,
   eyebrow,
   title,
@@ -26,11 +28,19 @@ export default function GeoPageShell({
   faqs,
   plans,
   includeAggregateRating = false,
+  reviewStats,
   children,
 }: GeoPageShellProps) {
+  const resolvedReviewStats: ReviewStats =
+    reviewStats ??
+    (await fetchGoogleReviewsLive().then((r) => ({
+      rating: r.rating,
+      reviewCount: r.reviewCount,
+    })));
   const pageGraph = buildPageGraph({
     plans,
     includeAggregateRating,
+    reviewStats: resolvedReviewStats,
     breadcrumbs,
     faqs,
   });
@@ -122,7 +132,7 @@ export default function GeoPageShell({
         </div>
       </main>
 
-      <SiteFooter />
+      <SiteFooter reviewStats={resolvedReviewStats} />
       <MobileBookingBar />
     </div>
   );

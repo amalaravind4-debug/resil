@@ -5,9 +5,15 @@ export interface BreadcrumbItem {
   path: string;
 }
 
+export interface ReviewStats {
+  rating: string;
+  reviewCount: number;
+}
+
 export function buildOrganizationSchemaNode(
   plans: PricingPlan[] = siteConfig.pricing,
-  includeAggregateRating = false
+  includeAggregateRating = false,
+  reviewStats?: ReviewStats
 ) {
   const { siteUrl, bookMyCabin, google, whatsapp } = siteConfig.urls;
 
@@ -104,10 +110,12 @@ export function buildOrganizationSchemaNode(
   };
 
   if (includeAggregateRating) {
+    const ratingValue = reviewStats?.rating ?? siteConfig.location.telemetry.rating;
+    const reviewCount = reviewStats?.reviewCount ?? siteConfig.location.telemetry.reviewCount;
     node.aggregateRating = {
       "@type": "AggregateRating",
-      ratingValue: siteConfig.location.telemetry.rating,
-      reviewCount: String(siteConfig.location.telemetry.reviewCount),
+      ratingValue,
+      reviewCount: String(reviewCount),
       bestRating: "5",
       worstRating: "1",
     };
@@ -157,16 +165,18 @@ export function buildFaqSchema(faqs: FAQItem[]) {
 export function buildPageGraph({
   plans = siteConfig.pricing,
   includeAggregateRating = false,
+  reviewStats,
   breadcrumbs,
   faqs,
 }: {
   plans?: PricingPlan[];
   includeAggregateRating?: boolean;
+  reviewStats?: ReviewStats;
   breadcrumbs?: BreadcrumbItem[];
   faqs?: FAQItem[];
 }) {
   const graph: Record<string, unknown>[] = [
-    buildOrganizationSchemaNode(plans, includeAggregateRating),
+    buildOrganizationSchemaNode(plans, includeAggregateRating, reviewStats),
     buildWebsiteNode(),
   ];
 
