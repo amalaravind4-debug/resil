@@ -181,14 +181,6 @@ export default function CabinScrollExperience({
     let idleHandle: number | null = null;
     let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
 
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const navWithConn = navigator as Navigator & {
-      connection?: { saveData?: boolean };
-    };
-    const saveData = Boolean(navWithConn.connection?.saveData);
-
     const frame0 = new Image();
     frame0.src = getFrameUrl(0);
     frame0.onload = () => {
@@ -201,9 +193,6 @@ export default function CabinScrollExperience({
         containerRef.current.style.backgroundColor = c0;
       }
       requestAnimationFrame(() => drawFrame(0));
-
-      // Respect reduced motion / data saver by skipping 79-frame eager preload
-      if (prefersReducedMotion || saveData) return;
 
       let currentIdx = 1;
       const batchSize = 8;
@@ -352,12 +341,13 @@ export default function CabinScrollExperience({
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
       >
-        {/* SSR Poster for immediate Hero LCP before canvas hydrates */}
+        {/* SSR Poster for immediate Hero LCP before canvas hydrates (unoptimized reuses canvas frame-0 cache) */}
         <NextImage
           src="/resil-animation/ezgif-frame-001.jpg"
           alt="Resilience Reading Room private wooden study cabin in Kuravankonam"
           fill
           priority
+          unoptimized
           sizes="100vw"
           className="pointer-events-none object-contain"
         />
