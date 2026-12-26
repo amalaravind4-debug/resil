@@ -14,10 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     isLiveSynced?: boolean;
   }> = [
     { path: "", changeFrequency: "weekly", priority: 1.0, isLiveSynced: true },
+    { path: "/best-reading-room-thiruvananthapuram", changeFrequency: "weekly", priority: 0.95, isLiveSynced: true },
     { path: "/plans-and-pricing", changeFrequency: "daily", priority: 0.95, isLiveSynced: true },
     { path: "/facilities", changeFrequency: "monthly", priority: 0.9 },
     { path: "/kuravankonam-study-cabins", changeFrequency: "monthly", priority: 0.9 },
     { path: "/areas/kowdiar-pattom-plamood-ambalamukku", changeFrequency: "monthly", priority: 0.85 },
+    { path: "/areas/peroorkada-marappalam-palayam-thampanoor", changeFrequency: "monthly", priority: 0.85 },
     { path: "/exams/upsc-kas-study-hall-trivandrum", changeFrequency: "monthly", priority: 0.85 },
     { path: "/exams/neet-pg-kpsc-ca-reading-room", changeFrequency: "monthly", priority: 0.85 },
     { path: "/reviews", changeFrequency: "weekly", priority: 0.85, isLiveSynced: true },

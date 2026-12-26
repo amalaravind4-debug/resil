@@ -44,10 +44,12 @@ ${planLines}
 
 ## Core Pages
 - [Home](${base}/): Interactive cabin overview, Bookie AI & Bookiementor, Discussion/Dining zones, and QR printing.
-- [Plans & Pricing](${base}/plans-and-pricing): Live BookMyCabin-synced INR plans, deposits (₹500 dedicated / ₹250 flexible passes), and QR print pricing (from ₹0.85/page).
+- [Best Reading Room Guide — Thiruvananthapuram & Kerala](${base}/best-reading-room-thiruvananthapuram): 7-point objective scorecard, masked local comparison, live BookMyCabin plans, and verified Google reviews.
+- [Plans & Pricing](${base}/plans-and-pricing): Live BookMyCabin-synced INR plans, deposits (varies per plan from live sync), and QR print pricing (from ₹0.85/page).
 - [Facilities & Specs](${base}/facilities): Curated 50–150 seat scale (130 cabins), 13h AC schedule, exhaust-ventilated washrooms, RO water, backup power, discussion room, closed-door dining room, and prayer room.
 - [Kuravankonam Study Cabins](${base}/kuravankonam-study-cabins): ~320m from Kuravankonam Junction along Market Road, 695003.
-- [Kowdiar, Pattom, Plammoodu & Ambalamukku Guide](${base}/areas/kowdiar-pattom-plamood-ambalamukku): Commute guide across North/Central Thiruvananthapuram hubs.
+- [Kowdiar, Pattom, Plammoodu & Ambalamukku Guide](${base}/areas/kowdiar-pattom-plamood-ambalamukku): Commute guide across immediate North/Central Thiruvananthapuram hubs.
+- [Peroorkada, Parambikonam, Marappalam, Murinjapalam, Palayam, Statue & Thampanoor Guide](${base}/areas/peroorkada-marappalam-palayam-thampanoor): City-wide road corridors and approximate distances to Market Road, Kuravankonam 695003.
 - [UPSC & KAS Study Hall](${base}/exams/upsc-kas-study-hall-trivandrum): Calm long-hour study environment within our 50–150 seat limit.
 - [NEET-PG, KPSC, CA & Remote Work](${base}/exams/neet-pg-kpsc-ca-reading-room): High-speed Wi-Fi and individual desk power sockets for laptops and online coursework.
 - [Verified Student Reviews](${base}/reviews): Public rating overview (${liveReviews.rating} / 5.0 across ${liveReviews.reviewCount} Google reviews) and facility feedback.

@@ -104,15 +104,22 @@ export const siteConfig = {
     feederLocalities: [
       "Kuravankonam",
       "Kowdiar",
+      "Parambikonam",
+      "Marappalam",
       "Plammoodu",
       "Pattom",
       "Ambalamukku",
+      "Peroorkada",
+      "Murinjapalam",
       "Vellayambalam",
       "Nanthankode",
       "Muttada",
       "Kesavadasapuram",
       "Ulloor",
       "PMG",
+      "Palayam",
+      "Statue",
+      "Thampanoor",
       "Sasthamangalam",
     ],
   },
@@ -125,6 +132,45 @@ export const siteConfig = {
     { area: "Kesavadasapuram & Ulloor", time: "7 min" },
     { area: "Vellayambalam & Sasthamangalam", time: "8 min" },
   ] as TransitHub[],
+
+  extendedCorridors: [
+    {
+      area: "Parambikonam (Parambukonam)",
+      distance: "~1–1.5 km",
+      route: "Adjacent Kuravankonam–Vayalikada–Kowdiar residential sector",
+      fit: "Walk or short ride directly to Market Road without main-junction traffic",
+    },
+    {
+      area: "Marappalam",
+      distance: "~1.5–2 km",
+      route: "Via Marappalam–Pattom / Plammoodu–Kuravankonam link (~5 min)",
+      fit: "Ideal for aspirants living near Marappalam seeking 24/7 quiet cabins & AC",
+    },
+    {
+      area: "Peroorkada",
+      distance: "~3 km",
+      route: "Via Ambalamukku–Peroorkada Road (~7–10 min)",
+      fit: "North Trivandrum students commuting past Ambalamukku with 2-wheeler parking",
+    },
+    {
+      area: "Murinjapalam",
+      distance: "~3 km",
+      route: "Via Pattom / Kumarapuram–Murinjapalam corridor (~8–10 min)",
+      fit: "NEET-PG, medical, and library aspirants needing late-night 24/7 cabin access",
+    },
+    {
+      area: "Palayam & Statue",
+      distance: "~4.5–5 km",
+      route: "Via Nanthankode & Museum / LMS (~10–12 min)",
+      fit: "Secretariat, KAS, UPSC & KPSC aspirants moving from busy halls to fixed cabins",
+    },
+    {
+      area: "Thampanoor (Central Station & KSRTC)",
+      distance: "~6 km",
+      route: "Via Palayam, Statue & Ayurveda College (~15 min)",
+      fit: "Outstation aspirants arriving by rail or KSRTC looking for a dedicated study desk",
+    },
+  ],
 
   attributes: [
     "24/7 Access",

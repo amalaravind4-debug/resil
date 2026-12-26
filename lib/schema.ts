@@ -28,7 +28,9 @@ export function buildOrganizationSchemaNode(
     alternateName: [
       "Resilience Reading Room Kuravankonam",
       "Resilience Study Hall Kowdiar",
+      "Resilience Study Space Thiruvananthapuram",
       "Resilience Reading Room Thiruvananthapuram",
+      "Resilience Reading Room Kerala",
     ],
     description:
       "India's first AI integrated reading room at Market Road, Kuravankonam, Kowdiar, Thiruvananthapuram, Kerala (695003). Deliberately sized within a 50–150 seat range (130 cabins) on an above-ground floor to curb repeated walk-outs, with spacious cabins allowing members to lean back and nap in back-and-spine ergonomic chairs (without headrests), 24/7 access, 13h AC, Bookie AI (BMC), Bookiementor (TES), and live BookMyCabin booking.",
@@ -103,7 +105,25 @@ export function buildOrganizationSchemaNode(
       "Remote work quiet desk setup in Kuravankonam Kowdiar",
       "Ergonomic spine-focused study seating with recline spacing",
       "Distraction-free 50-150 seat reading room capacity design",
+      "24/7 AC study hall and reading room standards in Kerala",
+      "Quiet study space in Thiruvananthapuram near Kowdiar, Pattom, Palayam, Statue, and Peroorkada",
     ],
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: bookMyCabin.branchUrl,
+        inLanguage: "en-IN",
+        actionPlatform: [
+          "https://schema.org/DesktopWebPlatform",
+          "https://schema.org/MobileWebPlatform",
+        ],
+      },
+      result: {
+        "@type": "Reservation",
+        name: "Reserve a private study cabin on BookMyCabin",
+      },
+    },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Resilience Reading Room Plans (BookMyCabin Synced)",
@@ -164,6 +184,7 @@ export function buildWebsiteNode() {
     "@id": `${siteUrl}/#website`,
     url: siteUrl,
     name: siteConfig.brand.name,
+    inLanguage: ["en", "ml"],
     publisher: { "@id": `${siteUrl}/#organization` },
   };
 }
@@ -204,6 +225,7 @@ export function buildWebPageNode(path: string, name?: string) {
     "@id": `${url}#webpage`,
     url,
     name: name ?? siteConfig.brand.name,
+    inLanguage: ["en", "ml"],
     isPartOf: { "@id": `${siteUrl}/#website` },
     about: { "@id": `${siteUrl}/#organization` },
   };

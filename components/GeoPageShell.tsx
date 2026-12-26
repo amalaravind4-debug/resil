@@ -10,10 +10,12 @@ import { fetchGoogleReviewsLive, type GoogleReviewItem } from "@/lib/google-revi
 import { buildPageGraph, type BreadcrumbItem, type ReviewStats } from "@/lib/schema";
 
 const RELATED_PAGES = [
+  { href: "/best-reading-room-thiruvananthapuram", label: "Best Reading Room Guide" },
   { href: "/plans-and-pricing", label: "Plans & Live Pricing" },
   { href: "/facilities", label: "Facilities & Specs" },
   { href: "/reviews", label: "Student Reviews" },
   { href: "/kuravankonam-study-cabins", label: "Kuravankonam Location" },
+  { href: "/areas/peroorkada-marappalam-palayam-thampanoor", label: "City-Wide Routes" },
   { href: "/exams/upsc-kas-study-hall-trivandrum", label: "UPSC & KAS Cabins" },
   { href: "/guides", label: "All Study Guides" },
 ];
