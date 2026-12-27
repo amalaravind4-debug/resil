@@ -23,7 +23,7 @@ export default async function Page() {
     reviews: liveReviews.reviews.slice(0, 3),
     seatSummary: livePlans.seatSummary,
     pagePath: "/",
-    pageTitle: "Resilience Reading Room | 24/7 AC Study Hall in Trivandrum",
+    pageTitle: "Reading Room in Trivandrum | Resilience Kuravankonam",
     breadcrumbs: [{ name: "Home", path: "/" }],
     faqs: siteConfig.faqs,
   });

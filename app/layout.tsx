@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.urls.siteUrl),
   title: {
-    default: "Resilience Reading Room | 24/7 AC Study Hall in Trivandrum",
+    default: "Reading Room in Trivandrum | Resilience Kuravankonam",
     template: "%s | Resilience",
   },
   description:
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: siteConfig.urls.siteUrl,
-    title: "Resilience Reading Room | 24/7 Study Cabins in Kuravankonam",
+    title: "Reading Room in Trivandrum | Resilience Kuravankonam",
     description:
       "130 private study cabins in Kuravankonam, Kowdiar (695003). Open 24/7 with 13h daily AC and live BookMyCabin booking.",
     siteName: "Resilience Reading Room",
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Resilience Reading Room | 24/7 Study Space in Kuravankonam",
+    title: "Reading Room in Trivandrum | Resilience Kuravankonam",
     description:
       "130 private study cabins, 13h daily AC (8:30 AM – 9:30 PM), fiber Wi-Fi, and live booking on BookMyCabin from ₹800/mo.",
     images: [DEFAULT_OG_IMAGE.url],
