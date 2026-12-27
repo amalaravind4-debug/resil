@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { ArrowUpRight, RefreshCw } from "lucide-react";
 import { siteConfig, type PricingPlan } from "@/lib/site-config";
 import type { BookMyCabinLivePayload } from "@/lib/bookmycabin";
-import LiveSeatAvailabilityBadge from "@/components/LiveSeatAvailabilityBadge";
+import SeatStatusBadge from "@/components/showcase/SeatStatusBadge";
 
 export default function LivePricingSection({
   initialData,
@@ -64,7 +64,10 @@ export default function LivePricingSection({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
-          <LiveSeatAvailabilityBadge />
+          <SeatStatusBadge
+            summary={data.seatSummary ?? initialData.seatSummary}
+            tone="dark"
+          />
           <a
             href={siteConfig.urls.bookMyCabin.branchUrl}
             target="_blank"

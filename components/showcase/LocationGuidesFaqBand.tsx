@@ -22,6 +22,11 @@ const STUDY_GUIDES = [
     title: "Best reading room guide — Trivandrum & Kerala",
   },
   {
+    href: "/student-partnership-programme",
+    meta: "50–70% share",
+    title: "Student Partnership Programme",
+  },
+  {
     href: "/kuravankonam-study-cabins",
     meta: "~320m walk",
     title: "Kuravankonam Market Road cabins",
@@ -30,6 +35,16 @@ const STUDY_GUIDES = [
     href: "/areas/kowdiar-pattom-plamood-ambalamukku",
     meta: "4–8 min radius",
     title: "Kowdiar, Pattom, Plammoodu & Ambalamukku",
+  },
+  {
+    href: "/areas/medical-college-ulloor-kesavadasapuram-murinjapalam",
+    meta: "Medical corridor",
+    title: "Medical College, Ulloor & Kesavadasapuram",
+  },
+  {
+    href: "/areas/vazhuthacaud-vellayambalam-sasthamangalam",
+    meta: "Central-east",
+    title: "Vazhuthacaud, Vellayambalam & Sasthamangalam",
   },
   {
     href: "/areas/peroorkada-marappalam-palayam-thampanoor",
@@ -50,6 +65,11 @@ const STUDY_GUIDES = [
     href: "/guides/public-libraries-vs-paid-reading-rooms-trivandrum",
     meta: "Local guide",
     title: "Public reading halls vs paid cabins",
+  },
+  {
+    href: "/facilities",
+    meta: "130 cabins · 13h AC",
+    title: "Facilities, AC hours & cabin specs",
   },
   {
     href: "/plans-and-pricing",
@@ -368,6 +388,11 @@ export default function LocationGuidesFaqBand({
                   </Link>
                 </li>
                 <li>
+                  <Link href="/student-partnership-programme" className="hover:text-[#efe9de] transition-colors">
+                    Student Partnership Programme
+                  </Link>
+                </li>
+                <li>
                   <Link href="/reviews" className="hover:text-[#efe9de] transition-colors tabular-nums">
                     Reviews ({reviewStats.rating} · {reviewStats.reviewCount})
                   </Link>
@@ -375,6 +400,14 @@ export default function LocationGuidesFaqBand({
                 <li>
                   <Link href="/guides" className="hover:text-[#efe9de] transition-colors">
                     Trivandrum study guides
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/guides/public-libraries-vs-paid-reading-rooms-trivandrum"
+                    className="hover:text-[#efe9de] transition-colors"
+                  >
+                    Public libraries vs paid cabins
                   </Link>
                 </li>
               </ul>
@@ -396,6 +429,16 @@ export default function LocationGuidesFaqBand({
                 <li>
                   <Link href="/areas/kowdiar-pattom-plamood-ambalamukku" className="hover:text-[#efe9de] transition-colors">
                     Kowdiar, Pattom &amp; Plammoodu guide
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/areas/medical-college-ulloor-kesavadasapuram-murinjapalam" className="hover:text-[#efe9de] transition-colors">
+                    Medical College, Ulloor &amp; Kesavadasapuram
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/areas/vazhuthacaud-vellayambalam-sasthamangalam" className="hover:text-[#efe9de] transition-colors">
+                    Vazhuthacaud, Vellayambalam &amp; Sasthamangalam
                   </Link>
                 </li>
                 <li>

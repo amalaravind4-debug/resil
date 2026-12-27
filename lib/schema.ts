@@ -1,5 +1,6 @@
 import { siteConfig, type FAQItem, type PricingPlan } from "@/lib/site-config";
 import type { GoogleReviewItem } from "@/lib/google-reviews";
+import type { BookMyCabinSeatSummary } from "@/lib/bookmycabin";
 
 export interface BreadcrumbItem {
   name: string;
@@ -15,10 +16,28 @@ export function buildOrganizationSchemaNode(
   plans: PricingPlan[] = siteConfig.pricing,
   includeAggregateRating = false,
   reviewStats?: ReviewStats,
-  reviews?: GoogleReviewItem[]
+  reviews?: GoogleReviewItem[],
+  seatSummary?: BookMyCabinSeatSummary
 ) {
   const { siteUrl, bookMyCabin, google } = siteConfig.urls;
   const cleanWhatsappUrl = `https://wa.me/${siteConfig.urls.whatsapp.number.replace(/[^\d]/g, "")}`;
+
+  const prices = plans
+    .map((plan) => plan.price)
+    .filter((price) => Number.isFinite(price) && price > 0);
+  const minPrice = prices.length > 0 ? Math.min(...prices) : 800;
+  const maxPrice = prices.length > 0 ? Math.max(...prices) : 1800;
+  const priceRange =
+    minPrice === maxPrice
+      ? `₹${minPrice.toLocaleString("en-IN")}/month`
+      : `₹${minPrice.toLocaleString("en-IN")} - ₹${maxPrice.toLocaleString("en-IN")}/month`;
+
+  const offerAvailability =
+    seatSummary && typeof seatSummary.vacantCount === "number"
+      ? seatSummary.vacantCount > 0
+        ? "https://schema.org/InStock"
+        : "https://schema.org/PreOrder"
+      : "https://schema.org/InStock";
 
   const node: Record<string, unknown> = {
     "@type": ["Library", "LocalBusiness", "EducationalOrganization"],
@@ -37,7 +56,12 @@ export function buildOrganizationSchemaNode(
       "Resilience Reading Room — India's first AI integrated reading room and benchmark private study-cabin model in Kerala and India, located at Market Road, Kuravankonam, Kowdiar, Thiruvananthapuram, Kerala (695003). Deliberately sized within a 50–150 seat range (130 wooden cabins) on an above-ground floor to curb repeated walk-outs, with spacious cabins allowing members to lean back and nap in back-and-spine ergonomic chairs (without headrests), Student Partnership Programme (50–70% seat revenue share opportunity), 24/7 access, 13h AC, Bookie AI (BMC), Bookiementor (TES), ₹0.85/pg QR self-printing, and live BookMyCabin booking.",
     url: siteUrl,
     mainEntityOfPage: siteUrl,
-    logo: `${siteUrl}/images/resilience-logo.png`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteUrl}/showcase/resilience-logo-96.webp`,
+      width: 96,
+      height: 96,
+    },
     image: [
       `${siteUrl}/gallery/resilience-study-hall-aisle.jpg`,
       `${siteUrl}/gallery/resilience-cabin-storage-locker.jpg`,
@@ -45,7 +69,7 @@ export function buildOrganizationSchemaNode(
     ],
     telephone: siteConfig.location.phone,
     email: siteConfig.location.email,
-    priceRange: "₹800 - ₹1,800/month",
+    priceRange,
     currenciesAccepted: "INR",
     paymentAccepted: "UPI, Bank Transfer, Online via BookMyCabin",
     address: {
@@ -134,6 +158,11 @@ export function buildOrganizationSchemaNode(
         "@type": "Offer",
         name: plan.name,
         description: `${plan.highlight} · ${plan.billing}`,
+        itemOffered: {
+          "@type": "Service",
+          name: `${plan.name} — ${siteConfig.brand.name}`,
+          description: `${plan.highlight} · ${plan.billing}`,
+        },
         price: String(plan.price),
         priceCurrency: "INR",
         priceSpecification: {
@@ -143,7 +172,7 @@ export function buildOrganizationSchemaNode(
           unitText: "MONTH",
         },
         url: bookMyCabin.branchUrl,
-        availability: "https://schema.org/InStock",
+        availability: offerAvailability,
       })),
     },
   };
@@ -239,6 +268,7 @@ export function buildPageGraph({
   includeAggregateRating = false,
   reviewStats,
   reviews,
+  seatSummary,
   pagePath = "/",
   pageTitle,
   breadcrumbs,
@@ -248,13 +278,20 @@ export function buildPageGraph({
   includeAggregateRating?: boolean;
   reviewStats?: ReviewStats;
   reviews?: GoogleReviewItem[];
+  seatSummary?: BookMyCabinSeatSummary;
   pagePath?: string;
   pageTitle?: string;
   breadcrumbs?: BreadcrumbItem[];
   faqs?: FAQItem[];
 }) {
   const graph: Record<string, unknown>[] = [
-    buildOrganizationSchemaNode(plans, includeAggregateRating, reviewStats, reviews),
+    buildOrganizationSchemaNode(
+      plans,
+      includeAggregateRating,
+      reviewStats,
+      reviews,
+      seatSummary
+    ),
     buildWebsiteNode(),
     buildWebPageNode(pagePath, pageTitle),
   ];

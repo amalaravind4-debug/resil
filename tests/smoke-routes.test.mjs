@@ -6,6 +6,9 @@ const BASE = process.env.BASE_URL || "http://localhost:3000";
 const HTML_ROUTES = [
   ["/", /Private study cabins built for calm focus/],
   ["/best-reading-room-thiruvananthapuram", /7-point reading room/],
+  ["/student-partnership-programme", /Student Partnership Programme/i],
+  ["/areas/medical-college-ulloor-kesavadasapuram-murinjapalam", /Medical College/i],
+  ["/areas/vazhuthacaud-vellayambalam-sasthamangalam", /Vazhuthacaud/i],
   ["/areas/peroorkada-marappalam-palayam-thampanoor", /Peroorkada/],
   ["/plans-and-pricing", /1,800|800/],
   ["/facilities", /130/],
@@ -14,6 +17,12 @@ const HTML_ROUTES = [
   ["/areas/kowdiar-pattom-plamood-ambalamukku", /Ambalamukku/],
   ["/guides", /Study Space/],
 ];
+
+const NO_AGGREGATE_RATING_ROUTES = new Set([
+  "/student-partnership-programme",
+  "/areas/medical-college-ulloor-kesavadasapuram-murinjapalam",
+  "/areas/vazhuthacaud-vellayambalam-sasthamangalam",
+]);
 
 for (const [route, pattern] of HTML_ROUTES) {
   test(`GET ${route} returns HTTP 200, expected content, and valid JSON-LD`, async () => {
@@ -34,6 +43,9 @@ for (const [route, pattern] of HTML_ROUTES) {
       assert.match(html, /AggregateRating/);
       assert.doesNotMatch(html, /availability\.svg/);
       assert.doesNotMatch(html, /"seatLayout":/);
+    }
+    if (NO_AGGREGATE_RATING_ROUTES.has(route)) {
+      assert.doesNotMatch(html, /"AggregateRating"/, `${route} must not emit AggregateRating`);
     }
   });
 }
@@ -65,8 +77,8 @@ test("GET /api/plans returns valid public plan payload with optional seatLayout"
   assert.doesNotMatch(serialized, /owner_email|student_phone|contact_phone/i);
 });
 
-test("GET /robots.txt, /sitemap.xml, and /llms.txt respond 200 without /showcase in sitemap", async () => {
-  for (const path of ["/robots.txt", "/sitemap.xml", "/llms.txt"]) {
+test("GET /robots.txt, /sitemap.xml, /llms.txt, and /llms-full.txt respond 200 with new routes and image sitemap", async () => {
+  for (const path of ["/robots.txt", "/sitemap.xml", "/llms.txt", "/llms-full.txt"]) {
     const res = await fetch(`${BASE}${path}`);
     assert.equal(res.status, 200, `${path} failed`);
     const body = await res.text();
@@ -75,12 +87,20 @@ test("GET /robots.txt, /sitemap.xml, and /llms.txt respond 200 without /showcase
       assert.doesNotMatch(body, /\/showcase/);
       assert.doesNotMatch(body, /#/);
       assert.match(body, /best-reading-room-thiruvananthapuram/);
+      assert.match(body, /student-partnership-programme/);
+      assert.match(body, /medical-college-ulloor-kesavadasapuram-murinjapalam/);
+      assert.match(body, /vazhuthacaud-vellayambalam-sasthamangalam/);
       assert.match(body, /peroorkada-marappalam-palayam-thampanoor/);
+      assert.match(body, /<image:image>/);
+      assert.match(body, /<image:loc>.*resilience-study-hall-aisle\.jpg<\/image:loc>/);
     }
     if (path === "/llms.txt" || path === "/llms-full.txt") {
       assert.match(body, /Peroorkada/);
       assert.match(body, /Thampanoor/);
       assert.match(body, /best-reading-room-thiruvananthapuram/);
+      assert.match(body, /student-partnership-programme/);
+      assert.match(body, /medical-college-ulloor-kesavadasapuram-murinjapalam/);
+      assert.match(body, /vazhuthacaud-vellayambalam-sasthamangalam/);
     }
   }
 });

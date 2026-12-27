@@ -21,6 +21,10 @@ export default async function Page() {
     includeAggregateRating: true,
     reviewStats,
     reviews: liveReviews.reviews.slice(0, 3),
+    seatSummary: livePlans.seatSummary,
+    pagePath: "/",
+    pageTitle: "Resilience Reading Room | 24/7 AC Study Hall in Trivandrum",
+    breadcrumbs: [{ name: "Home", path: "/" }],
     faqs: siteConfig.faqs,
   });
 

@@ -115,6 +115,17 @@ test("Showcase source contains zero removed AI-slop, wood-board, or load-lag reg
   assert.match(client, /LazyMotion\s+features=\{domAnimation\}\s+strict/);
   assert.match(client, /DeferredBand/);
   assert.match(client, /IntersectionObserver/);
+  // Only EveningTransitionBand stays inside DeferredBand; core content bands stay SSR-rendered
+  const deferredMatches = client.match(/<DeferredBand\b/g) ?? [];
+  assert.equal(
+    deferredMatches.length,
+    1,
+    "Only EveningTransitionBand should be wrapped in DeferredBand so core homepage copy stays SSR-rendered"
+  );
+  assert.match(
+    client,
+    /\[content-visibility:auto\][\s\S]*<CabinMovementLab[\s\S]*\[content-visibility:auto\][\s\S]*<AiEcosystemBand[\s\S]*\[content-visibility:auto\][\s\S]*<ZonesMotionBand[\s\S]*\[content-visibility:auto\][\s\S]*<QrPrintBand/
+  );
 
   const header = read("components/showcase/ShowcaseHeader.tsx");
   assert.doesNotMatch(header, /\bpriority\b/);
@@ -191,4 +202,21 @@ test("Built / homepage artifact bundles WebGLRenderer, omits bloated seatLayout 
   assert.match(html, /AggregateRating/);
   assert.match(html, /canonical/);
   assert.match(html, /Resilience Reading Room/);
+  // Core homepage copy must be present in initial SSR HTML for zero-JS AI crawlers & Googlebot first-wave
+  for (const snippet of [
+    "Why we built just 130 cabins",
+    "From picking your seat to finishing your syllabus",
+    "Bookie AI",
+    "Bookiementor",
+    "Discussion room",
+    "Dining space",
+    "bizhub 195",
+    "Print cost estimator",
+    "Student Partnership Programme",
+  ]) {
+    assert.ok(
+      html.includes(snippet),
+      `Expected SSR homepage HTML (.next/server/app/index.html) to include "${snippet}"`
+    );
+  }
 });

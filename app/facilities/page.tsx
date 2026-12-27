@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
+import NextImage from "next/image";
 import GeoPageShell from "@/components/GeoPageShell";
+import FaqAccordion from "@/components/FaqAccordion";
+import type { FAQItem } from "@/lib/site-config";
 import { buildPageMetadata } from "@/lib/metadata";
 
+export const revalidate = 1800;
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "Facilities, Ergonomic Cabins & Wi-Fi Specs",
+  title: "Facilities, 130 Cabins & Wi-Fi Specs",
   description:
-    "Verified reading room specs in Kuravankonam, Thiruvananthapuram: 130 cabins within our 50–150 seat distraction-free standard, 13-hour AC (8:30 AM–9:30 PM), exhaust-ventilated washrooms, discussion & dining rooms, Bookie AI & Bookiementor.",
+    "Verified Resilience Reading Room specs in Kuravankonam: 130 wooden cabins, 13h split AC (8:30 AM–9:30 PM), 24/7 backup, fiber Wi-Fi & ₹0.85/pg QR printing.",
   path: "/facilities",
   ogDescription:
-    "Measured reading room specifications in Kuravankonam: back-and-spine ergonomic chairs, spacious recline clearance, above-ground hall, 13h AC, and RO water.",
+    "Measured reading room specifications in Kuravankonam: 130 cabins, spine-support ergonomic chairs, spacious recline clearance, above-ground hall, 13h AC & RO water.",
 });
 
 const FACILITY_SPEC_ROWS = [
@@ -38,7 +43,7 @@ const FACILITY_SPEC_ROWS = [
   },
   {
     category: "Separated Zones",
-    spec: "Acoustic-isolated silent study hall separated from an enclosed 4-seat Discussion Room, closed-door Dining Room, and quiet Prayer Room.",
+    spec: "Acoustic-isolated silent study hall separated from an enclosed Discussion Room, closed-door Dining Space, and quiet Prayer Room.",
   },
   {
     category: "AI & Self-Service Print",
@@ -47,6 +52,42 @@ const FACILITY_SPEC_ROWS = [
   {
     category: "Access & Security",
     spec: "Open 24/7 year-round with indoor CCTV monitoring and dedicated on-site two-wheeler parking off Market Road, Kuravankonam.",
+  },
+];
+
+const FACILITY_PHOTOS = [
+  {
+    src: "/gallery/resilience-study-hall-aisle.jpg",
+    alt: "Numbered wooden study cabins, ergonomic mesh chairs, ceiling fans, and split AC units inside Resilience Reading Room, Kuravankonam",
+    caption: "130-cabin quiet floor with split AC, wide aisle spacing, and overhead CCTV.",
+  },
+  {
+    src: "/gallery/resilience-cabin-storage-locker.jpg",
+    alt: "Private wooden study cabin showing open two-door lockable overhead locker, book ledge, LED task light, and lumbar-support mesh chair",
+    caption: "Lockable two-door overhead storage, 4000K task lighting, and spine-support mesh seating.",
+  },
+];
+
+const FACILITY_FAQS: FAQItem[] = [
+  {
+    question: "Why is Resilience Reading Room capped at 130 cabins on an above-ground floor?",
+    answer:
+      "Every Resilience floor is kept strictly within 50–150 seats (130 wooden cabins at Market Road, Kuravankonam) above ground level so door traffic stays low and aspirants avoid stepping outside repeatedly during deep study blocks.",
+  },
+  {
+    question: "What are the daily AC timings and power backup arrangements?",
+    answer:
+      "The hall is open 24/7 year-round with silent inverter backup for lights, fans, Wi-Fi, and desk sockets. Split AC runs 13 hours every day from 8:30 AM to 9:30 PM.",
+  },
+  {
+    question: "What ergonomic chair and power amenities come with each cabin?",
+    answer:
+      "Each wooden cabin pairs a mid-back lumbar-support ergonomic mesh chair (without neck-pushing headrests) and generous rear recline clearance with a recessed 4000K LED bar, personal surge-protected socket, dual-band fiber Wi-Fi, and lockable overhead storage.",
+  },
+  {
+    question: "Are discussion, dining, prayer, and printing areas separated from the silent hall?",
+    answer:
+      "Yes. The partitioned Discussion Room (with dedicated wall Wi-Fi router and table plugs), Closed-Door Dining Space, quiet Prayer Room, RO water purifier, exhaust-ventilated washrooms, and Konica Minolta bizhub 195 QR print station (from ₹0.85/page) sit outside the silent study hall.",
   },
 ];
 
@@ -59,15 +100,43 @@ export default function FacilitiesPage() {
       ]}
       eyebrow="Verified Infrastructure · Kuravankonam 695003"
       title="Built for 12-hour exam focus without distraction"
-      directAnswer="Resilience Reading Room is intentionally sized within 50–150 seats (130 cabins) at Market Road, Kuravankonam so students stay free from large-hall distractions. Amenities include 13-hour daily AC (8:30 AM – 9:30 PM), 24/7 access with inverter backup, individual desk sockets, dual-band fiber Wi-Fi, exhaust-ventilated washrooms, RO water, separated discussion/dining/prayer zones, and ₹0.85/page QR printing."
+      directAnswer="Resilience Reading Room is intentionally sized within 50–150 seats (130 cabins) at TC 24/1816-4, Market Road, Kuravankonam so students stay free from large-hall distractions. Amenities include 13-hour daily AC (8:30 AM – 9:30 PM), 24/7 access with inverter backup, individual desk sockets, dual-band fiber Wi-Fi, exhaust-ventilated washrooms, RO water, separated discussion/dining/prayer zones, and ₹0.85/page QR printing."
+      faqs={FACILITY_FAQS}
     >
       <section className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-semibold text-white/95">
+        <h2 className="text-xl sm:text-2xl font-semibold text-[#efe9de]">
+          Inside the Kuravankonam Study Hall
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {FACILITY_PHOTOS.map((photo) => (
+            <figure
+              key={photo.src}
+              className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] overflow-hidden"
+            >
+              <div className="relative aspect-square w-full bg-[#25221e]">
+                <NextImage
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <figcaption className="px-4 py-3 text-xs text-[#b4ac9f] border-t border-[#efe9de]/[0.08]">
+                {photo.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl sm:text-2xl font-semibold text-[#efe9de]">
           Facility Specifications Matrix
         </h2>
         <div className="overflow-x-auto rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18]">
           <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-[#efe9de]/[0.08] bg-white/[0.02] text-white/70">
+            <thead className="border-b border-[#efe9de]/[0.08] bg-[#25221e] text-[#b4ac9f]">
               <tr>
                 <th className="px-4 py-3 font-medium w-44">Area</th>
                 <th className="px-4 py-3 font-medium">Measured Provision at Resilience</th>
@@ -79,7 +148,7 @@ export default function FacilitiesPage() {
                   <td className="px-4 py-3.5 font-medium text-[#72be59] align-top">
                     {row.category}
                   </td>
-                  <td className="px-4 py-3.5 text-white/75 leading-relaxed">
+                  <td className="px-4 py-3.5 text-[#b4ac9f] leading-relaxed">
                     {row.spec}
                   </td>
                 </tr>
@@ -87,6 +156,13 @@ export default function FacilitiesPage() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-xl font-semibold text-[#efe9de]">
+          Facility &amp; Cabin FAQs
+        </h2>
+        <FaqAccordion items={FACILITY_FAQS} />
       </section>
     </GeoPageShell>
   );

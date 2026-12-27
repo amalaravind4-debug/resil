@@ -3,16 +3,16 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import GeoPageShell from "@/components/GeoPageShell";
 import FaqAccordion from "@/components/FaqAccordion";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, type FAQItem } from "@/lib/site-config";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Thiruvananthapuram Study Space Guides & FAQs",
   description:
-    "Guides on choosing an ergonomic study chair (back & spine support vs headrest), ideal cabin spacing for leaning back & napping, ground-floor vs above-ground study halls, why Resilience caps at 50–150 seats (130 cabins), and bilingual FAQs.",
+    "Thiruvananthapuram study-room guides: ergonomic seating, 130-cabin cap, Student Partnership Programme, local routes, and Malayalam & English FAQs.",
   path: "/guides",
   ogDescription:
-    "How to pick an ergonomic study chair, ideal cabin recline spacing, above-ground vs ground-floor focus, and Thiruvananthapuram study comparisons.",
+    "How to pick an ergonomic study chair, ideal cabin recline spacing, Thiruvananthapuram commute routes, Student Partnership Programme, and bilingual Malayalam & English FAQs.",
 });
 
 const DESIGN_PRINCIPLES = [
@@ -35,9 +35,30 @@ const DESIGN_PRINCIPLES = [
 
 const GUIDE_CARDS = [
   {
+    href: "/student-partnership-programme",
+    tag: "Student Initiative",
+    title: "Student Partnership Programme (50–70% Seat Revenue Share)",
+    summary:
+      "Learn how students at Resilience Reading Room are treated as partners in their seat with a 50–70% seat revenue share opportunity alongside 24/7 private AC cabins.",
+  },
+  {
+    href: "/areas/medical-college-ulloor-kesavadasapuram-murinjapalam",
+    tag: "Medical Corridor",
+    title: "Medical College, Ulloor, Kumarapuram, Murinjapalam, Kesavadasapuram & Akkulam",
+    summary:
+      "Practical routes, live BookMyCabin plans, and 24/7 cabin specs for NEET-PG, FMGE, MBBS, Nursing, and Kerala University students heading to Kuravankonam.",
+  },
+  {
+    href: "/areas/vazhuthacaud-vellayambalam-sasthamangalam",
+    tag: "Civil Services Corridor",
+    title: "Vazhuthacaud, Vellayambalam, Sasthamangalam, Kowdiar, Nanthankode & PMG",
+    summary:
+      "Commute routes and live cabin summary for UPSC, KAS, Civil Services, and KPSC aspirants traveling to Market Road, Kuravankonam 695003.",
+  },
+  {
     href: "/best-reading-room-thiruvananthapuram",
     tag: "Buyer's Guide",
-    title: "How to Choose the Best Reading Room in Trivandrum & Kerala",
+    title: "How to Choose a Quiet Reading Room in Trivandrum & Kerala",
     summary:
       "7-point benchmark covering seat density caps, 13h AC, spine-support seating, live online booking, masked comparisons, and verified reviews.",
   },
@@ -92,8 +113,38 @@ const GUIDE_CARDS = [
   },
 ];
 
+const BILINGUAL_MALAYALAM_FAQS: FAQItem[] = [
+  {
+    question:
+      "തിരുവനന്തപുരം റീഡിംഗ് റൂം എവിടെയാണ് സ്ഥിതി ചെയ്യുന്നത്? (Where is Resilience Reading Room located?)",
+    answer:
+      "Resilience Reading Room തിരുവനന്തപുരം കുറവൻകോണം മാർക്കറ്റ് റോഡിൽ (TC 24/1816-4, Market Road, Kuravankonam, Kowdiar P.O., Thiruvananthapuram, Kerala 695003 — കുറവൻകോണം ജംഗ്ഷനിൽ നിന്ന് ഏകദേശം 320 മീറ്റർ ദൂരം) ആണ് പ്രവർത്തിക്കുന്നത്. കവടിയാർ, പട്ടം, പ്ലാമൂട്, അമ്പലമുക്ക്, മെഡിക്കൽ കോളേജ്, ഉള്ളൂർ, വഴുതക്കാട്, വെള്ളയമ്പലം, ശാസ്തമംഗലം എന്നിവിടങ്ങളിൽ നിന്ന് എളുപ്പത്തിൽ എത്താം.",
+  },
+  {
+    question:
+      "കുറവൻകോണം സ്റ്റഡി ഹാൾ 24/7 തുറന്നിരിക്കുമോ? AC സമയം എത്രയാണ്? (24/7 access & AC timings)",
+    answer:
+      "അതെ. 130 പ്രൈവറ്റ് വുഡൻ ക്യാബിനുകളുള്ള കുറവൻകോണം സ്റ്റഡി ഹാൾ വർഷം മുഴുവൻ 24/7 തുറന്നിരിക്കുന്നു (സൈലന്റ് ഇൻവെർട്ടർ ബാക്കപ്പ് ഉൾപ്പെടെ). ദിവസവും രാവിലെ 8:30 മുതൽ രാത്രി 9:30 വരെ (13 മണിക്കൂർ) സ്പ്ലിറ്റ് AC പ്രവർത്തിക്കുന്നു.",
+  },
+  {
+    question:
+      "കുറവൻകോണം റെസിലിയൻസ് റീഡിംഗ് റൂമിലെ ഫീസും പ്ലാനുകളും എന്താണ്? (Monthly fees & passes)",
+    answer:
+      "BookMyCabin-മായി ലൈവ് ആയി സിങ്ക് ചെയ്തിരിക്കുന്ന നിരക്കുകൾ: 4-Hour Daily Pass ₹800/മാസം (₹250 ഡെപ്പോസിറ്റ്), Monthly Temporary Pass ₹1,200/മാസം (₹250 ഡെപ്പോസിറ്റ്), Dedicated Monthly Cabin ₹1,800/മാസം (₹500 ഡെപ്പോസിറ്റ്), Super Saver Quarterly ₹4,800 (3 മാസത്തേക്ക് / മാസം ₹1,600, ₹500 ഡെപ്പോസിറ്റ്). കൂടാതെ Konica Minolta bizhub 195-ൽ ₹0.85/പേജ് മുതൽ സെൽഫ് പ്രിന്റിംഗും ലഭ്യമാണ്.",
+  },
+  {
+    question:
+      "ലൈവ് സീറ്റ് ബുക്കിംഗ് എങ്ങനെ ചെയ്യാം? ഏതൊക്കെ സൗകര്യങ്ങളുണ്ട്? (Live seat booking & cabin facilities)",
+    answer:
+      "BookMyCabin (bookmycabin.in/rooms/resilience-reading-room-kuravankonam) വഴി 130 ക്യാബിനുകളുടെ ലൈവ് മാപ്പ് പരിശോധിച്ച് ഒഴിവുള്ള സീറ്റ് നേരിട്ട് ബുക്ക് ചെയ്യാം അല്ലെങ്കിൽ +91 82812 08267 എന്ന നമ്പറിൽ WhatsApp ചെയ്യാം. ഓരോ ക്യാബിനിലും ലോക്കബിൾ സ്റ്റോറേജ്, പവർ സോക്കറ്റ്, ഡ്യുവൽ-ബാൻഡ് Wi-Fi, വേർതിരിച്ച ഡിസ്കഷൻ റൂം, ഡൈനിംഗ് സ്പേസ്, പ്രെയർ റൂം, ടു-വീലർ പാർക്കിംഗ്, Bookie AI (BMC), Bookiementor (TES) എന്നിവയുണ്ട്.",
+  },
+];
+
 export default function GuidesIndexPage() {
-  const guideFaqs = siteConfig.faqs;
+  const englishFaqs = siteConfig.faqs.filter(
+    (faq) => !/[\u0D00-\u0D7F]/.test(faq.question)
+  );
+  const allSchemaFaqs = [...englishFaqs, ...BILINGUAL_MALAYALAM_FAQS];
 
   return (
     <GeoPageShell
@@ -103,8 +154,8 @@ export default function GuidesIndexPage() {
       ]}
       eyebrow="Thiruvananthapuram Resource Hub"
       title="Local study space guides &amp; FAQs"
-      directAnswer="Explore objective Thiruvananthapuram study-space comparisons, why Resilience caps seating strictly within 50–150 seats (130 cabins), Kuravankonam walking routes, exam-specific guides for UPSC, KAS, NEET-PG, KPSC, CA, and bilingual English/Malayalam FAQs for Market Road, Kowdiar 695003."
-      faqs={guideFaqs}
+      directAnswer="Explore objective Thiruvananthapuram study-space comparisons, our Student Partnership Programme, corridor routes from Medical College, Ulloor, Vazhuthacaud, and Sasthamangalam to Market Road, Kuravankonam (695003), why Resilience caps seating strictly within 50–150 seats (130 cabins), and bilingual Malayalam & English FAQs."
+      faqs={allSchemaFaqs}
     >
       <section className="grid gap-4 sm:grid-cols-2">
         {GUIDE_CARDS.map((card) => (
@@ -117,10 +168,10 @@ export default function GuidesIndexPage() {
               <span className="text-[11px] font-mono text-[#72be59]">
                 {card.tag}
               </span>
-              <h2 className="text-base font-semibold text-white/95 group-hover:text-white">
+              <h2 className="text-base font-semibold text-[#efe9de] group-hover:text-white">
                 {card.title}
               </h2>
-              <p className="text-xs sm:text-sm text-white/65 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#b4ac9f] leading-relaxed">
                 {card.summary}
               </p>
             </div>
@@ -133,7 +184,7 @@ export default function GuidesIndexPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold text-white/95">
+        <h2 className="text-xl font-semibold text-[#efe9de]">
           Ergonomic Chair, Cabin Spacing &amp; Focus Standards
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
@@ -145,7 +196,7 @@ export default function GuidesIndexPage() {
               <h3 className="text-sm font-semibold text-[#72be59]">
                 {item.question}
               </h3>
-              <p className="text-xs text-white/75 leading-relaxed">
+              <p className="text-xs text-[#b4ac9f] leading-relaxed">
                 {item.answer}
               </p>
             </div>
@@ -153,11 +204,27 @@ export default function GuidesIndexPage() {
         </div>
       </section>
 
+      {/* Bilingual Malayalam + English FAQ Section */}
+      <section className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-5 sm:p-6">
+        <div className="space-y-1">
+          <span className="text-[11px] font-mono text-[#72be59]">
+            മലയാളം &amp; English · Thiruvananthapuram Quick Answers
+          </span>
+          <h2 className="text-xl font-semibold text-[#efe9de]">
+            മലയാളം &amp; English Study Space FAQs
+          </h2>
+          <p className="text-xs sm:text-sm text-[#b4ac9f]">
+            തിരുവനന്തപുരം റീഡിംഗ് റൂം, കുറവൻകോണം സ്റ്റഡി ഹാൾ — 24/7 സമയം, 13-മണിക്കൂർ AC, ഫീസ്, ലൈവ് സീറ്റ് ബുക്കിംഗ് എന്നിവയെക്കുറിച്ചുള്ള പ്രധാന വിവരങ്ങൾ.
+          </p>
+        </div>
+        <FaqAccordion items={BILINGUAL_MALAYALAM_FAQS} />
+      </section>
+
       <section>
-        <h2 className="text-xl font-semibold text-white/95">
-          All Study Space FAQs (English &amp; Malayalam)
+        <h2 className="text-xl font-semibold text-[#efe9de]">
+          All Study Space FAQs (English)
         </h2>
-        <FaqAccordion items={guideFaqs} />
+        <FaqAccordion items={englishFaqs} />
       </section>
     </GeoPageShell>
   );

@@ -87,6 +87,14 @@ export default function SiteFooter({
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/student-partnership-programme"
+                  className="hover:text-[#efe9de] transition-colors"
+                >
+                  Student Partnership Programme
+                </Link>
+              </li>
+              <li>
                 <Link href="/reviews" className="hover:text-[#efe9de] transition-colors">
                   Reviews ({rating}★ · {reviewCount})
                 </Link>
@@ -94,6 +102,14 @@ export default function SiteFooter({
               <li>
                 <Link href="/guides" className="hover:text-[#efe9de] transition-colors">
                   Trivandrum Study Guides
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/guides/public-libraries-vs-paid-reading-rooms-trivandrum"
+                  className="hover:text-[#efe9de] transition-colors"
+                >
+                  Public Libraries vs Paid Cabins
                 </Link>
               </li>
             </ul>
@@ -124,6 +140,22 @@ export default function SiteFooter({
                   className="hover:text-[#efe9de] transition-colors"
                 >
                   Kowdiar, Pattom &amp; Plammoodu Guide
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/areas/medical-college-ulloor-kesavadasapuram-murinjapalam"
+                  className="hover:text-[#efe9de] transition-colors"
+                >
+                  Medical College, Ulloor &amp; Kesavadasapuram
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/areas/vazhuthacaud-vellayambalam-sasthamangalam"
+                  className="hover:text-[#efe9de] transition-colors"
+                >
+                  Vazhuthacaud, Vellayambalam &amp; Sasthamangalam
                 </Link>
               </li>
               <li>

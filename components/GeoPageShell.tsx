@@ -12,11 +12,26 @@ import { buildPageGraph, type BreadcrumbItem, type ReviewStats } from "@/lib/sch
 const RELATED_PAGES = [
   { href: "/best-reading-room-thiruvananthapuram", label: "Best Reading Room Guide" },
   { href: "/plans-and-pricing", label: "Plans & Live Pricing" },
+  { href: "/student-partnership-programme", label: "Student Partnership Programme" },
   { href: "/facilities", label: "Facilities & Specs" },
   { href: "/reviews", label: "Student Reviews" },
   { href: "/kuravankonam-study-cabins", label: "Kuravankonam Location" },
+  { href: "/areas/kowdiar-pattom-plamood-ambalamukku", label: "Kowdiar & Pattom Routes" },
+  {
+    href: "/areas/medical-college-ulloor-kesavadasapuram-murinjapalam",
+    label: "Medical College & Ulloor Routes",
+  },
+  {
+    href: "/areas/vazhuthacaud-vellayambalam-sasthamangalam",
+    label: "Vazhuthacaud & Sasthamangalam Routes",
+  },
   { href: "/areas/peroorkada-marappalam-palayam-thampanoor", label: "City-Wide Routes" },
   { href: "/exams/upsc-kas-study-hall-trivandrum", label: "UPSC & KAS Cabins" },
+  { href: "/exams/neet-pg-kpsc-ca-reading-room", label: "NEET-PG, KPSC & CA Cabins" },
+  {
+    href: "/guides/public-libraries-vs-paid-reading-rooms-trivandrum",
+    label: "Public Libraries vs Paid Cabins",
+  },
   { href: "/guides", label: "All Study Guides" },
 ];
 

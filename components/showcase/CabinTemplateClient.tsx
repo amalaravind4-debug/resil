@@ -28,10 +28,6 @@ const QrPrintBand = dynamic(() => import("@/components/showcase/QrPrintBand"));
 
 const BAND_IDS = {
   evening: ["evening-threshold"],
-  compare: ["compare"],
-  ai: ["ai"],
-  walkthroughs: ["walkthroughs"],
-  printing: ["printing"],
 } as const;
 
 function DeferredBand({
@@ -123,8 +119,9 @@ export interface CabinTemplateClientProps {
 
 /**
  * Full, reusable Framer Motion Web UI Template for Resilience Reading Room.
- * Uses strict LazyMotion (domAnimation) and defers below-the-fold dynamic bands
- * via IntersectionObserver so hero WebGL loads without preload or hydration contention.
+ * Uses strict LazyMotion (domAnimation), defers the heavy evening video band
+ * via IntersectionObserver so hero WebGL loads without preload contention, and
+ * SSR-renders all semantic content bands inside content-visibility:auto wrappers.
  */
 export default function CabinTemplateClient({
   livePlans,
@@ -145,25 +142,25 @@ export default function CabinTemplateClient({
             reviewStats={reviewStats}
             seatSummary={livePlans.seatSummary}
           />
-          {/* Heavy interactive media bands stay deferred until approached */}
+          {/* Heavy video transition stays deferred until approached so hero WebGL has zero video preload contention */}
           <DeferredBand ids={BAND_IDS.evening} minHeight={640} bgClass="bg-[#161513]">
             <EveningTransitionBand
               videoSrc={videoSources?.eveningGlide ?? SHOWCASE_MEDIA.videos.eveningGlide}
             />
           </DeferredBand>
-          <DeferredBand ids={BAND_IDS.compare} minHeight={760} bgClass="bg-[#161513]">
+          {/* Core editorial, AI, room-walkthrough, printing, and SEO/schema bands stay SSR-rendered (content-visibility: auto skips offscreen paint; heavy media stays IntersectionObserver-lazy) */}
+          <div className="bg-[#161513] [content-visibility:auto] [contain-intrinsic-size:auto_760px]">
             <CabinMovementLab />
-          </DeferredBand>
-          <DeferredBand ids={BAND_IDS.ai} minHeight={720} bgClass="bg-[#161513]">
+          </div>
+          <div className="bg-[#161513] [content-visibility:auto] [contain-intrinsic-size:auto_720px]">
             <AiEcosystemBand />
-          </DeferredBand>
-          <DeferredBand ids={BAND_IDS.walkthroughs} minHeight={1080} bgClass="bg-[#161513]">
+          </div>
+          <div className="bg-[#161513] [content-visibility:auto] [contain-intrinsic-size:auto_1080px]">
             <ZonesMotionBand />
-          </DeferredBand>
-          <DeferredBand ids={BAND_IDS.printing} minHeight={960} bgClass="bg-[#12110f]">
+          </div>
+          <div className="bg-[#12110f] [content-visibility:auto] [contain-intrinsic-size:auto_960px]">
             <QrPrintBand />
-          </DeferredBand>
-          {/* Core SEO/schema bands stay SSR-rendered (content-visibility: auto skips offscreen paint) */}
+          </div>
           <div className="[content-visibility:auto] [contain-intrinsic-size:auto_1800px]">
             <ZonesAndPlansBand
               livePlans={livePlans}

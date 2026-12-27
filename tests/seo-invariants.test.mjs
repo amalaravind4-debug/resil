@@ -14,6 +14,12 @@ const TARGET_LOCALITIES = [
   "Parambikonam",
   "Marappalam",
   "Murinjapalam",
+  "Medical College",
+  "Kumarapuram",
+  "Akkulam",
+  "Vazhuthacaud",
+  "Vellayambalam",
+  "Sasthamangalam",
   "Pattom",
   "Plammoodu",
   "Ambalamukku",
@@ -22,10 +28,33 @@ const TARGET_LOCALITIES = [
   "Thampanoor",
 ];
 
-test("All requested Thiruvananthapuram localities exist in site-config feederLocalities", () => {
+const NEW_GEO_ROUTES = [
+  "/student-partnership-programme",
+  "/areas/medical-college-ulloor-kesavadasapuram-murinjapalam",
+  "/areas/vazhuthacaud-vellayambalam-sasthamangalam",
+];
+
+const GALLERY_IMAGE_FILES = [
+  "resilience-study-hall-aisle.jpg",
+  "resilience-cabins-side-perspective.jpg",
+  "resilience-cabin-storage-locker.jpg",
+  "resilience-printing-scanning-station.jpg",
+  "resilience-ro-water-purifier.jpg",
+  "resilience-exterior-signboard.jpg",
+];
+
+test("All requested Thiruvananthapuram localities exist in site-config feederLocalities without duplicates", () => {
   const cfg = read("lib/site-config.ts");
+  const match = cfg.match(/feederLocalities:\s*\[([\s\S]*?)\]/);
+  assert.ok(match, "Could not locate feederLocalities array in lib/site-config.ts");
+  const localities = [...match[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(
+    new Set(localities).size,
+    localities.length,
+    `Duplicate entries found in feederLocalities: ${localities.join(", ")}`
+  );
   for (const loc of TARGET_LOCALITIES) {
-    assert.ok(cfg.includes(`"${loc}"`), `Missing locality ${loc} in feederLocalities`);
+    assert.ok(localities.includes(loc), `Missing locality ${loc} in feederLocalities`);
   }
 });
 
@@ -43,12 +72,52 @@ test("robots.ts explicitly allows major AI retrieval crawlers", () => {
   }
 });
 
-test("sitemap.ts includes new SEO cornerstone routes and excludes /showcase and # hashes", () => {
+test("sitemap.ts includes cornerstone routes, 3 new routes, and image sitemap entries without /showcase or # hashes", () => {
   const sitemap = read("app/sitemap.ts");
   assert.match(sitemap, /\/best-reading-room-thiruvananthapuram/);
   assert.match(sitemap, /\/areas\/peroorkada-marappalam-palayam-thampanoor/);
+  for (const route of NEW_GEO_ROUTES) {
+    assert.ok(sitemap.includes(`"${route}"`), `Missing route ${route} in app/sitemap.ts`);
+  }
+  assert.match(sitemap, /\bimages\s*:/, "Missing image sitemap property in app/sitemap.ts");
+  assert.ok(sitemap.includes("og-resilience.jpg"), "Missing og-resilience.jpg in app/sitemap.ts");
+  for (const img of GALLERY_IMAGE_FILES) {
+    assert.ok(sitemap.includes(img), `Missing gallery image ${img} in app/sitemap.ts`);
+  }
   assert.doesNotMatch(sitemap, /\/showcase/);
   assert.doesNotMatch(sitemap, /path:\s*"[^"]*#/);
+});
+
+test("llms.txt and llms-full.txt register all 3 new routes and preserve benchmark signals", () => {
+  for (const rel of ["app/llms.txt/route.ts", "app/llms-full.txt/route.ts"]) {
+    const src = read(rel);
+    for (const route of NEW_GEO_ROUTES) {
+      assert.ok(src.includes(route), `Missing ${route} in ${rel}`);
+    }
+    assert.match(src, /best reading room in India/i);
+    assert.match(src, /best reading room in Kerala/i);
+    assert.match(src, /best reading room in Thiruvananthapuram/i);
+    assert.match(src, /Student Partnership Programme/);
+  }
+});
+
+test("Internal links in GeoPageShell, SiteFooter, and LocationGuidesFaqBand cover all new and previously-unlinked routes", () => {
+  const requiredLinks = [
+    ...NEW_GEO_ROUTES,
+    "/areas/kowdiar-pattom-plamood-ambalamukku",
+    "/exams/neet-pg-kpsc-ca-reading-room",
+    "/guides/public-libraries-vs-paid-reading-rooms-trivandrum",
+  ];
+  for (const rel of [
+    "components/GeoPageShell.tsx",
+    "components/SiteFooter.tsx",
+    "components/showcase/LocationGuidesFaqBand.tsx",
+  ]) {
+    const src = read(rel);
+    for (const route of requiredLinks) {
+      assert.ok(src.includes(route), `Missing internal link ${route} in ${rel}`);
+    }
+  }
 });
 
 test("AggregateRating schema only enabled on routes that visibly render ratings/reviews", () => {
@@ -61,6 +130,9 @@ test("AggregateRating schema only enabled on routes that visibly render ratings/
     "app/page.tsx",
     "app/reviews/page.tsx",
     "app/best-reading-room-thiruvananthapuram/page.tsx",
+    "app/student-partnership-programme/page.tsx",
+    "app/areas/medical-college-ulloor-kesavadasapuram-murinjapalam/page.tsx",
+    "app/areas/vazhuthacaud-vellayambalam-sasthamangalam/page.tsx",
     "app/kuravankonam-study-cabins/page.tsx",
     "app/areas/kowdiar-pattom-plamood-ambalamukku/page.tsx",
     "app/areas/peroorkada-marappalam-palayam-thampanoor/page.tsx",
