@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import NextImage from "next/image";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Maximize2,
   Printer,
   ShieldCheck,
@@ -14,244 +15,154 @@ import {
   X,
 } from "lucide-react";
 import { siteConfig, type PricingPlan } from "@/lib/site-config";
-import type {
-  BookMyCabinLivePayload,
-  BookMyCabinSeatLayout,
-} from "@/lib/bookmycabin";
+import type { BookMyCabinLivePayload } from "@/lib/bookmycabin";
 import type { ReviewStats } from "@/lib/schema";
 import SeatStatusBadge from "@/components/showcase/SeatStatusBadge";
 import { EASE_ARCHITECTURAL, MOTION_DURATIONS } from "@/components/showcase/tokens";
 
-const BookMyCabinSeatMap = dynamic(
-  () => import("@/components/showcase/BookMyCabinSeatMap"),
-  { ssr: false }
-);
-
-interface ZonePlate {
+interface GalleryPhoto {
   id: string;
   src: string;
-  title: string;
-  category: "Study Hall" | "Cabins" | "Amenities" | "Location";
-  meta: string;
-  detail: string;
-  specs: string[];
-  colSpan: string;
-  aspect: string;
-  sizes: string;
+  label: string;
+  alt: string;
 }
 
-const ZONE_PLATES: ZonePlate[] = [
+const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "hall",
     src: "/gallery/resilience-study-hall-aisle.jpg",
-    title: "Central silent hall",
-    category: "Study Hall",
-    meta: "130 cabins · 50–150 cap",
-    detail:
-      "Above-ground floor with numbered walnut booths, split AC, ceiling fans, and spine-support mesh chairs.",
-    specs: ["130 Cabins", "Split AC", "LED Lighting"],
-    colSpan: "md:col-span-6",
-    aspect: "aspect-[4/5]",
-    sizes: "(max-width: 768px) 100vw, 50vw",
+    label: "Main study hall",
+    alt: "Quiet main study hall aisle with wooden cabins and ergonomic mesh chairs at Resilience Reading Room, Kuravankonam",
+  },
+  {
+    id: "cabins",
+    src: "/gallery/resilience-cabins-side-perspective.jpg",
+    label: "Numbered cabins",
+    alt: "Row of numbered private wooden study cabins with curved privacy wings at Resilience Reading Room",
   },
   {
     id: "locker",
     src: "/gallery/resilience-cabin-storage-locker.jpg",
-    title: "Overhead locker & ledge",
-    category: "Cabins",
-    meta: "Lockable dual shelf",
-    detail:
-      "Store exam books securely above desk height with recessed 4000K task lighting below.",
-    specs: ["Lockable Storage", "4000K LED", "Power Socket"],
-    colSpan: "md:col-span-6",
-    aspect: "aspect-[4/5]",
-    sizes: "(max-width: 768px) 100vw, 50vw",
+    label: "Cabin & locker",
+    alt: "Private wooden study cabin with lockable overhead storage locker and warm desk lighting",
   },
   {
     id: "print",
     src: "/gallery/resilience-printing-scanning-station.jpg",
-    title: "Konica Minolta bizhub 195",
-    category: "Amenities",
-    meta: "From ₹0.85 / page",
-    detail:
-      "Self-service QR print station on Resilience Wi-Fi with automatic UPI release.",
-    specs: ["QR Self-Print", "From ₹0.85/pg", "Copy & Scan"],
-    colSpan: "md:col-span-4",
-    aspect: "aspect-[3/4]",
-    sizes: "(max-width: 768px) 100vw, 33vw",
+    label: "Self-print station",
+    alt: "On-site Konica Minolta bizhub 195 self-service QR printing and scanning station",
   },
   {
     id: "water",
     src: "/gallery/resilience-ro-water-purifier.jpg",
-    title: "RO water & washrooms",
-    category: "Amenities",
-    meta: "Exhaust-ventilated",
-    detail:
-      "Filtered drinking water paired with exhaust-ventilated restrooms cleaned daily.",
-    specs: ["RO Water", "Exhaust Fans", "Daily Cleaning"],
-    colSpan: "md:col-span-4",
-    aspect: "aspect-[3/4]",
-    sizes: "(max-width: 768px) 100vw, 33vw",
+    label: "RO water",
+    alt: "Filtered RO drinking water purifier and corridor at Resilience Reading Room",
   },
   {
     id: "exterior",
     src: "/gallery/resilience-exterior-signboard.jpg",
-    title: "Market Road entrance",
-    category: "Location",
-    meta: "PIN 695003",
-    detail:
-      "TC 24/1816-4, Market Road entrance (~320m from Kuravankonam Junction, Kowdiar P.O.) with 2-wheeler parking.",
-    specs: ["Market Road", "PIN 695003", "2-Wheeler Parking"],
-    colSpan: "md:col-span-4",
-    aspect: "aspect-[3/4]",
-    sizes: "(max-width: 768px) 100vw, 33vw",
+    label: "Market Road",
+    alt: "Resilience Reading Room signboard on Market Road, Kuravankonam, Thiruvananthapuram",
   },
 ];
-
-const CATEGORIES = ["All", "Study Hall", "Cabins", "Amenities", "Location"] as const;
 
 export default function ZonesAndPlansBand({
   livePlans,
   reviewStats,
-  seatLayout,
 }: {
   livePlans: BookMyCabinLivePayload;
   reviewStats: ReviewStats;
-  seatLayout?: BookMyCabinSeatLayout;
 }) {
-  const [activeCategory, setActiveCategory] = useState<string>("All");
-  const [selected, setSelected] = useState<ZonePlate | null>(null);
-  const seatMapGateRef = useRef<HTMLDivElement>(null);
-  const [seatMapVisible, setSeatMapVisible] = useState<boolean>(false);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const plans = livePlans.plans;
 
   useEffect(() => {
-    const el = seatMapGateRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setSeatMapVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setSeatMapVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px" }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const filtered =
-    activeCategory === "All"
-      ? ZONE_PLATES
-      : ZONE_PLATES.filter((p) => p.category === activeCategory);
-
-  useEffect(() => {
-    if (!selected) return;
+    if (selectedIndex === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelected(null);
+      if (e.key === "Escape") setSelectedIndex(null);
+      if (e.key === "ArrowRight") {
+        setSelectedIndex((prev) =>
+          prev === null ? null : (prev + 1) % GALLERY_PHOTOS.length
+        );
+      }
+      if (e.key === "ArrowLeft") {
+        setSelectedIndex((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length
+        );
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [selected]);
+  }, [selectedIndex]);
+
+  const selected =
+    selectedIndex !== null ? GALLERY_PHOTOS[selectedIndex] : null;
 
   return (
-    <div className="bg-[#161513] text-[#efe9de]">
+    <div className="bg-[#161513] text-[#efe9de] overflow-x-clip">
+      {/* Compact Editorial Photo Gallery (2×3 mobile, 3×2 tablet, 6×1 desktop — zero scroll fatigue) */}
       <section
         id="gallery"
         className="scroll-mt-16 border-t border-[#efe9de]/[0.08]"
       >
-        <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28 lg:px-8 space-y-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-2 max-w-xl">
+        <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8 space-y-7">
+          <m.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.44, ease: EASE_ARCHITECTURAL }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-3"
+          >
+            <div className="space-y-1.5 max-w-xl">
               <p className="text-[12px] font-mono text-[#72be59]">
-                Verified on-site · Market Road, Kuravankonam
+                Gallery · Market Road, Kuravankonam
               </p>
-              <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] leading-[1.12]">
-                Inside Resilience Reading Room
+              <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.02em] leading-[1.12]">
+                Inside Resilience
               </h2>
             </div>
+            <p className="text-xs font-mono text-[#8f877b]">
+              Tap any photo to expand
+            </p>
+          </m.div>
 
-            <div
-              role="tablist"
-              aria-label="Filter interior photos"
-              className="flex flex-wrap items-center gap-1 rounded-lg border border-[#efe9de]/[0.08] bg-[#1c1a18] p-1 w-fit"
-            >
-              {CATEGORIES.map((cat) => {
-                const isActive = activeCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveCategory(cat)}
-                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
-                      isActive
-                        ? "bg-[#efe9de] text-[#161513]"
-                        : "text-[#b4ac9f] hover:text-[#efe9de]"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-            {filtered.map((plate, idx) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
+            {GALLERY_PHOTOS.map((photo, idx) => (
               <m.button
-                key={plate.id}
+                key={photo.id}
                 type="button"
+                aria-label={`View ${photo.label} full screen`}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{
-                  duration: 0.36,
-                  delay: Math.min(idx * 0.04, 0.2),
+                  duration: 0.42,
+                  delay: Math.min(idx * 0.045, 0.22),
                   ease: EASE_ARCHITECTURAL,
                 }}
-                onClick={() => setSelected(plate)}
-                className={`group text-left flex flex-col overflow-hidden rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] hover:border-[#efe9de]/[0.2] transition-colors ${
-                  activeCategory === "All"
-                    ? plate.colSpan
-                    : filtered.length === 1
-                      ? "md:col-span-6 md:col-start-4"
-                      : "md:col-span-6"
-                }`}
+                onClick={() => setSelectedIndex(idx)}
+                className="group block w-full text-left relative overflow-hidden rounded-xl border border-[#efe9de]/[0.08] bg-[#12110f] hover:border-[#efe9de]/[0.24] transition-colors will-change-[transform,opacity]"
               >
-                <div
-                  className={`relative w-full overflow-hidden bg-[#12110f] ${
-                    activeCategory === "All" ? plate.aspect : "aspect-[4/5] max-h-[540px]"
-                  }`}
-                >
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
                   <NextImage
-                    src={plate.src}
-                    alt={plate.title}
+                    src={photo.src}
+                    alt={photo.alt}
                     fill
-                    sizes={activeCategory === "All" ? plate.sizes : "(max-width: 768px) 100vw, 50vw"}
-                    className="object-cover object-center transition-opacity duration-200 group-hover:opacity-90"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 17vw"
+                    className="object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
                   />
-                  <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-lg border border-[#efe9de]/[0.14] bg-[#12110f]/75 text-[#efe9de] opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#12110f]/80 via-[#12110f]/25 to-transparent opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200"
+                  />
+                  <span className="pointer-events-none absolute bottom-2 left-2.5 text-[11px] font-medium text-[#efe9de] sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-[opacity,transform] duration-200">
+                    {photo.label}
                   </span>
-                </div>
-                <div className="p-5 flex-1 flex flex-col justify-between gap-2 w-full">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="text-sm font-medium text-[#efe9de]">
-                      {plate.title}
-                    </h3>
-                    <span className="text-[12px] font-mono text-[#72be59] shrink-0 tabular-nums">
-                      {plate.meta}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#b4ac9f] leading-relaxed">
-                    {plate.detail}
-                  </p>
+                  <span className="pointer-events-none absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-md border border-[#efe9de]/[0.16] bg-[#12110f]/75 text-[#efe9de] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                    <Maximize2 className="h-3 w-3" strokeWidth={1.5} />
+                  </span>
                 </div>
               </m.button>
             ))}
@@ -259,18 +170,19 @@ export default function ZonesAndPlansBand({
         </div>
       </section>
 
+      {/* Clean Full-Screen Photo Lightbox with Prev / Next Navigation */}
       <AnimatePresence>
-        {selected && (
+        {selected && selectedIndex !== null && (
           <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-[#12110f]/95 p-4 sm:p-8 backdrop-blur-sm"
-            onClick={() => setSelected(null)}
+            onClick={() => setSelectedIndex(null)}
             role="dialog"
             aria-modal="true"
-            aria-label={selected.title}
+            aria-label={selected.label}
           >
             <m.div
               initial={{ scale: 0.97, opacity: 0 }}
@@ -280,68 +192,87 @@ export default function ZonesAndPlansBand({
               className="relative max-w-4xl w-full overflow-hidden rounded-2xl border border-[#efe9de]/[0.12] bg-[#1c1a18]"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between border-b border-[#efe9de]/[0.08] px-5 py-4">
-                <div>
-                  <span className="text-[12px] font-mono text-[#72be59]">
-                    {selected.category}
+              <div className="flex items-center justify-between border-b border-[#efe9de]/[0.08] px-5 py-3.5">
+                <div className="flex items-baseline gap-3">
+                  <span className="text-[12px] font-mono text-[#72be59] tabular-nums">
+                    0{selectedIndex + 1} / 0{GALLERY_PHOTOS.length}
                   </span>
-                  <h3 className="text-base font-medium text-[#efe9de]">
-                    {selected.title}
+                  <h3 className="text-sm sm:text-base font-medium text-[#efe9de]">
+                    {selected.label}
                   </h3>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setSelected(null)}
-                  className="rounded-lg border border-[#efe9de]/[0.12] p-1.5 text-[#efe9de] hover:bg-[#25221e] transition-colors"
-                  aria-label="Close photo"
-                >
-                  <X className="h-4 w-4" strokeWidth={1.5} />
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedIndex(
+                        (selectedIndex - 1 + GALLERY_PHOTOS.length) %
+                          GALLERY_PHOTOS.length
+                      )
+                    }
+                    className="rounded-lg border border-[#efe9de]/[0.12] p-1.5 text-[#efe9de] hover:bg-[#25221e] transition-colors"
+                    aria-label="Previous photo"
+                  >
+                    <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedIndex((selectedIndex + 1) % GALLERY_PHOTOS.length)
+                    }
+                    className="rounded-lg border border-[#efe9de]/[0.12] p-1.5 text-[#efe9de] hover:bg-[#25221e] transition-colors"
+                    aria-label="Next photo"
+                  >
+                    <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedIndex(null)}
+                    className="ml-1 rounded-lg border border-[#efe9de]/[0.12] p-1.5 text-[#efe9de] hover:bg-[#25221e] transition-colors"
+                    aria-label="Close photo"
+                  >
+                    <X className="h-4 w-4" strokeWidth={1.5} />
+                  </button>
+                </div>
               </div>
-              <div className="relative h-[54vh] sm:h-[62vh] w-full bg-[#12110f]">
+              <div className="relative h-[62vh] sm:h-[70vh] w-full bg-[#12110f]">
                 <NextImage
                   src={selected.src}
-                  alt={selected.title}
+                  alt={selected.alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 900px"
+                  sizes="(max-width: 768px) 100vw, 960px"
                   className="object-contain"
                 />
-              </div>
-              <div className="border-t border-[#efe9de]/[0.08] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p className="text-xs text-[#b4ac9f]">{selected.detail}</p>
-                <div className="flex flex-wrap gap-2 text-[11px] font-mono text-[#b4ac9f] shrink-0">
-                  {selected.specs.map((spec) => (
-                    <span
-                      key={spec}
-                      className="rounded-md border border-[#efe9de]/[0.1] bg-[#25221e] px-2 py-0.5"
-                    >
-                      {spec}
-                    </span>
-                  ))}
-                </div>
               </div>
             </m.div>
           </m.div>
         )}
       </AnimatePresence>
 
+      {/* Membership Plans & Live BookMyCabin Seat Map */}
       <section
         id="plans"
         className="scroll-mt-16 border-t border-[#efe9de]/[0.08] bg-[#12110f]"
       >
         <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28 lg:px-8 space-y-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <m.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.48, ease: EASE_ARCHITECTURAL }}
+            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+          >
             <div className="space-y-2 max-w-xl">
               <p className="text-[12px] font-mono text-[#72be59]">
                 {livePlans.source === "bookmycabin"
-                  ? "Auto-synced · BookMyCabin"
-                  : "BookMyCabin tariff schedule"}
+                  ? "Live rates · BookMyCabin"
+                  : "Monthly passes"}
               </p>
               <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] leading-[1.12]">
-                Membership plans
+                Simple, clear plans
               </h2>
               <p className="text-sm text-[#b4ac9f]">
-                24/7 access, 13-hour AC (8:30 AM – 9:30 PM), fiber Wi-Fi, RO water, and Bookie AI / Bookiementor support included.
+                Every pass includes 24/7 entry, 13-hour AC (8:30 AM – 9:30 PM), fiber Wi-Fi, RO drinking water, and Bookie AI &amp; Bookiementor access.
               </p>
             </div>
 
@@ -357,16 +288,30 @@ export default function ZonesAndPlansBand({
                 </span>
               </Link>
             </div>
-          </div>
+          </m.div>
 
           <div className="overflow-hidden rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] divide-y divide-[#efe9de]/[0.08]">
-            {plans.map((plan: PricingPlan) => (
-              <div
+            {plans.map((plan: PricingPlan, idx: number) => (
+              <m.div
                 key={plan.id}
-                className={`grid grid-cols-1 md:grid-cols-12 gap-4 items-center px-5 py-5 sm:px-6 transition-colors ${
+                initial={{ opacity: 0, x: -24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.46,
+                  delay: Math.min(idx * 0.06, 0.24),
+                  ease: EASE_ARCHITECTURAL,
+                }}
+                className={`relative grid grid-cols-1 md:grid-cols-12 gap-4 items-center px-5 py-5 sm:px-6 transition-colors will-change-[transform,opacity] ${
                   plan.isPopular ? "bg-[#25221e]" : "hover:bg-[#221f1b]"
                 }`}
               >
+                {plan.isPopular && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 top-0 bottom-0 w-0.5 bg-[#72be59]"
+                  />
+                )}
                 <div className="md:col-span-4 space-y-0.5">
                   <div className="flex items-center gap-2.5">
                     <h3 className="text-base font-medium text-[#efe9de]">
@@ -374,14 +319,14 @@ export default function ZonesAndPlansBand({
                     </h3>
                     {plan.isPopular && (
                       <span className="text-[11px] font-mono text-[#72be59]">
-                        Best value
+                        Most picked
                       </span>
                     )}
                   </div>
                   <p className="text-xs text-[#8f877b]">{plan.highlight}</p>
                 </div>
 
-                <div className="md:col-span-3 text-xs font-mono text-[#b4ac9f] tabular-nums">
+                <div className="md:col-span-2 lg:col-span-3 text-xs font-mono text-[#b4ac9f] tabular-nums">
                   {plan.billing}
                 </div>
 
@@ -392,22 +337,22 @@ export default function ZonesAndPlansBand({
                   <span className="text-xs text-[#8f877b]">{plan.cycle}</span>
                 </div>
 
-                <div className="md:col-span-3 flex md:justify-end">
+                <div className="md:col-span-4 lg:col-span-3 flex md:justify-end">
                   <a
                     href={siteConfig.urls.bookMyCabin.branchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex h-10 w-full md:w-auto items-center justify-center gap-1.5 rounded-lg px-4 text-sm font-medium transition-colors active:scale-[0.98] ${
+                    className={`inline-flex h-10 w-full md:w-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 lg:px-4 text-xs lg:text-sm font-medium transition-colors active:scale-[0.98] ${
                       plan.isPopular
                         ? "bg-[#efe9de] text-[#161513] hover:bg-[#e2dacb]"
                         : "border border-[#efe9de]/[0.14] text-[#efe9de] hover:bg-[#efe9de]/[0.06]"
                     }`}
                   >
                     <span>{plan.ctaText}</span>
-                    <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                    <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                   </a>
                 </div>
-              </div>
+              </m.div>
             ))}
           </div>
 
@@ -415,36 +360,15 @@ export default function ZonesAndPlansBand({
             <div className="flex items-start gap-2.5">
               <ShieldCheck className="h-4 w-4 text-[#72be59] mt-0.5 shrink-0" strokeWidth={1.5} />
               <span>
-                Refundable caution deposit varies by plan and is synced live per row from BookMyCabin.
+                Refundable caution deposit depends on the plan you pick and updates live from BookMyCabin.
               </span>
             </div>
             <div className="flex items-start gap-2.5">
               <Printer className="h-4 w-4 text-[#72be59] mt-0.5 shrink-0" strokeWidth={1.5} />
               <span>
-                On-site Konica Minolta bizhub 195 QR self-printing starts from ₹0.85/page (duplex bulk rate).
+                Need notes printed? The on-site Konica Minolta bizhub 195 self-prints from ₹0.85/page (bulk duplex).
               </span>
             </div>
-          </div>
-
-          <div
-            ref={seatMapGateRef}
-            className="rounded-2xl border border-[#efe9de]/[0.08] bg-[#eae8e3] p-4 sm:p-5 space-y-2.5"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-2 text-[#1f1b16]">
-              <h3 className="text-sm font-medium">
-                Live Resilience 130-cabin BookMyCabin floor plan
-              </h3>
-              <span className="text-[12px] font-mono text-[#564e44]">
-                Click any cabin number to inspect status
-              </span>
-            </div>
-            {seatMapVisible ? (
-              <BookMyCabinSeatMap initialLayout={seatLayout} />
-            ) : (
-              <div className="min-h-[212px] rounded-xl border border-[#1f1b16]/[0.1] bg-[#f7f4ee]/90 p-4 text-xs font-mono text-[#564e44]">
-                Live 130-cabin BookMyCabin floor plan loads as you scroll here.
-              </div>
-            )}
           </div>
         </div>
       </section>

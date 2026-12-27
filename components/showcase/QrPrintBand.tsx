@@ -2,37 +2,34 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import NextImage from "next/image";
-import { useMotionValueEvent, useScroll } from "framer-motion";
-import { MoveHorizontal, Pause, Play, QrCode, Wifi } from "lucide-react";
+import { m, useMotionValueEvent, useScroll } from "framer-motion";
+import { MoveHorizontal, Pause, Play } from "lucide-react";
+import { EASE_ARCHITECTURAL } from "@/components/showcase/tokens";
 
 const PRINT_STEPS = [
   {
     id: 1,
-    title: "Connect & scan",
-    detail: "Join Resilience Wi-Fi and scan the QR code at the Konica Minolta station.",
-    screen: "/frames/printing/step-01.jpg",
-    alt: "Scan to Print QR poster on Konica Minolta print station",
+    title: "Scan station QR",
+    detail:
+      "Connect to Resilience 5G Wi-Fi and scan the tabletop QR card beside the Konica Minolta bizhub 195.",
+    screen: "/showcase/printing/step-01-scan-qr.webp",
+    alt: "Smartphone camera scanning the Resilience Reading Room Scan to Print QR card beside the Konica Minolta bizhub 195 printer",
   },
   {
     id: 2,
-    title: "Upload files",
-    detail: "Enter your cabin number and upload PDF or JPEG files from your phone.",
-    screen: "/frames/printing/step-02.jpg",
-    alt: "Upload PDFs or JPEGs screen on Resilience print station",
+    title: "Upload & set layout",
+    detail:
+      "Enter your cabin number, upload PDF or JPEG study notes, and choose copies, double-sided, and A4 portrait settings.",
+    screen: "/showcase/printing/step-02-upload-settings.webp",
+    alt: "Konica Minolta bizhub 195 Print Station mobile interface showing PDF upload and double-sided A4 layout settings",
   },
   {
     id: 3,
-    title: "Set layout",
-    detail: "Choose copies, duplex or simplex, A4 orientation, and preview before paying.",
-    screen: "/frames/printing/step-03.jpg",
-    alt: "Print layout settings with double-sided and A4 options",
-  },
-  {
-    id: 4,
-    title: "Pay & collect",
-    detail: "Complete UPI checkout — pages release automatically on the bizhub 195.",
-    screen: "/frames/printing/step-04.jpg",
-    alt: "Print batch checkout and automatic print release screen",
+    title: "Pay & auto-print",
+    detail:
+      "Review your live sheet quote and complete UPI checkout — pages release automatically on the bizhub 195.",
+    screen: "/showcase/printing/step-03-pay-collect.webp",
+    alt: "Konica Minolta bizhub 195 Print Batch checkout interface with Razorpay UPI payment and automatic print release",
   },
 ];
 
@@ -72,8 +69,8 @@ export default function QrPrintBand() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (latest <= 0.03 || latest >= 0.97) return;
-    const step = Math.min(4, Math.max(1, Math.floor(latest * 4) + 1));
+    if (latest <= 0.04 || latest >= 0.96) return;
+    const step = Math.min(PRINT_STEPS.length, Math.max(1, Math.floor(latest * PRINT_STEPS.length) + 1));
     setActiveStep((prev) => (prev === step ? prev : step));
     lastTouchRef.current = Date.now();
   });
@@ -81,9 +78,9 @@ export default function QrPrintBand() {
   useEffect(() => {
     if (!autoPlay) return;
     const timer = window.setInterval(() => {
-      if (Date.now() - lastTouchRef.current < 3000) return;
-      setActiveStep((prev) => (prev >= 4 ? 1 : prev + 1));
-    }, 2600);
+      if (Date.now() - lastTouchRef.current < 3200) return;
+      setActiveStep((prev) => (prev >= PRINT_STEPS.length ? 1 : prev + 1));
+    }, 2900);
     return () => window.clearInterval(timer);
   }, [autoPlay]);
 
@@ -101,14 +98,20 @@ export default function QrPrintBand() {
     <section
       id="printing"
       ref={sectionRef}
-      className="scroll-mt-16 relative lg:h-[145vh] bg-[#12110f] text-[#efe9de] border-t border-[#efe9de]/[0.08]"
+      className="scroll-mt-16 relative overflow-x-clip lg:h-[145vh] bg-[#12110f] text-[#efe9de] border-t border-[#efe9de]/[0.08]"
     >
       <div className="lg:sticky lg:top-16 lg:min-h-[calc(100vh-4rem)] flex items-center py-16 lg:py-8">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-12 items-center">
-          {/* Left: Phone step preview */}
-          <div className="lg:col-span-5 flex justify-center">
+          {/* Left: Sleek Espresso Phone Frame with Directional Sliding Print Station Screens */}
+          <m.div
+            initial={{ opacity: 0, x: -32 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.56, ease: EASE_ARCHITECTURAL }}
+            className="lg:col-span-5 flex justify-center will-change-[transform,opacity]"
+          >
             <div
-              className="w-[clamp(230px,30vh,284px)] overflow-hidden rounded-2xl border border-[#efe9de]/[0.12] bg-[#1c1a18] select-none cursor-grab active:cursor-grabbing touch-pan-y"
+              className="w-[clamp(242px,31vh,296px)] overflow-hidden rounded-2xl border border-[#efe9de]/[0.14] bg-[#1c1a18] select-none cursor-grab active:cursor-grabbing touch-pan-y shadow-[0_24px_56px_-24px_rgba(0,0,0,0.72)]"
               onPointerDown={(e) => {
                 swipeStartRef.current = e.clientX;
               }}
@@ -119,16 +122,17 @@ export default function QrPrintBand() {
                 if (Math.abs(dx) > 36) {
                   selectStep(
                     dx < 0
-                      ? activeStep >= 4
+                      ? activeStep >= PRINT_STEPS.length
                         ? 1
                         : activeStep + 1
                       : activeStep <= 1
-                        ? 4
+                        ? PRINT_STEPS.length
                         : activeStep - 1
                   );
                 }
               }}
             >
+              {/* Frame Header */}
               <div className="flex items-center justify-between border-b border-[#efe9de]/[0.08] px-3.5 py-2.5 bg-[#161513]">
                 <span className="text-[12px] font-mono text-[#72be59] tabular-nums truncate pr-2">
                   0{current.id} · {current.title}
@@ -136,7 +140,7 @@ export default function QrPrintBand() {
                 <button
                   type="button"
                   onClick={() => setAutoPlay((p) => !p)}
-                  className="inline-flex items-center gap-1 rounded-md border border-[#efe9de]/[0.12] px-2 py-0.5 text-[11px] font-mono text-[#b4ac9f] hover:text-[#efe9de] shrink-0"
+                  className="inline-flex items-center gap-1 rounded-md border border-[#efe9de]/[0.12] px-2 py-0.5 text-[11px] font-mono text-[#b4ac9f] hover:text-[#efe9de] transition-colors shrink-0"
                 >
                   {autoPlay ? (
                     <>
@@ -152,77 +156,76 @@ export default function QrPrintBand() {
                 </button>
               </div>
 
+              {/* 3-Segment Quiet Step Progress Rail */}
+              <div className="grid grid-cols-3 gap-1 bg-[#161513] px-3.5 pb-2">
+                {PRINT_STEPS.map((step) => (
+                  <button
+                    key={step.id}
+                    type="button"
+                    aria-label={`View step 0${step.id}: ${step.title}`}
+                    onClick={() => selectStep(step.id)}
+                    className={`h-[3px] rounded-full transition-colors duration-200 ${
+                      activeStep === step.id
+                        ? "bg-[#72be59]"
+                        : step.id < activeStep
+                          ? "bg-[#72be59]/45"
+                          : "bg-[#efe9de]/[0.12]"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              {/* Full-Bleed 9:16 Sliding Screen Viewport */}
               <div className="relative aspect-[9/16] w-full bg-[#161513] overflow-hidden">
                 {PRINT_STEPS.map((step) => {
-                  const isVisible = activeStep === step.id;
+                  const offset = step.id - activeStep;
+                  const isVisible = offset === 0;
+                  const slideClass =
+                    offset === 0
+                      ? "opacity-100 translate-x-0 scale-100 z-10"
+                      : offset < 0
+                        ? "opacity-0 -translate-x-5 scale-[0.985] pointer-events-none z-0"
+                        : "opacity-0 translate-x-5 scale-[0.985] pointer-events-none z-0";
                   return (
                     <div
                       key={step.id}
                       aria-hidden={!isVisible}
-                      className={`absolute inset-0 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isVisible
-                          ? "opacity-100 translate-x-0"
-                          : "opacity-0 translate-x-2 pointer-events-none"
-                      }`}
+                      className={`absolute inset-0 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${slideClass}`}
                     >
-                      {step.id === 1 ? (
-                        <div className="h-full w-full flex flex-col justify-between p-4 bg-[#161513]">
-                          <div className="flex items-center justify-between rounded-lg border border-[#efe9de]/[0.08] bg-[#1c1a18] px-3 py-2 text-[11px] font-mono">
-                            <span className="inline-flex items-center gap-1.5 text-[#72be59]">
-                              <Wifi className="h-3.5 w-3.5" strokeWidth={1.5} />
-                              <span>Resilience 5G Wi-Fi</span>
-                            </span>
-                            <span className="text-[#8f877b]">LAN</span>
-                          </div>
-                          <div className="relative my-3 flex-1 w-full overflow-hidden rounded-xl border border-[#efe9de]/[0.1] bg-[#c7c5c0]">
-                            {imagesReady && (
-                              <NextImage
-                                src={step.screen}
-                                alt={step.alt}
-                                fill
-                                sizes="260px"
-                                className="object-contain"
-                              />
-                            )}
-                          </div>
-                          <div className="flex items-center justify-between rounded-lg border border-[#efe9de]/[0.08] bg-[#1c1a18] px-3 py-2 text-[11px] font-mono">
-                            <span className="inline-flex items-center gap-1.5 text-[#efe9de]">
-                              <QrCode className="h-3.5 w-3.5 text-[#72be59]" strokeWidth={1.5} />
-                              <span>Scan station QR</span>
-                            </span>
-                            <span className="text-[#72be59] tabular-nums">₹0.85/pg</span>
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="relative h-full w-full bg-[#f5f3ee]">
-                          {imagesReady && (
-                            <NextImage
-                              src={step.screen}
-                              alt={step.alt}
-                              fill
-                              sizes="284px"
-                              className="object-contain object-top"
-                            />
-                          )}
-                        </div>
+                      {imagesReady && (
+                        <NextImage
+                          src={step.screen}
+                          alt={step.alt}
+                          fill
+                          loading="eager"
+                          sizes="296px"
+                          className="object-cover object-top"
+                        />
                       )}
                     </div>
                   );
                 })}
               </div>
 
-              <div className="border-t border-[#efe9de]/[0.08] bg-[#161513] px-3.5 py-2 flex items-center justify-between text-[11px] font-mono text-[#8f877b]">
-                <span className="inline-flex items-center gap-1.5">
+              {/* Frame Footer */}
+              <div className="border-t border-[#efe9de]/[0.08] bg-[#161513] px-3.5 py-2 flex items-center justify-between gap-2 text-[11px] font-mono text-[#8f877b] tabular-nums">
+                <span className="inline-flex items-center gap-1.5 shrink-0">
                   <MoveHorizontal className="h-3 w-3 text-[#72be59]" strokeWidth={1.5} />
-                  <span>Swipe steps</span>
+                  <span>Swipe</span>
                 </span>
-                <span>bizhub 195</span>
+                <span className="truncate">0{activeStep}/0{PRINT_STEPS.length} · bizhub 195</span>
               </div>
             </div>
-          </div>
+          </m.div>
 
-          {/* Right: Step picker + Cost estimator */}
-          <div className="lg:col-span-7 space-y-6">
+          {/* Right: 3-Step Selector + Cost Estimator */}
+          <m.div
+            initial={{ opacity: 0, x: 32 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.56, delay: 0.06, ease: EASE_ARCHITECTURAL }}
+            className="lg:col-span-7 space-y-6 will-change-[transform,opacity]"
+          >
             <div className="space-y-2 max-w-xl">
               <p className="text-[12px] font-mono text-[#72be59]">
                 QR self-print · Konica Minolta bizhub 195
@@ -232,7 +235,7 @@ export default function QrPrintBand() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {PRINT_STEPS.map((s) => {
                 const isActive = activeStep === s.id;
                 return (
@@ -240,7 +243,7 @@ export default function QrPrintBand() {
                     key={s.id}
                     type="button"
                     onClick={() => selectStep(s.id)}
-                    className={`rounded-lg border p-3 text-left transition-colors duration-150 ${
+                    className={`rounded-lg border p-3.5 text-left transition-colors duration-150 ${
                       isActive
                         ? "border-[#72be59]/50 bg-[#25221e]"
                         : "border-[#efe9de]/[0.08] bg-[#1c1a18] hover:border-[#efe9de]/[0.18]"
@@ -253,7 +256,7 @@ export default function QrPrintBand() {
                     >
                       0{s.id}
                     </span>
-                    <span className="mt-1 block text-xs font-medium text-[#efe9de]">
+                    <span className="mt-1 block text-xs sm:text-sm font-medium text-[#efe9de]">
                       {s.title}
                     </span>
                   </button>
@@ -261,9 +264,15 @@ export default function QrPrintBand() {
               })}
             </div>
 
-            <p className="border-l-2 border-[#72be59] pl-4 text-sm text-[#b4ac9f] leading-relaxed">
+            <m.p
+              key={current.id}
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.28, ease: EASE_ARCHITECTURAL }}
+              className="border-l-2 border-[#72be59] pl-4 text-sm text-[#b4ac9f] leading-relaxed"
+            >
               {current.detail}
-            </p>
+            </m.p>
 
             {/* Clean Espresso Print Cost Estimator */}
             <div className="rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-6 space-y-5">
@@ -346,13 +355,19 @@ export default function QrPrintBand() {
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-[#8f877b]">Estimated total</p>
-                  <p className="text-3xl font-medium text-[#efe9de] tabular-nums">
+                  <m.p
+                    key={totalPrice}
+                    initial={{ opacity: 0.55, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.2, ease: EASE_ARCHITECTURAL }}
+                    className="text-3xl font-medium text-[#efe9de] tabular-nums"
+                  >
                     ₹{totalPrice}
-                  </p>
+                  </m.p>
                 </div>
               </div>
             </div>
-          </div>
+          </m.div>
         </div>
       </div>
     </section>

@@ -2,12 +2,15 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
+  m,
   useMotionValueEvent,
   useScroll,
   useSpring,
+  useTransform,
   type MotionValue,
 } from "framer-motion";
 import { MoveHorizontal } from "lucide-react";
+import { EASE_ARCHITECTURAL } from "@/components/showcase/tokens";
 
 interface RoomHighlight {
   id: string;
@@ -33,26 +36,26 @@ const ROOMS: RoomConfig[] = [
     code: "Zone 01",
     kicker: "Partitioned room",
     title: "Discussion room",
-    subtitle: "Dedicated wall router Wi-Fi and table-side power sockets for group prep.",
+    subtitle: "Step inside for group study, mock interviews, or calls — with its own router and table-side plugs.",
     frameDir: "/showcase/frames/discussion",
     frameCount: 24,
     highlights: [
       {
         id: "router",
-        title: "Dedicated router Wi-Fi",
-        detail: "Wall-mounted fiber router serving the enclosed room.",
+        title: "Dedicated Wi-Fi router",
+        detail: "Wall-mounted fiber router dedicated to the enclosed room.",
         targetProgress: 0.08,
       },
       {
         id: "plugs",
-        title: "Table-side power plugs",
-        detail: "Wall sockets lined directly along study tables.",
+        title: "Table-side plug points",
+        detail: "Power sockets right along the study tables for laptops.",
         targetProgress: 0.45,
       },
       {
         id: "tables",
-        title: "4-seat tables & fans",
-        detail: "Enclosed seating with oscillating wall fans and CCTV.",
+        title: "4-seat tables & wall fans",
+        detail: "Bright, well-ventilated tables separated from the quiet hall.",
         targetProgress: 0.9,
       },
     ],
@@ -62,26 +65,26 @@ const ROOMS: RoomConfig[] = [
     code: "Zone 02",
     kicker: "Closed-door room",
     title: "Dining space",
-    subtitle: "Separate closed-door break area near filtered RO water so cabins stay quiet.",
+    subtitle: "Eat lunch or take a tea break behind closed doors near the RO water station.",
     frameDir: "/showcase/frames/dining",
     frameCount: 24,
     highlights: [
       {
         id: "door",
-        title: "Closed-door privacy",
-        detail: "Keeps food sound and aroma out of the silent hall.",
+        title: "Closed-door separation",
+        detail: "Keeps food aromas and break-time chatter out of the reading hall.",
         targetProgress: 0.1,
       },
       {
         id: "seating",
         title: "Counter bench & stools",
-        detail: "Built-in perimeter counter with movable stools.",
+        detail: "Clean perimeter counter with movable stools for quick meals.",
         targetProgress: 0.5,
       },
       {
         id: "ventilation",
-        title: "Fan & bright lighting",
-        detail: "Clean tiled surface with wall fan and CCTV.",
+        title: "Bright & airy break room",
+        detail: "Easy-to-clean tiled room with wall fan and CCTV.",
         targetProgress: 0.9,
       },
     ],
@@ -91,9 +94,11 @@ const ROOMS: RoomConfig[] = [
 function RoomCanvasCard({
   room,
   scrollProgress,
+  index,
 }: {
   room: RoomConfig;
   scrollProgress: MotionValue<number>;
+  index: number;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -118,6 +123,11 @@ function RoomCanvasCard({
   });
 
   const [activeHighlight, setActiveHighlight] = useState(0);
+  const frameY = useTransform(
+    scrollProgress,
+    [0, 1],
+    index === 0 ? [10, -10] : [-10, 10]
+  );
 
   const getFrameSrc = useCallback(
     (idx: number) => `${room.frameDir}/frame-${String(idx + 1).padStart(3, "0")}.webp`,
@@ -351,13 +361,20 @@ function RoomCanvasCard({
   };
 
   return (
-    <article
+    <m.article
       id={room.id}
-      className="rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-4 grid sm:grid-cols-12 gap-4 items-center"
+      initial={{ opacity: 0, x: index === 0 ? -32 : 32 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.56, delay: index * 0.08, ease: EASE_ARCHITECTURAL }}
+      className="rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-4 grid sm:grid-cols-12 gap-4 items-center will-change-[transform,opacity]"
     >
       <div className="sm:col-span-5 flex flex-col items-center gap-2">
-        <div
-          className="relative w-[clamp(160px,22vh,224px)] aspect-[9/16] shrink-0 overflow-hidden rounded-xl border border-[#efe9de]/[0.1] bg-[#12110f] cursor-grab active:cursor-grabbing touch-pan-y select-none"
+        <m.div
+          style={{ y: frameY }}
+          whileHover={{ scale: 1.015 }}
+          transition={{ duration: 0.25, ease: EASE_ARCHITECTURAL }}
+          className="relative w-[clamp(160px,22vh,224px)] aspect-[9/16] shrink-0 overflow-hidden rounded-xl border border-[#efe9de]/[0.1] bg-[#12110f] cursor-grab active:cursor-grabbing touch-pan-y select-none will-change-transform"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -368,7 +385,7 @@ function RoomCanvasCard({
             aria-label={`${room.title} interactive pan walkthrough`}
             className="h-full w-full block"
           />
-        </div>
+        </m.div>
 
         <div className="w-[clamp(160px,22vh,224px)] space-y-1">
           <div className="flex items-center justify-between text-[12px] font-mono text-[#8f877b] tabular-nums">
@@ -380,7 +397,7 @@ function RoomCanvasCard({
               0%
             </span>
           </div>
-          <div className="h-px w-full bg-[#efe9de]/[0.12] overflow-hidden">
+          <div className="h-[2px] w-full bg-[#efe9de]/[0.12] overflow-hidden rounded-full">
             <div
               ref={progressBarRef}
               className="h-full w-full bg-[#72be59] origin-left"
@@ -405,41 +422,61 @@ function RoomCanvasCard({
           {room.highlights.map((item, idx) => {
             const isActive = activeHighlight === idx;
             return (
-              <button
+              <m.button
                 key={item.id}
                 type="button"
+                initial={{ opacity: 0, x: index === 0 ? -12 : 12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                whileTap={{ scale: 0.99 }}
+                transition={{
+                  duration: 0.38,
+                  delay: Math.min(idx * 0.06, 0.18),
+                  ease: EASE_ARCHITECTURAL,
+                }}
                 onClick={() => jumpTo(item.targetProgress)}
                 className={`relative w-full text-left py-3 px-3 transition-colors duration-150 ${
                   isActive ? "bg-[#25221e]" : "hover:bg-[#221f1b]"
                 }`}
               >
-                <span
+                <m.span
                   aria-hidden="true"
-                  className={`absolute left-0 top-2 bottom-2 w-0.5 transition-colors duration-150 ${
-                    isActive ? "bg-[#72be59]" : "bg-transparent"
-                  }`}
+                  initial={false}
+                  animate={{
+                    scaleY: isActive ? 1 : 0,
+                    opacity: isActive ? 1 : 0,
+                  }}
+                  transition={{ duration: 0.24, ease: EASE_ARCHITECTURAL }}
+                  style={{ transformOrigin: "top center" }}
+                  className="absolute left-0 top-2 bottom-2 w-0.5 bg-[#72be59]"
                 />
-                <div className="flex items-baseline gap-2.5">
-                  <span
-                    className={`text-[11px] font-mono tabular-nums ${
-                      isActive ? "text-[#72be59]" : "text-[#8f877b]"
-                    }`}
-                  >
-                    0{idx + 1}
-                  </span>
-                  <span className="text-sm font-medium text-[#efe9de]">
-                    {item.title}
-                  </span>
-                </div>
-                <p className="mt-0.5 pl-6 text-xs text-[#b4ac9f]">
-                  {item.detail}
-                </p>
-              </button>
+                <m.div
+                  initial={false}
+                  animate={{ x: isActive ? 4 : 0 }}
+                  transition={{ duration: 0.22, ease: EASE_ARCHITECTURAL }}
+                >
+                  <div className="flex items-baseline gap-2.5">
+                    <span
+                      className={`text-[11px] font-mono tabular-nums transition-colors ${
+                        isActive ? "text-[#72be59]" : "text-[#8f877b]"
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <span className="text-sm font-medium text-[#efe9de]">
+                      {item.title}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 pl-6 text-xs text-[#b4ac9f]">
+                    {item.detail}
+                  </p>
+                </m.div>
+              </m.button>
             );
           })}
         </div>
       </div>
-    </article>
+    </m.article>
   );
 }
 
@@ -461,30 +498,37 @@ export default function ZonesMotionBand() {
     <section
       id="walkthroughs"
       ref={containerRef}
-      className="scroll-mt-16 relative lg:h-[175vh] bg-[#161513] text-[#efe9de] border-t border-[#efe9de]/[0.08]"
+      className="scroll-mt-16 relative overflow-x-clip lg:h-[175vh] bg-[#161513] text-[#efe9de] border-t border-[#efe9de]/[0.08]"
     >
       <div className="lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] flex items-center py-16 lg:py-6">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <m.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.48, ease: EASE_ARCHITECTURAL }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-3"
+          >
             <div className="space-y-1.5">
               <p className="text-[12px] font-mono text-[#72be59]">
-                Separate non-silent zones
+                Take a break without disturbing the hall
               </p>
               <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] leading-[1.12]">
                 Discussion room &amp; dining space
               </h2>
             </div>
             <p className="text-xs font-mono text-[#8f877b]">
-              Scroll or swipe horizontally inside either room
+              Scroll or drag left &amp; right inside either room
             </p>
-          </div>
+          </m.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {ROOMS.map((room) => (
+            {ROOMS.map((room, idx) => (
               <RoomCanvasCard
                 key={room.id}
                 room={room}
                 scrollProgress={smoothScroll}
+                index={idx}
               />
             ))}
           </div>

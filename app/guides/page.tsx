@@ -111,10 +111,10 @@ export default function GuidesIndexPage() {
           <Link
             key={card.href}
             href={card.href}
-            className="group rounded-xl border border-white/[0.08] bg-[#111318] p-5 flex flex-col justify-between gap-4 hover:border-emerald-500/40 transition-colors"
+            className="group rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-5 flex flex-col justify-between gap-4 hover:border-[#72be59]/45 transition-colors"
           >
             <div className="space-y-1.5">
-              <span className="text-[11px] font-mono text-emerald-400">
+              <span className="text-[11px] font-mono text-[#72be59]">
                 {card.tag}
               </span>
               <h2 className="text-base font-semibold text-white/95 group-hover:text-white">
@@ -124,7 +124,7 @@ export default function GuidesIndexPage() {
                 {card.summary}
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400">
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#72be59]">
               <span>Read guide</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
@@ -140,9 +140,9 @@ export default function GuidesIndexPage() {
           {DESIGN_PRINCIPLES.map((item) => (
             <div
               key={item.question}
-              className="rounded-xl border border-white/[0.08] bg-[#111318] p-5 space-y-2"
+              className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-5 space-y-2"
             >
-              <h3 className="text-sm font-semibold text-emerald-400">
+              <h3 className="text-sm font-semibold text-[#72be59]">
                 {item.question}
               </h3>
               <p className="text-xs text-white/75 leading-relaxed">

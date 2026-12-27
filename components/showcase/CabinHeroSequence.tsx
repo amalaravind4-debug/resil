@@ -11,7 +11,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowDown, ArrowUpRight, MessageCircle, Star } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MessageCircle, Phone, Star } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import type {
   BookMyCabinLivePayload,
@@ -185,7 +185,7 @@ export default function CabinHeroSequence({
         onPointerCancel={onPointerUp}
       >
         <div className="relative flex-1 min-h-0 mt-16">
-          <div className="absolute inset-x-0 bottom-16 top-[38%] lg:bottom-0 lg:top-0 z-10">
+          <div className="absolute inset-x-0 bottom-16 top-[40%] sm:top-[50%] lg:bottom-0 lg:top-0 z-10">
             {sceneFailed ? (
               <div className="flex h-full w-full items-center justify-center px-6">
                 <div className="relative h-[85%] w-full max-w-[380px]">
@@ -223,7 +223,7 @@ export default function CabinHeroSequence({
                 Private study cabins built for calm focus
               </h1>
               <p className="text-[14px] sm:text-[16px] leading-[1.55] text-[#564e44] max-w-[29rem]">
-                Capped within a 50–150 seat standard. Open 24/7 in Thiruvananthapuram with 13-hour AC and live booking from ₹800/mo.
+                130 wooden study cabins on a quiet upper floor in Kuravankonam. Open 24/7 with 13-hour AC and live booking from ₹800/mo.
               </p>
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                 <a
@@ -260,70 +260,86 @@ export default function CabinHeroSequence({
             </m.div>
           </div>
 
-          {/* Chapter 01 — Left Exploded Anatomy (stacked in its own non-conflicting layer) */}
+          {/* Chapter 01 — Student Partnership Programme (left of exploded 3D cabin) */}
           <div className="pointer-events-none absolute inset-0 z-20 mx-auto flex max-w-[1440px] items-start lg:items-center px-4 pt-5 sm:px-6 lg:px-8 lg:pt-0">
             <m.div
               style={{ opacity: ch1Opacity, y: ch1Y, pointerEvents: ch1PE }}
-              className="w-full lg:w-[40%] max-w-[460px] space-y-3.5 sm:space-y-4 will-change-[transform,opacity]"
+              className="w-full lg:w-[42%] max-w-[490px] space-y-3.5 sm:space-y-4 will-change-[transform,opacity]"
             >
               <p className="text-[12px] font-mono text-[#2f6619]">
-                01 · Cabin anatomy
+                Introducing all-new
               </p>
-              <h2 className="text-[28px] sm:text-[38px] lg:text-[42px] font-normal tracking-[-0.025em] leading-[1.08] text-[#1f1b16]">
-                Every panel removes visual clutter
+              <h2 className="text-[28px] sm:text-[38px] lg:text-[42px] font-normal tracking-[-0.025em] leading-[1.06] text-[#1f1b16]">
+                Student Partnership Programme
               </h2>
-              <dl className="divide-y divide-[#1f1b16]/[0.1] border-t border-b border-[#1f1b16]/[0.1] text-xs sm:text-sm">
-                <div className="py-2.5 sm:py-3 flex items-baseline justify-between gap-4">
-                  <dt className="text-[#564e44]">Side wings</dt>
+              <p className="text-[13px] sm:text-[15px] leading-[1.55] text-[#564e44] max-w-[29rem]">
+                Here, you aren&apos;t just renting a desk. Students are treated as partners in their seat — with a real opportunity to share 50–70% of seat revenue.
+              </p>
+              <dl className="divide-y divide-[#1f1b16]/[0.1] border-t border-b border-[#1f1b16]/[0.1] text-xs sm:text-sm tabular-nums">
+                <div className="py-2.5 flex items-baseline justify-between gap-4">
+                  <dt className="text-[#564e44]">Seat ownership feel</dt>
                   <dd className="text-[#1f1b16] font-medium text-right">
-                    Curved acoustic privacy panels
+                    Treated as a partner on your cabin
                   </dd>
                 </div>
-                <div className="py-2.5 sm:py-3 flex items-baseline justify-between gap-4">
-                  <dt className="text-[#564e44]">Overhead locker</dt>
-                  <dd className="text-[#1f1b16] font-medium text-right">
-                    Lockable dual-shelf cabinet
+                <div className="py-2.5 flex items-baseline justify-between gap-4">
+                  <dt className="text-[#564e44]">Revenue share</dt>
+                  <dd className="text-[#2f6619] font-medium text-right">
+                    50–70% seat revenue opportunity
                   </dd>
                 </div>
-                <div className="py-2.5 sm:py-3 flex items-baseline justify-between gap-4">
-                  <dt className="text-[#564e44]">Seating</dt>
+                <div className="hidden sm:flex py-2.5 items-baseline justify-between gap-4">
+                  <dt className="text-[#564e44]">Details &amp; onboarding</dt>
                   <dd className="text-[#1f1b16] font-medium text-right">
-                    Back &amp; spine mesh chair
-                  </dd>
-                </div>
-                <div className="hidden sm:flex py-3 items-baseline justify-between gap-4">
-                  <dt className="text-[#564e44]">Rear clearance</dt>
-                  <dd className="text-[#1f1b16] font-medium text-right">
-                    Room to lean back for brief naps
+                    Direct call with Resilience team
                   </dd>
                 </div>
               </dl>
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+                <a
+                  href={`tel:${siteConfig.location.phone}`}
+                  className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-lg bg-[#1f1b16] px-4 sm:px-5 text-xs sm:text-sm font-medium text-[#f2efe8] hover:bg-[#332c24] transition-colors active:scale-[0.98]"
+                >
+                  <Phone className="h-4 w-4 text-[#72be59]" strokeWidth={1.5} />
+                  <span>Call now</span>
+                </a>
+                <a
+                  href={siteConfig.urls.whatsapp.chatUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 sm:h-11 items-center gap-2 rounded-lg border border-[#1f1b16]/[0.16] bg-[#f7f4ee]/95 px-3.5 sm:px-4 text-xs sm:text-sm font-medium text-[#1f1b16] hover:bg-[#dfddd6] transition-colors active:scale-[0.98]"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#2f6619]" strokeWidth={1.5} />
+                  <span>{siteConfig.location.displayPhone}</span>
+                </a>
+              </div>
             </m.div>
           </div>
 
           {/* Chapters 03 & 04 — Right Landed Specs + Live 11x23 BookMyCabin Seat Layout */}
-          <div className="pointer-events-none absolute inset-0 z-20 mx-auto flex max-w-[1440px] items-start lg:items-center justify-end px-4 pt-4 sm:px-6 lg:px-8 lg:pt-0">
+          <div className="pointer-events-none absolute inset-0 z-20 mx-auto flex max-w-[1440px] items-start lg:items-center justify-center lg:justify-end px-4 pt-4 sm:px-6 lg:px-8 lg:pt-0">
             <m.div
               style={{ opacity: chRightOpacity, y: chRightY, pointerEvents: chRightPE }}
-              className="w-full lg:w-[46%] max-w-[540px] space-y-3 lg:space-y-3.5 will-change-[transform,opacity]"
+              className="w-full lg:w-[46%] max-w-[600px] lg:max-w-[540px] space-y-2.5 sm:space-y-3 lg:space-y-3.5 will-change-[transform,opacity]"
             >
               <div className="space-y-1">
-                <p className="text-[12px] font-mono text-[#2f6619]">
-                  03 &amp; 04 · Built for 10-hour blocks · Live BookMyCabin layout
-                </p>
-                <h2 className="text-[26px] sm:text-[32px] lg:text-[36px] font-normal tracking-[-0.025em] leading-[1.08] text-[#1f1b16]">
+                <h2 className="text-[24px] sm:text-[30px] lg:text-[36px] font-normal tracking-[-0.025em] leading-[1.08] text-[#1f1b16]">
                   Pick your cabin number online
                 </h2>
               </div>
 
-              <div className="hidden sm:flex flex-wrap gap-x-4 gap-y-1 text-[12px] font-mono text-[#564e44] tabular-nums">
+              <div className="flex flex-wrap gap-x-3 sm:gap-x-4 gap-y-1 text-[11px] sm:text-[12px] font-mono text-[#564e44] tabular-nums">
                 <span>AC 8:30 AM–9:30 PM</span>
                 <span aria-hidden="true">·</span>
-                <span>4000K LED</span>
+                <span>Warm desk light</span>
                 <span aria-hidden="true">·</span>
                 <span>Fiber Wi-Fi</span>
-                <span aria-hidden="true">·</span>
-                <span>Above-ground floor</span>
+                <span className="hidden sm:inline" aria-hidden="true">·</span>
+                <span className="hidden sm:inline">Quiet upper floor</span>
+              </div>
+
+              <div className="sm:hidden pt-0.5">
+                <SeatStatusBadge summary={seatSummary} tone="light" />
               </div>
 
               <div className="hidden sm:block">

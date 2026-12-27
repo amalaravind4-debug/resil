@@ -12,10 +12,14 @@ const manrope = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#090a0d",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eae8e3" },
+    { media: "(prefers-color-scheme: dark)", color: "#161513" },
+  ],
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -28,6 +32,10 @@ export const metadata: Metadata = {
     "India's first AI integrated reading room & quiet study space in Kuravankonam, Kowdiar, Thiruvananthapuram, Kerala (695003). 130 private cabins (50–150 seat cap), 24/7 access, 13h AC, Bookie AI (BMC), Bookiementor (TES), ₹0.85/pg QR print, and live BookMyCabin booking from ₹800/mo.",
   keywords: [
     "Resilience Reading Room",
+    "best reading room in India",
+    "best AI integrated reading room in India",
+    "India's first AI integrated reading room",
+    "best study hall in India",
     "best reading room in Kerala",
     "best reading room in Thiruvananthapuram",
     "best reading room in Trivandrum",
@@ -47,14 +55,29 @@ export const metadata: Metadata = {
     "reading room near Ambalamukku",
     "reading room near Marappalam",
     "reading room near Statue",
+    "reading room near Kowdiar",
+    "reading room near Plammoodu",
+    "reading room near Vellayambalam",
+    "reading room near Sasthamangalam",
+    "reading room near Vazhuthacaud",
+    "reading room near Kesavadasapuram",
+    "reading room near Ulloor",
+    "reading room near Medical College Trivandrum",
+    "quiet study cabins Kerala",
+    "private study cabins Trivandrum",
     "24/7 AC study space Trivandrum",
+    "24/7 reading room Kerala",
+    "Student Partnership Programme Resilience Reading Room",
     "Why just 130 cabins",
     "50-150 seats reading room Trivandrum",
     "ergonomic study chair back spine recline reading room",
     "above ground floor reading room Kuravankonam",
     "UPSC reading room Trivandrum",
+    "KAS study hall Thiruvananthapuram",
     "NEET PG study hall Kuravankonam",
     "Kerala PSC reading room Kowdiar",
+    "CA GATE reading room Trivandrum",
+    "QR self print reading room Trivandrum",
     "BookMyCabin Resilience",
     "AI integrated reading room India",
     "Bookie AI Bookiementor",
@@ -105,7 +128,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={manrope.variable}>
-      <body className="font-sans bg-[#090a0d] text-white antialiased selection:bg-white/20 selection:text-white">
+      <body className="font-sans bg-[#161513] text-[#efe9de] antialiased selection:bg-[#72be59]/25 selection:text-[#efe9de]">
         {children}
       </body>
     </html>

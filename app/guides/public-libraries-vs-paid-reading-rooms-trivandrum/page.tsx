@@ -63,25 +63,25 @@ export default function PublicLibrariesVsCabinsGuidePage() {
         <h2 className="text-xl sm:text-2xl font-semibold text-white/95">
           Side-by-Side Practical Comparison
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#111318]">
+        <div className="overflow-x-auto rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18]">
           <table className="w-full min-w-[600px] text-left text-xs sm:text-sm">
-            <thead className="border-b border-white/[0.08] bg-white/[0.02] text-white/70">
+            <thead className="border-b border-[#efe9de]/[0.08] bg-white/[0.02] text-white/70">
               <tr>
                 <th className="px-4 py-3 font-medium">Factor</th>
                 <th className="px-4 py-3 font-medium">Typical Public Reading Halls</th>
-                <th className="px-4 py-3 font-medium text-emerald-400">
+                <th className="px-4 py-3 font-medium text-[#72be59]">
                   Resilience Reading Room (Kuravankonam)
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.08]">
+            <tbody className="divide-y divide-[#efe9de]/[0.08]">
               {COMPARISON_MATRIX.map((row) => (
                 <tr key={row.criterion}>
                   <td className="px-4 py-3.5 font-medium text-white/90">
                     {row.criterion}
                   </td>
                   <td className="px-4 py-3.5 text-white/65">{row.publicLib}</td>
-                  <td className="px-4 py-3.5 text-emerald-300/90 font-medium">
+                  <td className="px-4 py-3.5 text-[#8fd178]/90 font-medium">
                     {row.resilience}
                   </td>
                 </tr>

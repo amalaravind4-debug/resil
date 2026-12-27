@@ -68,7 +68,7 @@ export default async function GeoPageShell({
   const { bookMyCabin, whatsapp, google } = siteConfig.urls;
 
   return (
-    <div className="min-h-screen bg-[#090a0d] text-white">
+    <div className="min-h-screen bg-[#161513] text-[#efe9de]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -83,19 +83,19 @@ export default async function GeoPageShell({
           {/* Visible Breadcrumb Navigation */}
           <nav
             aria-label="Breadcrumb"
-            className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-white/50"
+            className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-[#8f877b]"
           >
             {breadcrumbs.map((crumb, idx) => {
               const isLast = idx === breadcrumbs.length - 1;
               return (
                 <React.Fragment key={crumb.path}>
-                  {idx > 0 && <ChevronRight className="h-3.5 w-3.5 text-white/30" />}
+                  {idx > 0 && <ChevronRight className="h-3.5 w-3.5 text-[#efe9de]/30" />}
                   {isLast ? (
-                    <span className="text-white/85 font-medium">{crumb.name}</span>
+                    <span className="text-[#efe9de] font-medium">{crumb.name}</span>
                   ) : (
                     <Link
                       href={crumb.path}
-                      className="hover:text-white transition-colors"
+                      className="hover:text-[#efe9de] transition-colors"
                     >
                       {crumb.name}
                     </Link>
@@ -106,14 +106,14 @@ export default async function GeoPageShell({
           </nav>
 
           {/* Page Header & 40-70 Word Answer-First Direct Block */}
-          <header className="pb-10 border-b border-white/[0.08]">
-            <span className="text-xs font-medium text-emerald-400">
+          <header className="pb-10 border-b border-[#efe9de]/[0.08]">
+            <span className="text-xs font-mono text-[#72be59]">
               {eyebrow}
             </span>
-            <h1 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+            <h1 className="mt-2 text-3xl sm:text-4xl font-normal tracking-[-0.025em] text-[#efe9de]">
               {title}
             </h1>
-            <p className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed max-w-3xl">
+            <p className="mt-4 text-sm sm:text-base text-[#b4ac9f] leading-relaxed max-w-3xl">
               {directAnswer}
             </p>
 
@@ -122,27 +122,27 @@ export default async function GeoPageShell({
                 href={bookMyCabin.branchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-neutral-200 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#efe9de] px-4 py-2 text-xs font-medium text-[#161513] hover:bg-[#e2dacb] transition-colors"
               >
                 <span>Open 130-Seat BookMyCabin Map</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </a>
               <a
                 href={whatsapp.chatUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-medium text-emerald-300 hover:bg-emerald-500/15 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#72be59]/35 bg-[#72be59]/10 px-4 py-2 text-xs font-medium text-[#8fd178] hover:bg-[#72be59]/15 transition-colors"
               >
-                <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
+                <MessageCircle className="h-3.5 w-3.5 text-[#72be59]" strokeWidth={1.5} />
                 <span>WhatsApp {siteConfig.location.displayPhone}</span>
               </a>
               <a
                 href={google.mapsDirectionUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-white/75 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#efe9de]/[0.12] bg-[#1c1a18] px-3.5 py-2 text-xs font-medium text-[#b4ac9f] hover:text-[#efe9de] transition-colors"
               >
-                <MapPin className="h-3.5 w-3.5 text-emerald-400" />
+                <MapPin className="h-3.5 w-3.5 text-[#72be59]" strokeWidth={1.5} />
                 <span>Market Rd, Kuravankonam</span>
               </a>
             </div>
@@ -154,9 +154,9 @@ export default async function GeoPageShell({
           {/* Contextual Related Pages */}
           <nav
             aria-label="Related pages"
-            className="mt-14 pt-8 border-t border-white/[0.08]"
+            className="mt-14 pt-8 border-t border-[#efe9de]/[0.08]"
           >
-            <p className="text-xs font-medium text-white/50 mb-3">
+            <p className="text-xs font-mono text-[#8f877b] mb-3">
               Explore more at Resilience Reading Room
             </p>
             <div className="flex flex-wrap gap-2">
@@ -164,7 +164,7 @@ export default async function GeoPageShell({
                 <Link
                   key={page.href}
                   href={page.href}
-                  className="rounded-lg border border-white/[0.08] bg-[#111318] px-3 py-1.5 text-xs text-white/75 hover:border-white/20 hover:text-white transition-colors"
+                  className="rounded-lg border border-[#efe9de]/[0.08] bg-[#1c1a18] px-3 py-1.5 text-xs text-[#b4ac9f] hover:border-[#efe9de]/20 hover:text-[#efe9de] transition-colors"
                 >
                   {page.label}
                 </Link>

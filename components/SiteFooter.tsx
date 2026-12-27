@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import type { ReviewStats } from "@/lib/schema";
+import { SHOWCASE_MEDIA } from "@/components/showcase/tokens";
 
 export default function SiteFooter({
   reviewStats,
@@ -14,30 +15,31 @@ export default function SiteFooter({
   const reviewCount =
     reviewStats?.reviewCount ?? siteConfig.location.telemetry.reviewCount;
   return (
-    <footer className="border-t border-white/[0.08] bg-[#07080a] py-12 px-4 sm:px-6 pb-24 lg:pb-12">
+    <footer className="border-t border-[#efe9de]/[0.08] bg-[#12110f] text-[#efe9de] py-12 px-4 sm:px-6 pb-24 lg:pb-12">
       <div className="mx-auto max-w-6xl space-y-8">
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5 space-y-3">
             <Link href="/" className="flex items-center gap-3 w-fit">
               <div className="relative h-8 w-8 shrink-0">
                 <Image
-                  src="/images/resilience-logo.png"
+                  src={SHOWCASE_MEDIA.logo}
                   alt="Resilience Reading Room"
                   fill
+                  unoptimized
                   sizes="32px"
                   className="object-contain"
                 />
               </div>
               <div>
-                <p className="text-sm font-semibold text-white/95">
+                <p className="text-sm font-medium text-[#efe9de]">
                   {siteConfig.brand.name}
                 </p>
-                <p className="text-[11px] text-white/50">
-                  India&apos;s First AI Integrated Reading Room
+                <p className="text-[11px] text-[#8f877b]">
+                  India&apos;s first AI integrated reading room
                 </p>
               </div>
             </Link>
-            <p className="text-xs text-white/60 leading-relaxed max-w-sm">
+            <p className="text-xs text-[#b4ac9f] leading-relaxed max-w-sm">
               {siteConfig.location.fullAddressDisplay}
             </p>
             <div className="flex flex-wrap items-center gap-3 text-xs">
@@ -45,26 +47,26 @@ export default function SiteFooter({
                 href={siteConfig.urls.whatsapp.chatUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 text-[#72be59] hover:text-[#8fd178] font-medium transition-colors"
               >
-                <MessageCircle className="h-3.5 w-3.5" />
+                <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span>{siteConfig.location.displayPhone}</span>
               </a>
-              <span className="text-white/20">·</span>
+              <span className="text-[#efe9de]/20">·</span>
               <a
                 href={siteConfig.urls.bookMyCabin.branchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/70 hover:text-white transition-colors"
+                className="text-[#b4ac9f] hover:text-[#efe9de] transition-colors"
               >
                 BookMyCabin
               </a>
-              <span className="text-white/20">·</span>
+              <span className="text-[#efe9de]/20">·</span>
               <a
                 href={siteConfig.urls.google.businessProfileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/70 hover:text-white transition-colors"
+                className="text-[#b4ac9f] hover:text-[#efe9de] transition-colors"
               >
                 Maps &amp; Reviews
               </a>
@@ -72,25 +74,25 @@ export default function SiteFooter({
           </div>
 
           <div className="md:col-span-3 space-y-2.5 text-xs">
-            <h3 className="font-semibold text-white/90">Pages</h3>
-            <ul className="space-y-2 text-white/60">
+            <h3 className="font-medium text-[#efe9de]">Pages</h3>
+            <ul className="space-y-2 text-[#b4ac9f]">
               <li>
-                <Link href="/plans-and-pricing" className="hover:text-white transition-colors">
+                <Link href="/plans-and-pricing" className="hover:text-[#efe9de] transition-colors">
                   Plans &amp; Live Pricing
                 </Link>
               </li>
               <li>
-                <Link href="/facilities" className="hover:text-white transition-colors">
+                <Link href="/facilities" className="hover:text-[#efe9de] transition-colors">
                   Facilities &amp; Specs
                 </Link>
               </li>
               <li>
-                <Link href="/reviews" className="hover:text-white transition-colors">
+                <Link href="/reviews" className="hover:text-[#efe9de] transition-colors">
                   Reviews ({rating}★ · {reviewCount})
                 </Link>
               </li>
               <li>
-                <Link href="/guides" className="hover:text-white transition-colors">
+                <Link href="/guides" className="hover:text-[#efe9de] transition-colors">
                   Trivandrum Study Guides
                 </Link>
               </li>
@@ -98,12 +100,12 @@ export default function SiteFooter({
           </div>
 
           <div className="md:col-span-4 space-y-2.5 text-xs">
-            <h3 className="font-semibold text-white/90">Catchment &amp; Exam Hubs</h3>
-            <ul className="space-y-2 text-white/60">
+            <h3 className="font-medium text-[#efe9de]">Catchment &amp; Exam Hubs</h3>
+            <ul className="space-y-2 text-[#b4ac9f]">
               <li>
                 <Link
                   href="/kuravankonam-study-cabins"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#efe9de] transition-colors"
                 >
                   Kuravankonam Market Road Cabins
                 </Link>
@@ -111,7 +113,7 @@ export default function SiteFooter({
               <li>
                 <Link
                   href="/best-reading-room-thiruvananthapuram"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#efe9de] transition-colors"
                 >
                   Best Reading Room Guide
                 </Link>
@@ -119,7 +121,7 @@ export default function SiteFooter({
               <li>
                 <Link
                   href="/areas/kowdiar-pattom-plamood-ambalamukku"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#efe9de] transition-colors"
                 >
                   Kowdiar, Pattom &amp; Plammoodu Guide
                 </Link>
@@ -127,7 +129,7 @@ export default function SiteFooter({
               <li>
                 <Link
                   href="/areas/peroorkada-marappalam-palayam-thampanoor"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#efe9de] transition-colors"
                 >
                   Peroorkada, Palayam &amp; Thampanoor Routes
                 </Link>
@@ -135,7 +137,7 @@ export default function SiteFooter({
               <li>
                 <Link
                   href="/exams/upsc-kas-study-hall-trivandrum"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#efe9de] transition-colors"
                 >
                   UPSC &amp; KAS Study Hall
                 </Link>
@@ -143,7 +145,7 @@ export default function SiteFooter({
               <li>
                 <Link
                   href="/exams/neet-pg-kpsc-ca-reading-room"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#efe9de] transition-colors"
                 >
                   NEET-PG, KPSC, CA &amp; Remote Work
                 </Link>
@@ -152,14 +154,14 @@ export default function SiteFooter({
           </div>
         </div>
 
-        <div className="border-t border-white/[0.06] pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-white/40">
+        <div className="border-t border-[#efe9de]/[0.08] pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#8f877b]">
           <p>&copy; {new Date().getFullYear()} {siteConfig.brand.name} · Thiruvananthapuram</p>
-          <div className="flex items-center gap-3">
-            <a href="/llms.txt" className="hover:text-white/75 transition-colors">
+          <div className="flex items-center gap-3 font-mono">
+            <a href="/llms.txt" className="hover:text-[#efe9de] transition-colors">
               llms.txt
             </a>
             <span>·</span>
-            <a href="/sitemap.xml" className="hover:text-white/75 transition-colors">
+            <a href="/sitemap.xml" className="hover:text-[#efe9de] transition-colors">
               sitemap.xml
             </a>
           </div>

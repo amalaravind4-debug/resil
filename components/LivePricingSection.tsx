@@ -69,7 +69,7 @@ export default function LivePricingSection({
             href={siteConfig.urls.bookMyCabin.branchUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/[0.08] px-3 py-1 text-[11px] font-mono text-emerald-300 hover:bg-emerald-500/[0.14] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#72be59]/35 bg-emerald-500/[0.08] px-3 py-1 text-[11px] font-mono text-[#8fd178] hover:bg-emerald-500/[0.14] transition-colors"
           >
             <RefreshCw className="h-3 w-3" />
             <span>
@@ -85,16 +85,16 @@ export default function LivePricingSection({
         {plans.map((plan: PricingPlan) => (
           <div
             key={plan.id}
-            className={`flex flex-col justify-between rounded-xl border p-5 bg-[#111318] ${
+            className={`flex flex-col justify-between rounded-xl border p-5 bg-[#1c1a18] ${
               plan.isPopular
                 ? "border-emerald-500/45 ring-1 ring-emerald-500/20"
-                : "border-white/[0.08]"
+                : "border-[#efe9de]/[0.08]"
             }`}
           >
             <div>
               <span
                 className={`text-[11px] font-medium ${
-                  plan.isPopular ? "text-emerald-400" : "text-white/55"
+                  plan.isPopular ? "text-[#72be59]" : "text-white/55"
                 }`}
               >
                 {plan.badge}
@@ -111,7 +111,7 @@ export default function LivePricingSection({
               <p className="mt-1 text-[11px] font-mono text-white/50">
                 {plan.billing}
               </p>
-              <p className="mt-3 pt-3 border-t border-white/[0.08] text-xs text-white/65 line-clamp-2">
+              <p className="mt-3 pt-3 border-t border-[#efe9de]/[0.08] text-xs text-white/65 line-clamp-2">
                 {plan.highlight}
               </p>
             </div>
@@ -122,7 +122,7 @@ export default function LivePricingSection({
               rel="noopener noreferrer"
               className={`mt-5 flex w-full items-center justify-center gap-1.5 rounded-lg py-2.5 text-xs font-semibold transition-colors ${
                 plan.isPopular
-                  ? "bg-white text-black hover:bg-neutral-200"
+                  ? "bg-[#efe9de] text-[#161513] hover:bg-neutral-200"
                   : "border border-white/[0.12] bg-white/[0.04] text-white/90 hover:bg-white/[0.08]"
               }`}
             >
@@ -146,7 +146,7 @@ export default function LivePricingSection({
   return (
     <section
       id="pricing"
-      className="scroll-mt-16 border-t border-white/[0.08] bg-[#0c0e13]"
+      className="scroll-mt-16 border-t border-[#efe9de]/[0.08] bg-[#0c0e13]"
     >
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         {inner}

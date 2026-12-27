@@ -49,7 +49,7 @@ export default function UpscKasStudyHallPage() {
         {UPSC_FEATURES.map((f) => (
           <div
             key={f.title}
-            className="rounded-xl border border-white/[0.08] bg-[#111318] p-5 space-y-2"
+            className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-5 space-y-2"
           >
             <h2 className="text-base font-semibold text-white/95">{f.title}</h2>
             <p className="text-xs sm:text-sm text-white/70 leading-relaxed">

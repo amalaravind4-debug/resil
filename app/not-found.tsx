@@ -29,7 +29,7 @@ export default function NotFound() {
       </header>
 
       <main className="max-w-md mx-auto text-center space-y-4 py-16">
-        <span className="text-xs font-mono uppercase tracking-wider text-emerald-400">
+        <span className="text-xs font-mono uppercase tracking-wider text-[#72be59]">
           Error 404 · Page Not Found
         </span>
         <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white/95">

@@ -46,7 +46,7 @@ export default function EveningTransitionBand({
         className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 sm:h-40 bg-gradient-to-b from-[#eae8e3] via-[#eae8e3]/55 to-transparent"
       />
 
-      <div className="relative h-[80svh] min-h-[540px] max-h-[840px] w-full overflow-hidden">
+      <div className="relative h-[58svh] min-h-[380px] lg:h-[80svh] lg:min-h-[540px] max-h-[840px] w-full overflow-hidden">
         <m.div
           style={{ scale: mediaScale }}
           className="absolute inset-0 will-change-transform [backface-visibility:hidden]"
@@ -102,13 +102,13 @@ export default function EveningTransitionBand({
 
             <div className="space-y-3">
               <p className="text-[12px] font-mono text-[#72be59] tabular-nums">
-                24/7 access · 13-hour split AC
+                Open 24/7 · 13-hour split AC
               </p>
               <h2 className="text-3xl sm:text-5xl font-normal tracking-[-0.025em] leading-[1.06] text-[#efe9de]">
-                Quiet from first light through midnight
+                Quiet from early morning through midnight
               </h2>
               <p className="text-sm sm:text-base text-[#b4ac9f] leading-relaxed max-w-md">
-                Above-ground floor capped at 130 wooden cabins, keeping noise low and breaks intentional across long exam days.
+                Cool through Trivandrum afternoons and peaceful late into the night — 130 private wooden cabins designed for long exam days.
               </p>
             </div>
           </m.div>

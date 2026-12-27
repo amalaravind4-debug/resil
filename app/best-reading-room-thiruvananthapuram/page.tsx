@@ -113,7 +113,7 @@ export default async function BestReadingRoomTrivandrumPage() {
         <h2 className="text-xl font-semibold text-white/95">
           7-point reading room &amp; study hall checklist
         </h2>
-        <div className="rounded-xl border border-white/[0.08] bg-[#111318] divide-y divide-white/[0.08]">
+        <div className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] divide-y divide-[#efe9de]/[0.08]">
           {EVALUATION_CRITERIA.map((row) => (
             <div
               key={row.criterion}
@@ -123,7 +123,7 @@ export default async function BestReadingRoomTrivandrumPage() {
                 <p className="text-sm font-semibold text-white/95">
                   {row.criterion}
                 </p>
-                <p className="text-xs font-mono text-emerald-400 mt-0.5">
+                <p className="text-xs font-mono text-[#72be59] mt-0.5">
                   {row.benchmark}
                 </p>
               </div>
@@ -140,9 +140,9 @@ export default async function BestReadingRoomTrivandrumPage() {
         <h2 className="text-xl font-semibold text-white/95">
           Side-by-side Kowdiar &amp; Kuravankonam comparison
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#111318]">
+        <div className="overflow-x-auto rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18]">
           <table className="w-full min-w-[640px] text-left text-xs sm:text-sm">
-            <thead className="border-b border-white/[0.08] bg-white/[0.02] text-white/75">
+            <thead className="border-b border-[#efe9de]/[0.08] bg-white/[0.02] text-white/75">
               <tr>
                 <th className="px-4 py-3 font-medium">Reading Room</th>
                 <th className="px-4 py-3 font-medium">Hours &amp; AC</th>
@@ -151,7 +151,7 @@ export default async function BestReadingRoomTrivandrumPage() {
                 <th className="px-4 py-3 font-medium">4-Hr Pass</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.08]">
+            <tbody className="divide-y divide-[#efe9de]/[0.08]">
               {siteConfig.readingRoomComparison.map((row) => (
                 <tr
                   key={row.name}
@@ -165,7 +165,7 @@ export default async function BestReadingRoomTrivandrumPage() {
                     <span
                       className={
                         row.isResilience
-                          ? "font-semibold text-emerald-400"
+                          ? "font-semibold text-[#72be59]"
                           : "font-medium text-white/90"
                       }
                     >
@@ -175,12 +175,12 @@ export default async function BestReadingRoomTrivandrumPage() {
                       {row.pinLabel}
                     </span>
                   </td>
-                  <td className={row.isResilience ? "px-4 py-3.5 text-emerald-300 font-medium" : "px-4 py-3.5"}>
+                  <td className={row.isResilience ? "px-4 py-3.5 text-[#8fd178] font-medium" : "px-4 py-3.5"}>
                     {row.hoursAndAc}
                   </td>
                   <td className="px-4 py-3.5">
                     {row.hasLiveMap ? (
-                      <span className="inline-flex items-center gap-1 text-emerald-400 font-medium">
+                      <span className="inline-flex items-center gap-1 text-[#72be59] font-medium">
                         <Check className="h-3.5 w-3.5" />
                         <span>{row.liveMapLabel}</span>
                       </span>
@@ -208,7 +208,7 @@ export default async function BestReadingRoomTrivandrumPage() {
           </h2>
           <Link
             href="/plans-and-pricing"
-            className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 hover:text-emerald-300"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#72be59] hover:text-[#8fd178]"
           >
             <span>Full tariff &amp; print pricing</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -218,13 +218,13 @@ export default async function BestReadingRoomTrivandrumPage() {
           {livePlans.plans.map((plan) => (
             <div
               key={plan.id}
-              className="rounded-xl border border-white/[0.08] bg-[#111318] p-4 flex items-center justify-between gap-4"
+              className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-4 flex items-center justify-between gap-4"
             >
               <div>
                 <p className="text-sm font-semibold text-white/95">{plan.name}</p>
                 <p className="text-xs text-white/55 mt-0.5">{plan.billing}</p>
               </div>
-              <p className="font-mono text-lg font-semibold text-emerald-400 shrink-0 tabular-nums">
+              <p className="font-mono text-lg font-semibold text-[#72be59] shrink-0 tabular-nums">
                 ₹{plan.price.toLocaleString("en-IN")}
                 <span className="text-xs text-white/50 font-normal">{plan.cycle}</span>
               </p>
@@ -237,7 +237,7 @@ export default async function BestReadingRoomTrivandrumPage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#72be59]">
               <Star className="h-3.5 w-3.5 fill-emerald-400" />
               <span>
                 {liveReviews.rating} / 5.0 · {liveReviews.reviewCount} verified Google reviews
@@ -261,7 +261,7 @@ export default async function BestReadingRoomTrivandrumPage() {
           {liveReviews.reviews.slice(0, 3).map((review) => (
             <figure
               key={review.authorName}
-              className="rounded-xl border border-white/[0.08] bg-[#111318] p-4 flex flex-col justify-between gap-3"
+              className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-4 flex flex-col justify-between gap-3"
             >
               <blockquote className="text-xs sm:text-sm text-white/80 leading-relaxed">
                 &ldquo;{review.text}&rdquo;
@@ -276,7 +276,7 @@ export default async function BestReadingRoomTrivandrumPage() {
       </section>
 
       {/* City-wide Corridors Links */}
-      <section className="rounded-xl border border-white/[0.08] bg-[#111318] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <p className="text-sm font-semibold text-white/95">
             Commuting from elsewhere in Thiruvananthapuram?
@@ -287,7 +287,7 @@ export default async function BestReadingRoomTrivandrumPage() {
         </div>
         <Link
           href="/areas/peroorkada-marappalam-palayam-thampanoor"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300 shrink-0"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#72be59] hover:text-[#8fd178] shrink-0"
         >
           <span>View route guide</span>
           <ArrowRight className="h-3.5 w-3.5" />

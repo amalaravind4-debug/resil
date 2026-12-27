@@ -57,7 +57,7 @@ export default function ExtendedCorridorsPage() {
         <h2 className="text-xl font-semibold text-white/95">
           Approximate routes &amp; road corridors to Market Road, Kuravankonam
         </h2>
-        <div className="rounded-xl border border-white/[0.08] bg-[#111318] divide-y divide-white/[0.08]">
+        <div className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] divide-y divide-[#efe9de]/[0.08]">
           {siteConfig.extendedCorridors.map((item) => (
             <div
               key={item.area}
@@ -65,7 +65,7 @@ export default function ExtendedCorridorsPage() {
             >
               <div className="md:col-span-4 space-y-0.5">
                 <p className="text-sm font-semibold text-white/95">{item.area}</p>
-                <p className="text-xs font-mono text-emerald-400 tabular-nums">
+                <p className="text-xs font-mono text-[#72be59] tabular-nums">
                   {item.distance}
                 </p>
               </div>
@@ -84,15 +84,15 @@ export default function ExtendedCorridorsPage() {
       <section className="grid gap-4 sm:grid-cols-2">
         <Link
           href="/areas/kowdiar-pattom-plamood-ambalamukku"
-          className="rounded-xl border border-white/[0.08] bg-[#111318] p-5 hover:border-emerald-500/40 transition-colors space-y-1.5"
+          className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-5 hover:border-[#72be59]/45 transition-colors space-y-1.5"
         >
-          <span className="text-[11px] font-mono text-emerald-400">
+          <span className="text-[11px] font-mono text-[#72be59]">
             Immediate 4–8 min radius
           </span>
           <p className="text-sm font-semibold text-white/95">
             Kowdiar, Pattom, Plammoodu &amp; Ambalamukku guide
           </p>
-          <span className="inline-flex items-center gap-1 text-xs text-emerald-400 pt-1">
+          <span className="inline-flex items-center gap-1 text-xs text-[#72be59] pt-1">
             <span>View guide</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </span>
@@ -100,15 +100,15 @@ export default function ExtendedCorridorsPage() {
 
         <Link
           href="/best-reading-room-thiruvananthapuram"
-          className="rounded-xl border border-white/[0.08] bg-[#111318] p-5 hover:border-emerald-500/40 transition-colors space-y-1.5"
+          className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-5 hover:border-[#72be59]/45 transition-colors space-y-1.5"
         >
-          <span className="text-[11px] font-mono text-emerald-400">
+          <span className="text-[11px] font-mono text-[#72be59]">
             Buyer&apos;s checklist
           </span>
           <p className="text-sm font-semibold text-white/95">
             How to choose the best reading room in Trivandrum &amp; Kerala
           </p>
-          <span className="inline-flex items-center gap-1 text-xs text-emerald-400 pt-1">
+          <span className="inline-flex items-center gap-1 text-xs text-[#72be59] pt-1">
             <span>View checklist</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </span>

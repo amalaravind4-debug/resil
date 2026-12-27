@@ -3,10 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { domAnimation, LazyMotion } from "framer-motion";
-import type {
-  BookMyCabinLivePayload,
-  BookMyCabinSeatLayout,
-} from "@/lib/bookmycabin";
+import type { BookMyCabinLivePayload } from "@/lib/bookmycabin";
 import type { GoogleReviewsLivePayload } from "@/lib/google-reviews";
 import ShowcaseHeader from "@/components/showcase/ShowcaseHeader";
 import CabinHeroSequence from "@/components/showcase/CabinHeroSequence";
@@ -138,9 +135,6 @@ export default function CabinTemplateClient({
     rating: liveReviews.rating,
     reviewCount: liveReviews.reviewCount,
   };
-  const [sharedSeatLayout, setSharedSeatLayout] = useState<
-    BookMyCabinSeatLayout | undefined
-  >(undefined);
 
   return (
     <LazyMotion features={domAnimation} strict>
@@ -150,7 +144,6 @@ export default function CabinTemplateClient({
           <CabinHeroSequence
             reviewStats={reviewStats}
             seatSummary={livePlans.seatSummary}
-            onSeatLayoutLoaded={setSharedSeatLayout}
           />
           {/* Heavy interactive media bands stay deferred until approached */}
           <DeferredBand ids={BAND_IDS.evening} minHeight={640} bgClass="bg-[#161513]">
@@ -175,7 +168,6 @@ export default function CabinTemplateClient({
             <ZonesAndPlansBand
               livePlans={livePlans}
               reviewStats={reviewStats}
-              seatLayout={sharedSeatLayout}
             />
           </div>
           <div className="[content-visibility:auto] [contain-intrinsic-size:auto_1200px]">

@@ -65,18 +65,18 @@ export default function FacilitiesPage() {
         <h2 className="text-xl sm:text-2xl font-semibold text-white/95">
           Facility Specifications Matrix
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#111318]">
+        <div className="overflow-x-auto rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18]">
           <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="border-b border-white/[0.08] bg-white/[0.02] text-white/70">
+            <thead className="border-b border-[#efe9de]/[0.08] bg-white/[0.02] text-white/70">
               <tr>
                 <th className="px-4 py-3 font-medium w-44">Area</th>
                 <th className="px-4 py-3 font-medium">Measured Provision at Resilience</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.08]">
+            <tbody className="divide-y divide-[#efe9de]/[0.08]">
               {FACILITY_SPEC_ROWS.map((row) => (
                 <tr key={row.category}>
-                  <td className="px-4 py-3.5 font-medium text-emerald-400 align-top">
+                  <td className="px-4 py-3.5 font-medium text-[#72be59] align-top">
                     {row.category}
                   </td>
                   <td className="px-4 py-3.5 text-white/75 leading-relaxed">

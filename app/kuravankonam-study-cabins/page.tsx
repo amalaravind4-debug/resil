@@ -60,14 +60,14 @@ export default function KuravankonamStudyCabinsPage() {
         <h2 className="text-xl font-semibold text-white/95">
           Walking &amp; Neighborhood Proximity
         </h2>
-        <div className="rounded-xl border border-white/[0.08] bg-[#111318] divide-y divide-white/[0.08]">
+        <div className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] divide-y divide-[#efe9de]/[0.08]">
           {LANDMARKS.map((item) => (
             <div
               key={item.landmark}
               className="px-4 py-3.5 flex items-center justify-between gap-4 text-xs sm:text-sm"
             >
               <span className="text-white/85 font-medium">{item.landmark}</span>
-              <span className="font-mono text-xs text-emerald-400 shrink-0">
+              <span className="font-mono text-xs text-[#72be59] shrink-0">
                 {item.proximity}
               </span>
             </div>

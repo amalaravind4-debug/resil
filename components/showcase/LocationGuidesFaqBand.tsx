@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import NextImage from "next/image";
 import Link from "next/link";
+import { m } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,7 +13,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import type { ReviewStats } from "@/lib/schema";
-import { SHOWCASE_MEDIA } from "@/components/showcase/tokens";
+import { EASE_ARCHITECTURAL, SHOWCASE_MEDIA } from "@/components/showcase/tokens";
 
 const STUDY_GUIDES = [
   {
@@ -37,7 +38,7 @@ const STUDY_GUIDES = [
   },
   {
     href: "/exams/upsc-kas-study-hall-trivandrum",
-    meta: "50–150 seat standard",
+    meta: "Exam prep",
     title: "UPSC & KAS silent cabin setup",
   },
   {
@@ -66,14 +67,20 @@ export default function LocationGuidesFaqBand({
   const { bookMyCabin, whatsapp, google } = siteConfig.urls;
 
   return (
-    <div className="bg-[#161513] text-[#efe9de]">
+    <div className="bg-[#161513] text-[#efe9de] overflow-x-clip">
       {/* Location & Transit Hubs */}
       <section
         id="location"
         className="scroll-mt-16 border-t border-[#efe9de]/[0.08]"
       >
         <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28 lg:px-8 grid gap-12 lg:grid-cols-12 items-start">
-          <div className="lg:col-span-5 space-y-6">
+          <m.div
+            initial={{ opacity: 0, x: -32 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.54, ease: EASE_ARCHITECTURAL }}
+            className="lg:col-span-5 space-y-6 will-change-[transform,opacity]"
+          >
             <div className="space-y-2">
               <p className="text-[12px] font-mono text-[#72be59]">
                 Location &amp; access
@@ -122,21 +129,35 @@ export default function LocationGuidesFaqBand({
                 <span>{siteConfig.location.displayPhone}</span>
               </a>
             </div>
-          </div>
+          </m.div>
 
-          <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] divide-y divide-[#efe9de]/[0.08]">
-            {siteConfig.transitHubs.map((hub) => (
-              <div
+          <m.div
+            initial={{ opacity: 0, x: 32 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.54, delay: 0.06, ease: EASE_ARCHITECTURAL }}
+            className="lg:col-span-7 overflow-hidden rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] divide-y divide-[#efe9de]/[0.08] will-change-[transform,opacity]"
+          >
+            {siteConfig.transitHubs.map((hub, idx) => (
+              <m.div
                 key={hub.area}
+                initial={{ opacity: 0, x: 16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.36,
+                  delay: Math.min(idx * 0.045, 0.25),
+                  ease: EASE_ARCHITECTURAL,
+                }}
                 className="px-5 py-4 flex items-center justify-between gap-4 text-sm"
               >
                 <span className="text-[#efe9de]/90">{hub.area}</span>
                 <span className="font-mono text-xs text-[#72be59] shrink-0 tabular-nums">
                   {hub.time}
                 </span>
-              </div>
+              </m.div>
             ))}
-          </div>
+          </m.div>
         </div>
       </section>
 
@@ -146,13 +167,19 @@ export default function LocationGuidesFaqBand({
         className="scroll-mt-16 border-t border-[#efe9de]/[0.08] bg-[#12110f]"
       >
         <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <m.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.46, ease: EASE_ARCHITECTURAL }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-3"
+          >
             <div className="space-y-1.5">
               <p className="text-[12px] font-mono text-[#72be59]">
-                Kuravankonam · Kowdiar resource directory
+                Nearby areas &amp; study guides
               </p>
               <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.02em]">
-                Walk routes, exam prep &amp; local comparisons
+                Directions, exam prep &amp; local guides
               </h2>
             </div>
             <Link
@@ -162,28 +189,40 @@ export default function LocationGuidesFaqBand({
               <span>All study guides</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
-          </div>
+          </m.div>
 
           <div className="grid gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-4 border-b border-[#efe9de]/[0.08]">
-            {STUDY_GUIDES.map((guide) => (
-              <Link
+            {STUDY_GUIDES.map((guide, idx) => (
+              <m.div
                 key={guide.href}
-                href={guide.href}
-                className="group border-t border-[#efe9de]/[0.08] py-5 flex items-baseline justify-between gap-4 transition-colors"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.36,
+                  delay: Math.min(idx * 0.04, 0.24),
+                  ease: EASE_ARCHITECTURAL,
+                }}
+                className="border-t border-[#efe9de]/[0.08]"
               >
-                <div className="space-y-1 min-w-0">
-                  <span className="block text-[12px] font-mono text-[#8f877b]">
-                    {guide.meta}
-                  </span>
-                  <p className="text-sm font-medium text-[#efe9de] group-hover:text-white transition-colors">
-                    {guide.title}
-                  </p>
-                </div>
-                <ArrowRight
-                  className="h-4 w-4 text-[#8f877b] group-hover:text-[#72be59] shrink-0 transition-[color,transform] duration-150 group-hover:translate-x-0.5"
-                  strokeWidth={1.5}
-                />
-              </Link>
+                <Link
+                  href={guide.href}
+                  className="group py-5 flex items-baseline justify-between gap-4 transition-colors"
+                >
+                  <div className="space-y-1 min-w-0">
+                    <span className="block text-[12px] font-mono text-[#8f877b]">
+                      {guide.meta}
+                    </span>
+                    <p className="text-sm font-medium text-[#efe9de] group-hover:text-white transition-colors">
+                      {guide.title}
+                    </p>
+                  </div>
+                  <ArrowRight
+                    className="h-4 w-4 text-[#8f877b] group-hover:text-[#72be59] shrink-0 transition-[color,transform] duration-150 group-hover:translate-x-0.5"
+                    strokeWidth={1.5}
+                  />
+                </Link>
+              </m.div>
             ))}
           </div>
         </div>
@@ -195,18 +234,34 @@ export default function LocationGuidesFaqBand({
         className="scroll-mt-16 border-t border-[#efe9de]/[0.08]"
       >
         <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-28 space-y-8">
-          <div className="space-y-1.5">
+          <m.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.46, ease: EASE_ARCHITECTURAL }}
+            className="space-y-1.5"
+          >
             <p className="text-[12px] font-mono text-[#72be59]">FAQ</p>
             <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em]">
               Common questions
             </h2>
-          </div>
+          </m.div>
 
           <div className="divide-y divide-[#efe9de]/[0.08] border-t border-b border-[#efe9de]/[0.08]">
             {siteConfig.faqs.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
-                <div key={item.question}>
+                <m.div
+                  key={item.question}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.34,
+                    delay: Math.min(idx * 0.04, 0.2),
+                    ease: EASE_ARCHITECTURAL,
+                  }}
+                >
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -232,7 +287,7 @@ export default function LocationGuidesFaqBand({
                       </p>
                     </div>
                   </div>
-                </div>
+                </m.div>
               );
             })}
           </div>
@@ -379,8 +434,8 @@ export default function LocationGuidesFaqBand({
         </div>
       </footer>
 
-      {/* Quiet Mobile Sticky Booking Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden border-t border-[#efe9de]/[0.1] bg-[#161513]/95 px-4 py-3 backdrop-blur-md">
+      {/* Quiet Mobile Sticky Booking Bar (iOS & Android safe-area aware) */}
+      <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden border-t border-[#efe9de]/[0.1] bg-[#161513]/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] backdrop-blur-md">
         <div className="flex items-center gap-2.5">
           <a
             href={whatsapp.chatUrl}

@@ -8,7 +8,7 @@ export default function FaqAccordion({ items }: { items: FAQItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="mt-6 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+    <div className="mt-6 divide-y divide-[#efe9de]/[0.08] border-y border-[#efe9de]/[0.08]">
       {items.map((faq, index) => {
         const isOpen = openIndex === index;
         return (
@@ -22,7 +22,7 @@ export default function FaqAccordion({ items }: { items: FAQItem[] }) {
               <span className="pr-4">{faq.question}</span>
               <ChevronDown
                 className={`h-4 w-4 shrink-0 text-white/40 transition-transform duration-200 ${
-                  isOpen ? "rotate-180 text-emerald-400" : ""
+                  isOpen ? "rotate-180 text-[#72be59]" : ""
                 }`}
               />
             </button>

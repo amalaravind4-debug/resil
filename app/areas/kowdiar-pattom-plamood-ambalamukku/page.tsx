@@ -34,14 +34,14 @@ export default function CatchmentCommutePage() {
           <h2 className="text-xl font-semibold text-white/95">
             Estimated Travel Times to Kuravankonam
           </h2>
-          <div className="rounded-xl border border-white/[0.08] bg-[#111318] divide-y divide-white/[0.08]">
+          <div className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] divide-y divide-[#efe9de]/[0.08]">
             {siteConfig.transitHubs.map((hub) => (
               <div
                 key={hub.area}
                 className="px-4 py-3 flex items-center justify-between gap-4 text-xs sm:text-sm"
               >
                 <span className="text-white/85">{hub.area}</span>
-                <span className="font-mono text-xs text-emerald-400 shrink-0">
+                <span className="font-mono text-xs text-[#72be59] shrink-0">
                   {hub.time}
                 </span>
               </div>
@@ -57,9 +57,9 @@ export default function CatchmentCommutePage() {
             {CORRIDOR_ZONES.map((item) => (
               <div
                 key={item.zone}
-                className="rounded-xl border border-white/[0.08] bg-[#111318] p-4 space-y-1"
+                className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-4 space-y-1"
               >
-                <h3 className="text-sm font-semibold text-emerald-400">
+                <h3 className="text-sm font-semibold text-[#72be59]">
                   {item.zone}
                 </h3>
                 <p className="text-xs text-white/70 leading-relaxed">

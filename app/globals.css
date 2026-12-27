@@ -3,17 +3,25 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: dark light;
+  --resil-paper: #eae8e3;
+  --resil-espresso: #161513;
+  --resil-surface: #1c1a18;
+  --resil-ink: #efe9de;
+  --resil-accent: #72be59;
 }
 
 html {
-  background-color: #090a0d;
+  background-color: #161513;
   scroll-behavior: smooth;
+  scrollbar-color: rgba(239, 233, 222, 0.24) #161513;
+  scrollbar-width: thin;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background-color: #090a0d;
-  color: rgba(255, 255, 255, 0.92);
+  background-color: #161513;
+  color: #efe9de;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   overflow-x: clip;
   text-rendering: optimizeLegibility;
@@ -22,8 +30,8 @@ body {
 }
 
 ::selection {
-  background-color: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
+  background-color: rgba(114, 190, 89, 0.28);
+  color: #efe9de;
 }
 
 ::-webkit-scrollbar {
@@ -31,16 +39,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #090a0d;
+  background: #161513;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(239, 233, 222, 0.22);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(239, 233, 222, 0.38);
 }
 
 @media (prefers-reduced-motion: reduce) {

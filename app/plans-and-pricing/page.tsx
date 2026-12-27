@@ -37,32 +37,32 @@ export default async function PlansAndPricingPage() {
     >
       <LivePricingSection initialData={livePlansData} embedded={true} />
 
-      <section className="rounded-xl border border-white/[0.08] bg-[#111318] p-6 space-y-4">
+      <section className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-6 space-y-4">
         <h2 className="text-xl font-semibold text-white/95">
           QR Self-Print Station Rates (Konica Minolta bizhub 195)
         </h2>
         <p className="text-xs sm:text-sm text-white/70 leading-relaxed max-w-2xl">
           Every member can print study notes and PDFs directly over Resilience 5G Wi-Fi with automatic UPI checkout — most affordable in the Kuravankonam region starting at ₹0.85 per page for bulk double-sided jobs (&gt;20 pages).
         </p>
-        <div className="overflow-x-auto rounded-lg border border-white/[0.08]">
+        <div className="overflow-x-auto rounded-lg border border-[#efe9de]/[0.08]">
           <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-white/[0.02] text-white/70 border-b border-white/[0.08]">
+            <thead className="bg-white/[0.02] text-white/70 border-b border-[#efe9de]/[0.08]">
               <tr>
                 <th className="px-4 py-2.5 font-medium">Print Format</th>
                 <th className="px-4 py-2.5 font-medium">Standard (&le;20 pages)</th>
                 <th className="px-4 py-2.5 font-medium">Bulk (&gt;20 pages)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.08] text-white/80 font-mono">
+            <tbody className="divide-y divide-[#efe9de]/[0.08] text-white/80 font-mono">
               <tr>
                 <td className="px-4 py-3 font-sans">Double-Sided (Duplex B&amp;W)</td>
                 <td className="px-4 py-3">₹2.00 / page</td>
-                <td className="px-4 py-3 text-emerald-400">₹0.85 / page</td>
+                <td className="px-4 py-3 text-[#72be59]">₹0.85 / page</td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-sans">Single-Sided (Simplex B&amp;W)</td>
                 <td className="px-4 py-3">₹3.00 / page</td>
-                <td className="px-4 py-3 text-emerald-400">₹1.50 / page</td>
+                <td className="px-4 py-3 text-[#72be59]">₹1.50 / page</td>
               </tr>
             </tbody>
           </table>

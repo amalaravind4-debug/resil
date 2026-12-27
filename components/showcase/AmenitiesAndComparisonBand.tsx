@@ -42,20 +42,26 @@ export default function AmenitiesAndComparisonBand({
   seatSummary?: BookMyCabinSeatSummary;
 }) {
   return (
-    <div className="bg-[#161513] text-[#efe9de]">
+    <div className="bg-[#161513] text-[#efe9de] overflow-x-clip">
       {/* Amenities & Verified Google Reviews */}
       <section
         id="amenities"
         className="scroll-mt-16 border-t border-[#efe9de]/[0.08]"
       >
         <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28 lg:px-8 space-y-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <m.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.48, ease: EASE_ARCHITECTURAL }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+          >
             <div className="space-y-2 max-w-xl">
               <p className="text-[12px] font-mono text-[#72be59]">
-                Amenities &amp; student reviews
+                Everyday comforts &amp; student reviews
               </p>
               <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] leading-[1.12]">
-                Built for long study hours
+                Everything you need for long study days
               </h2>
             </div>
             <Link
@@ -65,7 +71,7 @@ export default function AmenitiesAndComparisonBand({
               <span>Full facility specs</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
-          </div>
+          </m.div>
 
           <div className="grid gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-3 border-b border-[#efe9de]/[0.08]">
             {siteConfig.facilities.map((item, idx) => {
@@ -101,7 +107,13 @@ export default function AmenitiesAndComparisonBand({
           </div>
 
           {/* Verified Google Rating Banner + Top 3 Student Quotes */}
-          <div className="rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-6 sm:p-8 space-y-6">
+          <m.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.52, ease: EASE_ARCHITECTURAL }}
+            className="rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-6 sm:p-8 space-y-6 will-change-[transform,opacity]"
+          >
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#efe9de]/[0.08] pb-6">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-sm font-mono text-[#72be59] tabular-nums">
@@ -129,9 +141,17 @@ export default function AmenitiesAndComparisonBand({
             </div>
 
             <div className="grid gap-6 md:grid-cols-3 items-stretch">
-              {liveReviews.reviews.slice(0, 3).map((review) => (
-                <figure
+              {liveReviews.reviews.slice(0, 3).map((review, idx) => (
+                <m.figure
                   key={review.authorName}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.44,
+                    delay: idx * 0.08,
+                    ease: EASE_ARCHITECTURAL,
+                  }}
                   className="flex h-full flex-col justify-between gap-4"
                 >
                   <blockquote className="text-xs sm:text-sm text-[#efe9de]/90 leading-relaxed">
@@ -141,10 +161,10 @@ export default function AmenitiesAndComparisonBand({
                     <span className="text-[#b4ac9f]">{review.authorName}</span>
                     <span>{review.relativeTime}</span>
                   </figcaption>
-                </figure>
+                </m.figure>
               ))}
             </div>
-          </div>
+          </m.div>
         </div>
       </section>
 
@@ -154,7 +174,13 @@ export default function AmenitiesAndComparisonBand({
         className="scroll-mt-16 border-t border-[#efe9de]/[0.08] bg-[#12110f]"
       >
         <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 sm:py-28 lg:px-8 space-y-8">
-          <div className="space-y-2 max-w-xl">
+          <m.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.48, ease: EASE_ARCHITECTURAL }}
+            className="space-y-2 max-w-xl"
+          >
             <p className="text-[12px] font-mono text-[#72be59]">
               Local comparison
             </p>
@@ -162,11 +188,17 @@ export default function AmenitiesAndComparisonBand({
               How Resilience compares in Kowdiar
             </h2>
             <p className="text-sm text-[#b4ac9f]">
-              Kuravankonam and Kowdiar corridor overview with nearby reading rooms masked.
+              Side-by-side look at nearby reading rooms around Kuravankonam and Kowdiar (competitor names kept masked).
             </p>
-          </div>
+          </m.div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18]">
+          <m.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.52, ease: EASE_ARCHITECTURAL }}
+            className="overflow-x-auto rounded-2xl border border-[#efe9de]/[0.08] bg-[#1c1a18]"
+          >
             <table className="w-full min-w-[680px] text-left text-xs sm:text-sm">
               <thead className="border-b border-[#efe9de]/[0.08] text-[#8f877b]">
                 <tr>
@@ -178,9 +210,17 @@ export default function AmenitiesAndComparisonBand({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#efe9de]/[0.08]">
-                {siteConfig.readingRoomComparison.map((row) => (
-                  <tr
+                {siteConfig.readingRoomComparison.map((row, idx) => (
+                  <m.tr
                     key={row.name}
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{
+                      duration: 0.4,
+                      delay: Math.min(idx * 0.055, 0.24),
+                      ease: EASE_ARCHITECTURAL,
+                    }}
                     className={
                       row.isResilience
                         ? "bg-[#25221e] text-[#efe9de]"
@@ -189,8 +229,13 @@ export default function AmenitiesAndComparisonBand({
                   >
                     <td className="px-5 py-4 relative">
                       {row.isResilience && (
-                        <span
+                        <m.span
                           aria-hidden="true"
+                          initial={{ scaleY: 0 }}
+                          whileInView={{ scaleY: 1 }}
+                          viewport={{ once: true, amount: 0.3 }}
+                          transition={{ duration: 0.45, ease: EASE_ARCHITECTURAL }}
+                          style={{ transformOrigin: "top center" }}
                           className="absolute left-0 top-0 bottom-0 w-0.5 bg-[#72be59]"
                         />
                       )}
@@ -225,11 +270,11 @@ export default function AmenitiesAndComparisonBand({
                     </td>
                     <td className="px-5 py-4">{row.hygieneAndAir}</td>
                     <td className="px-5 py-4 font-mono tabular-nums">{row.flexiPass}</td>
-                  </tr>
+                  </m.tr>
                 ))}
               </tbody>
             </table>
-          </div>
+          </m.div>
         </div>
       </section>
     </div>

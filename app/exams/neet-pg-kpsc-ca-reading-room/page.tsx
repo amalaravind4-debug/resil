@@ -49,9 +49,9 @@ export default function NeetPgKpscCaPage() {
         {COHORTS.map((item) => (
           <div
             key={item.name}
-            className="rounded-xl border border-white/[0.08] bg-[#111318] p-5 space-y-2"
+            className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-5 space-y-2"
           >
-            <h2 className="text-base font-semibold text-emerald-400">{item.name}</h2>
+            <h2 className="text-base font-semibold text-[#72be59]">{item.name}</h2>
             <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
               {item.detail}
             </p>

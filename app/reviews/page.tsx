@@ -45,15 +45,15 @@ export default async function ReviewsPage() {
       reviews={liveReviews.reviews}
     >
       <section className="grid gap-5 md:grid-cols-2">
-        <div className="rounded-xl border border-emerald-500/30 bg-[#111318] p-6 space-y-3">
+        <div className="rounded-xl border border-[#72be59]/35 bg-[#1c1a18] p-6 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-sm font-mono text-emerald-400">
+            <div className="flex items-center gap-2 text-sm font-mono text-[#72be59]">
               <Star className="h-4 w-4 fill-emerald-400" />
               <span>
                 {liveReviews.rating} / 5.0 · {liveReviews.reviewCount} Google Reviews
               </span>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/[0.08] px-2.5 py-0.5 text-[11px] font-mono text-emerald-300">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#72be59]/35 bg-emerald-500/[0.08] px-2.5 py-0.5 text-[11px] font-mono text-[#8fd178]">
               <RefreshCw className="h-3 w-3" />
               <span>
                 {liveReviews.source === "google_places"
@@ -70,21 +70,21 @@ export default async function ReviewsPage() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-white/[0.08] bg-[#111318] p-6 space-y-3">
+        <div className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-6 space-y-3">
           <h2 className="text-base font-semibold text-white/95">
             What members highlight most
           </h2>
           <ul className="space-y-2 text-xs sm:text-sm text-white/75">
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#72be59] shrink-0" />
               <span>Distraction-free silence within the 50–150 seat design</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#72be59] shrink-0" />
               <span>Reliable 13-hour daily AC and personal desk sockets</span>
             </li>
             <li className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-[#72be59] shrink-0" />
               <span>Exhaust-ventilated washrooms and on-site ₹0.85/pg printing</span>
             </li>
           </ul>
@@ -121,7 +121,7 @@ export default async function ReviewsPage() {
               href={liveReviews.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#72be59] hover:text-[#8fd178] transition-colors"
             >
               <span>See all {liveReviews.reviewCount} on Google Maps</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -132,10 +132,10 @@ export default async function ReviewsPage() {
             {liveReviews.reviews.map((review) => (
               <article
                 key={`${review.authorName}-${review.relativeTime}`}
-                className="rounded-xl border border-white/[0.08] bg-[#111318] p-5 flex flex-col justify-between gap-4"
+                className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2.5">
-                  <div className="flex items-center gap-1 text-emerald-400">
+                  <div className="flex items-center gap-1 text-[#72be59]">
                     {Array.from({ length: review.rating }).map((_, idx) => (
                       <Star
                         key={idx}
