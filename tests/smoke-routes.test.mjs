@@ -16,12 +16,14 @@ const HTML_ROUTES = [
   ["/kuravankonam-study-cabins", /Kuravankonam/],
   ["/areas/kowdiar-pattom-plamood-ambalamukku", /Ambalamukku/],
   ["/guides", /Study Space/],
+  ["/privacy-policy", /Privacy Policy/i],
 ];
 
 const NO_AGGREGATE_RATING_ROUTES = new Set([
   "/student-partnership-programme",
   "/areas/medical-college-ulloor-kesavadasapuram-murinjapalam",
   "/areas/vazhuthacaud-vellayambalam-sasthamangalam",
+  "/privacy-policy",
 ]);
 
 for (const [route, pattern] of HTML_ROUTES) {
@@ -91,6 +93,7 @@ test("GET /robots.txt, /sitemap.xml, /llms.txt, and /llms-full.txt respond 200 w
       assert.match(body, /medical-college-ulloor-kesavadasapuram-murinjapalam/);
       assert.match(body, /vazhuthacaud-vellayambalam-sasthamangalam/);
       assert.match(body, /peroorkada-marappalam-palayam-thampanoor/);
+      assert.match(body, /privacy-policy/);
       assert.match(body, /<image:image>/);
       assert.match(body, /<image:loc>.*resilience-study-hall-aisle\.jpg<\/image:loc>/);
     }
@@ -103,4 +106,12 @@ test("GET /robots.txt, /sitemap.xml, /llms.txt, and /llms-full.txt respond 200 w
       assert.match(body, /vazhuthacaud-vellayambalam-sasthamangalam/);
     }
   }
+});
+
+test("GET IndexNow verification key file responds 200 with exact 32-char hex key", async () => {
+  const key = "e078493056db113c946f69dfcd40aa36";
+  const res = await fetch(`${BASE}/${key}.txt`);
+  assert.equal(res.status, 200);
+  const body = (await res.text()).trim();
+  assert.equal(body, key);
 });

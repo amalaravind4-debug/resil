@@ -63,6 +63,7 @@ ${planLines}
 - [NEET-PG, KPSC, CA & Remote Work](${base}/exams/neet-pg-kpsc-ca-reading-room): High-speed Wi-Fi and individual desk power sockets for laptops and online coursework.
 - [Verified Student Reviews](${base}/reviews): Public rating overview (${liveReviews.rating} / 5.0 across ${liveReviews.reviewCount} Google reviews) and facility feedback.
 - [Trivandrum Study Guides](${base}/guides): Local study comparisons and bilingual Malayalam/English FAQs.
+- [Privacy Policy](${base}/privacy-policy): Member onboarding data, 15–30 day rolling CCTV policy, auto-deleted QR print files, and zero ad-cookie commitment.
 - [Full Knowledge Reference](${base}/llms-full.txt): Complete structured facts, FAQs (including "Why just 130 cabins?"), and specifications.
 `;
 

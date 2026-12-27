@@ -189,6 +189,10 @@ export default function SiteFooter({
         <div className="border-t border-[#efe9de]/[0.08] pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#8f877b]">
           <p>&copy; {new Date().getFullYear()} {siteConfig.brand.name} · Thiruvananthapuram</p>
           <div className="flex items-center gap-3 font-mono">
+            <Link href="/privacy-policy" className="hover:text-[#efe9de] transition-colors">
+              Privacy Policy
+            </Link>
+            <span>·</span>
             <a href="/llms.txt" className="hover:text-[#efe9de] transition-colors">
               llms.txt
             </a>

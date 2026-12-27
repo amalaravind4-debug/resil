@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "test": "node --test tests/bookmycabin.test.mjs tests/showcase-invariants.test.mjs tests/seo-invariants.test.mjs",
-    "test:smoke": "node --test tests/smoke-routes.test.mjs"
+    "test:smoke": "node --test tests/smoke-routes.test.mjs",
+    "seo:indexnow": "node scripts/ping-indexnow.mjs",
+    "seo:indexnow:dry": "node scripts/ping-indexnow.mjs --dry-run"
   },
   "dependencies": {
     "@types/three": "^0.188.0",

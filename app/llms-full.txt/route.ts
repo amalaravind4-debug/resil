@@ -89,6 +89,7 @@ ${faqLines}
 - ${base}/reviews
 - ${base}/guides
 - ${base}/guides/public-libraries-vs-paid-reading-rooms-trivandrum
+- ${base}/privacy-policy
 `;
 
   return new Response(body, {

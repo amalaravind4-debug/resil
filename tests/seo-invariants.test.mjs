@@ -72,10 +72,11 @@ test("robots.ts explicitly allows major AI retrieval crawlers", () => {
   }
 });
 
-test("sitemap.ts includes cornerstone routes, 3 new routes, and image sitemap entries without /showcase or # hashes", () => {
+test("sitemap.ts includes cornerstone routes, 3 new routes, /privacy-policy, and image sitemap entries without /showcase or # hashes", () => {
   const sitemap = read("app/sitemap.ts");
   assert.match(sitemap, /\/best-reading-room-thiruvananthapuram/);
   assert.match(sitemap, /\/areas\/peroorkada-marappalam-palayam-thampanoor/);
+  assert.ok(sitemap.includes('"/privacy-policy"'), "Missing /privacy-policy in app/sitemap.ts");
   for (const route of NEW_GEO_ROUTES) {
     assert.ok(sitemap.includes(`"${route}"`), `Missing route ${route} in app/sitemap.ts`);
   }
@@ -139,6 +140,7 @@ test("AggregateRating schema only enabled on routes that visibly render ratings/
     "app/facilities/page.tsx",
     "app/plans-and-pricing/page.tsx",
     "app/guides/page.tsx",
+    "app/privacy-policy/page.tsx",
   ]) {
     const src = read(rel);
     const enabled = /includeAggregateRating\s*[:=]\s*\{?\s*true/.test(src);
@@ -158,7 +160,19 @@ test("schema.ts emits ReserveAction, bilingual inLanguage, and Library+LocalBusi
   assert.match(schema, /bookMyCabin\.branchUrl/);
 });
 
-test("All 15 indexable routes stay strictly within Bing/Google title (<=60c) and meta description (120-160c) limits", () => {
+test("Privacy Policy is linked from both site footers and IndexNow verification + ping script are configured", () => {
+  for (const rel of ["components/SiteFooter.tsx", "components/showcase/LocationGuidesFaqBand.tsx"]) {
+    assert.ok(read(rel).includes('href="/privacy-policy"'), `Missing /privacy-policy link in ${rel}`);
+  }
+  const indexNowKey = "e078493056db113c946f69dfcd40aa36";
+  assert.match(indexNowKey, /^[a-f0-9]{32}$/);
+  assert.equal(read(`public/${indexNowKey}.txt`).trim(), indexNowKey);
+  const pingScript = read("scripts/ping-indexnow.mjs");
+  assert.ok(pingScript.includes(indexNowKey), "IndexNow key missing in scripts/ping-indexnow.mjs");
+  assert.ok(pingScript.includes("https://api.indexnow.org/indexnow"), "IndexNow endpoint missing");
+});
+
+test("All 16 indexable routes stay strictly within Bing/Google title (<=60c) and meta description (120-160c) limits", () => {
   const routeFiles = [
     ["/", "app/layout.tsx"],
     ["/best-reading-room-thiruvananthapuram", "app/best-reading-room-thiruvananthapuram/page.tsx"],
@@ -175,6 +189,7 @@ test("All 15 indexable routes stay strictly within Bing/Google title (<=60c) and
     ["/reviews", "app/reviews/page.tsx"],
     ["/guides", "app/guides/page.tsx"],
     ["/guides/public-libraries-vs-paid-reading-rooms-trivandrum", "app/guides/public-libraries-vs-paid-reading-rooms-trivandrum/page.tsx"],
+    ["/privacy-policy", "app/privacy-policy/page.tsx"],
   ];
 
   for (const [route, rel] of routeFiles) {

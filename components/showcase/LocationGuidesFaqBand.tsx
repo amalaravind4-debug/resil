@@ -465,6 +465,10 @@ export default function LocationGuidesFaqBand({
               &copy; {new Date().getFullYear()} {siteConfig.brand.name} · Thiruvananthapuram
             </p>
             <div className="flex items-center gap-3 font-mono">
+              <Link href="/privacy-policy" className="hover:text-[#efe9de] transition-colors">
+                Privacy Policy
+              </Link>
+              <span aria-hidden="true">·</span>
               <a href="/llms.txt" className="hover:text-[#efe9de] transition-colors">
                 llms.txt
               </a>

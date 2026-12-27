@@ -83,6 +83,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      path: "/privacy-policy",
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
   ];
 
   return routes.map((route) => ({
