@@ -7,9 +7,9 @@ import { siteConfig, type FAQItem } from "@/lib/site-config";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Reading Room Near Peroorkada, Palayam, Statue & Thampanoor",
+  title: "Peroorkada, Palayam & Thampanoor Reading Room",
   description:
-    "Routes and commute guide to Resilience Reading Room (Kuravankonam 695003) from Peroorkada, Parambikonam, Marappalam, Murinjapalam, Palayam, Statue, and Thampanoor in Thiruvananthapuram.",
+    "Commute guide to Resilience Reading Room (Kuravankonam 695003) from Peroorkada, Marappalam, Parambikonam, Palayam, Statue & Thampanoor.",
   path: "/areas/peroorkada-marappalam-palayam-thampanoor",
   ogDescription:
     "Quiet 24/7 AC study cabins on Market Road, Kuravankonam serving Peroorkada, Parambikonam, Marappalam, Murinjapalam, Palayam, Statue & Thampanoor.",

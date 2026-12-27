@@ -11,7 +11,7 @@ export const revalidate = 1800;
 export const metadata: Metadata = buildPageMetadata({
   title: "Plans & Live Pricing in Kuravankonam",
   description:
-    "Live BookMyCabin-synced fees at Resilience Reading Room, Kuravankonam: 4-Hour Daily Pass ₹800/mo, Monthly Temporary Pass ₹1,200/mo, Dedicated Monthly Seat ₹1,800/mo, Super Saver ₹4,800/3 mo.",
+    "Live BookMyCabin plans at Resilience Reading Room, Kuravankonam: 4-Hr Pass ₹800/mo, Temp ₹1,200/mo, Monthly ₹1,800/mo & 3-Mo Saver ₹4,800.",
   path: "/plans-and-pricing",
   ogDescription:
     "Synced BookMyCabin tariffs from ₹800/mo plus self-service QR printing from ₹0.85/page in Kuravankonam, Kowdiar 695003.",

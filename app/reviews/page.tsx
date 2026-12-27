@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return buildPageMetadata({
     title: `Student Reviews & ${liveReviews.rating}★ Google Rating`,
-    description: `Resilience Reading Room holds a ${liveReviews.rating} out of 5.0 Google rating across ${liveReviews.reviewCount} reviews in Kuravankonam, Kowdiar, Thiruvananthapuram. Read verified highlights and ratings overview.`,
+    description: `Resilience Reading Room holds a ${liveReviews.rating}/5 Google rating across ${liveReviews.reviewCount} reviews in Kuravankonam, Kowdiar, Thiruvananthapuram. Read verified highlights.`,
     path: "/reviews",
     ogDescription: `${liveReviews.rating} out of 5.0 average rating across ${liveReviews.reviewCount} Google reviews in Kuravankonam, Kowdiar, Thiruvananthapuram.`,
   });

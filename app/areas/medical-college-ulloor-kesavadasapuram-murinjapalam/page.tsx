@@ -10,7 +10,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const revalidate = 1800;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Medical College, Ulloor & Kesavadasapuram Reading Room",
+  title: "Medical College & Ulloor Reading Room",
   description:
     "24/7 AC study cabins in Kuravankonam (695003) for NEET-PG, MBBS & Kerala Univ students near Medical College, Ulloor, Kumarapuram, Murinjapalam & Akkulam.",
   path: "/areas/medical-college-ulloor-kesavadasapuram-murinjapalam",

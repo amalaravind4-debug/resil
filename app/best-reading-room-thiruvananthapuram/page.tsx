@@ -11,9 +11,9 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const revalidate = 1800;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Best Reading Room in Thiruvananthapuram & Kerala — Guide",
+  title: "Best Reading Room in Trivandrum & Kerala",
   description:
-    "Objective checklist for choosing the best reading room, study hall, or quiet study space in Thiruvananthapuram and Kerala. Compare seat caps, 13h AC, spine-support seating, live online booking, and verified specs at Resilience Reading Room, Kuravankonam.",
+    "Checklist to choose the best reading room in Thiruvananthapuram & Kerala: 130 quiet cabins, 13h AC, ergonomic seating, live booking & ₹0.85/pg QR print.",
   path: "/best-reading-room-thiruvananthapuram",
   ogDescription:
     "How to evaluate reading rooms and study halls across Thiruvananthapuram & Kerala: 50–150 seat cap, 24/7 access, 13h AC, live BookMyCabin seat map, and ₹0.85/pg QR printing.",

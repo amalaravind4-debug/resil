@@ -10,9 +10,9 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const revalidate = 1800;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Student Partnership Programme — Seat Revenue Share",
+  title: "Student Partnership Programme — 50–70% Share",
   description:
-    "Student Partnership Programme at Resilience Reading Room, Kuravankonam, Thiruvananthapuram: partner in your seat with a 50–70% revenue share & 24/7 AC cabins.",
+    "Student Partnership Programme at Resilience Reading Room, Kuravankonam: partner in your seat with a 50–70% revenue share & 24/7 AC study cabins.",
   path: "/student-partnership-programme",
   ogDescription:
     "Students are treated as partners in their seat with a 50–70% seat revenue share opportunity at Resilience Reading Room, Kuravankonam, Thiruvananthapuram.",

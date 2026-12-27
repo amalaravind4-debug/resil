@@ -10,7 +10,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const revalidate = 1800;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Vazhuthacaud, Vellayambalam & Sasthamangalam Reading Room",
+  title: "Vazhuthacaud & Vellayambalam Reading Room",
   description:
     "24/7 AC study cabins in Kuravankonam (695003) for UPSC, KAS & KPSC aspirants near Vazhuthacaud, Vellayambalam, Sasthamangalam, Kowdiar, Nanthankode & PMG.",
   path: "/areas/vazhuthacaud-vellayambalam-sasthamangalam",

@@ -7,7 +7,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "24/7 Reading Room on Market Road, Kuravankonam",
   description:
-    "Quiet 24/7 AC reading room at TC 24/1816-4, Market Road, Kuravankonam, Kowdiar 695003 (~320m from Kuravankonam Junction). Deliberately capped within 50–150 seats for distraction-free study.",
+    "Quiet 24/7 AC reading room on Market Road, Kuravankonam, Kowdiar 695003 (~320m from junction). 130 private wooden study cabins, 13h AC & fiber Wi-Fi.",
   path: "/kuravankonam-study-cabins",
   ogDescription:
     "130 study cabins within a 50–150 seat zero-distraction design on Market Road, Kuravankonam 695003. Above-ground floor, 13h AC, and back-and-spine ergonomic chairs.",

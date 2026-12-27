@@ -3,9 +3,9 @@ import GeoPageShell from "@/components/GeoPageShell";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Public Libraries vs Paid Study Cabins in Trivandrum",
+  title: "Public Libraries vs Study Cabins in Trivandrum",
   description:
-    "Objective comparison between public institutional reading halls and private 24/7 AC study cabins capped at 50–150 seats at Resilience Reading Room Kuravankonam: laptops, outside books, sockets, Wi-Fi & hours.",
+    "Compare public reading halls vs private 24/7 AC cabins at Resilience Reading Room, Kuravankonam: laptops, personal books, desk sockets, Wi-Fi & hours.",
   path: "/guides/public-libraries-vs-paid-reading-rooms-trivandrum",
   ogDescription:
     "Compare laptops, hours, desk sockets, lockable storage, and 50–150 seat quiet study standards in Kuravankonam.",

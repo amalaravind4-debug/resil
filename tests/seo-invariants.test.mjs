@@ -157,3 +157,43 @@ test("schema.ts emits ReserveAction, bilingual inLanguage, and Library+LocalBusi
   assert.match(schema, /inLanguage:\s*\["en",\s*"ml"\]/);
   assert.match(schema, /bookMyCabin\.branchUrl/);
 });
+
+test("All 15 indexable routes stay strictly within Bing/Google title (<=60c) and meta description (120-160c) limits", () => {
+  const routeFiles = [
+    ["/", "app/layout.tsx"],
+    ["/best-reading-room-thiruvananthapuram", "app/best-reading-room-thiruvananthapuram/page.tsx"],
+    ["/plans-and-pricing", "app/plans-and-pricing/page.tsx"],
+    ["/student-partnership-programme", "app/student-partnership-programme/page.tsx"],
+    ["/facilities", "app/facilities/page.tsx"],
+    ["/kuravankonam-study-cabins", "app/kuravankonam-study-cabins/page.tsx"],
+    ["/areas/kowdiar-pattom-plamood-ambalamukku", "app/areas/kowdiar-pattom-plamood-ambalamukku/page.tsx"],
+    ["/areas/medical-college-ulloor-kesavadasapuram-murinjapalam", "app/areas/medical-college-ulloor-kesavadasapuram-murinjapalam/page.tsx"],
+    ["/areas/vazhuthacaud-vellayambalam-sasthamangalam", "app/areas/vazhuthacaud-vellayambalam-sasthamangalam/page.tsx"],
+    ["/areas/peroorkada-marappalam-palayam-thampanoor", "app/areas/peroorkada-marappalam-palayam-thampanoor/page.tsx"],
+    ["/exams/upsc-kas-study-hall-trivandrum", "app/exams/upsc-kas-study-hall-trivandrum/page.tsx"],
+    ["/exams/neet-pg-kpsc-ca-reading-room", "app/exams/neet-pg-kpsc-ca-reading-room/page.tsx"],
+    ["/reviews", "app/reviews/page.tsx"],
+    ["/guides", "app/guides/page.tsx"],
+    ["/guides/public-libraries-vs-paid-reading-rooms-trivandrum", "app/guides/public-libraries-vs-paid-reading-rooms-trivandrum/page.tsx"],
+  ];
+
+  for (const [route, rel] of routeFiles) {
+    const src = read(rel);
+    const renderedTitle =
+      route === "/"
+        ? src.match(/default:\s*"([^"]+)"/)?.[1] ?? ""
+        : `${(src.match(/title:\s*[`"]([^`"]+)[`"]/)?.[1] ?? "").replace(/\$\{[^}]+\}/g, "4.9")} | Resilience`;
+    const desc = (src.match(/description:\s*\r?\n?\s*[`"]([^`"]+)[`"]/)?.[1] ?? "")
+      .replace(/\$\{liveReviews\.rating\}/g, "4.9")
+      .replace(/\$\{liveReviews\.reviewCount\}/g, "38");
+
+    assert.ok(
+      renderedTitle.length >= 20 && renderedTitle.length <= 60,
+      `${route} title length ${renderedTitle.length} out of bounds (20-60): "${renderedTitle}"`
+    );
+    assert.ok(
+      desc.length >= 120 && desc.length <= 160,
+      `${route} meta description length ${desc.length} out of bounds (120-160): "${desc}"`
+    );
+  }
+});
