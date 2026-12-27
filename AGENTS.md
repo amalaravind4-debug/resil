@@ -23,3 +23,6 @@
 2. **Never fabricate specs or reviews**: Only use verified pricing (`fetchBookMyCabinLivePlans()`), real timings, and public figures.
 3. **Never stuff GBP/Page titles with unrelated cities**: Ground all geographic framing in Thiruvananthapuram (`Kuravankonam`, `Kowdiar`, `Pattom`, `Plammoodu`, `Ambalamukku`, `Nanthankode`).
 4. **Visible-Review Schema Compliance**: Never add `AggregateRating` or `Review` JSON-LD to a route unless ratings/reviews visibly render on that same page.
+
+## Post-Deploy Indexing Rule (IndexNow)
+- Anytime public pages, SEO metadata, or `app/sitemap.ts` are published or updated and pushed to `origin/main`, confirm Vercel finishes deploying live (HTTP `200`) and immediately run `npm run seo:indexnow` (`scripts/ping-indexnow.mjs`) to ping Bing/IndexNow (`HTTP 200`/`202`). Use `npm run seo:indexnow:dry` for local dry-runs before deploying.
