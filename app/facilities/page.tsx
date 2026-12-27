@@ -14,6 +14,12 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/facilities",
   ogDescription:
     "Measured reading room specifications in Kuravankonam: 130 cabins, spine-support ergonomic chairs, spacious recline clearance, above-ground hall, 13h AC & RO water.",
+  ogImage: {
+    url: "/gallery/resilience-study-hall-aisle.jpg",
+    width: 1200,
+    height: 900,
+    alt: "Quiet aisle of 130 private wooden study cabins at Resilience Reading Room, Kuravankonam",
+  },
 });
 
 const FACILITY_SPEC_ROWS = [

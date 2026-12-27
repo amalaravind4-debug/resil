@@ -6,6 +6,8 @@ import FaqAccordion from "@/components/FaqAccordion";
 import { siteConfig, type FAQItem } from "@/lib/site-config";
 import { buildPageMetadata } from "@/lib/metadata";
 
+export const revalidate = 1800;
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Thiruvananthapuram Study Space Guides & FAQs",
   description:
@@ -13,6 +15,12 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/guides",
   ogDescription:
     "How to pick an ergonomic study chair, ideal cabin recline spacing, Thiruvananthapuram commute routes, Student Partnership Programme, and bilingual Malayalam & English FAQs.",
+  ogImage: {
+    url: "/gallery/resilience-cabin-storage-locker.jpg",
+    width: 1200,
+    height: 900,
+    alt: "Lockable dual-shelf wooden study locker inside Resilience Reading Room, Kuravankonam",
+  },
 });
 
 const DESIGN_PRINCIPLES = [
@@ -130,7 +138,7 @@ const BILINGUAL_MALAYALAM_FAQS: FAQItem[] = [
     question:
       "കുറവൻകോണം റെസിലിയൻസ് റീഡിംഗ് റൂമിലെ ഫീസും പ്ലാനുകളും എന്താണ്? (Monthly fees & passes)",
     answer:
-      "BookMyCabin-മായി ലൈവ് ആയി സിങ്ക് ചെയ്തിരിക്കുന്ന നിരക്കുകൾ: 4-Hour Daily Pass ₹800/മാസം (₹250 ഡെപ്പോസിറ്റ്), Monthly Temporary Pass ₹1,200/മാസം (₹250 ഡെപ്പോസിറ്റ്), Dedicated Monthly Cabin ₹1,800/മാസം (₹500 ഡെപ്പോസിറ്റ്), Super Saver Quarterly ₹4,800 (3 മാസത്തേക്ക് / മാസം ₹1,600, ₹500 ഡെപ്പോസിറ്റ്). കൂടാതെ Konica Minolta bizhub 195-ൽ ₹0.85/പേജ് മുതൽ സെൽഫ് പ്രിന്റിംഗും ലഭ്യമാണ്.",
+      "BookMyCabin-മായി ലൈവ് ആയി സിങ്ക് ചെയ്തിരിക്കുന്ന നിരക്കുകൾ: 4-Hour Daily Pass ₹800/മാസം (₹250 ഡെപ്പോസിറ്റ്), Monthly Temporary Pass ₹1,200/മാസം (ഡെപ്പോസിറ്റ് ഇല്ല, ₹250 അഡ്മിഷൻ ഫീസ്), Dedicated Monthly Cabin ₹1,800/മാസം (₹500 ഡെപ്പോസിറ്റ്), Super Saver Quarterly ₹4,800 (3 മാസത്തേക്ക് / മാസം ₹1,600, ₹500 ഡെപ്പോസിറ്റ്). കൂടാതെ Konica Minolta bizhub 195-ൽ ₹0.85/പേജ് മുതൽ സെൽഫ് പ്രിന്റിംഗും ലഭ്യമാണ്.",
   },
   {
     question:

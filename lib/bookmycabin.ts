@@ -12,6 +12,7 @@ export interface BookMyCabinScheme {
   hours: number;
   price: number;
   deposit: number;
+  admission_fee?: number | null;
   validity_days: number | null;
   note?: string;
   active: boolean;
@@ -70,8 +71,14 @@ export function mapSchemeToPlan(
 ): PricingPlan {
   const name = normalizeSchemeName(scheme.name);
   const deposit = Math.round(scheme.deposit || 0);
-  const depositText =
-    deposit > 0 ? `₹${deposit.toLocaleString("en-IN")} deposit` : "No deposit";
+  const admissionFee = Math.round(scheme.admission_fee || 0);
+  const feeParts: string[] = [
+    deposit > 0 ? `₹${deposit.toLocaleString("en-IN")} deposit` : "No deposit",
+  ];
+  if (admissionFee > 0) {
+    feeParts.push(`₹${admissionFee.toLocaleString("en-IN")} admission fee`);
+  }
+  const depositText = feeParts.join(" · ");
 
   if (scheme.kind === "long_term" && (scheme.duration_months ?? 0) > 1) {
     const months = scheme.duration_months!;

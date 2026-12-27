@@ -172,6 +172,32 @@ test("Privacy Policy is linked from both site footers and IndexNow verification 
   assert.ok(pingScript.includes("https://api.indexnow.org/indexnow"), "IndexNow endpoint missing");
 });
 
+test("Security headers, manifest, security.txt, 512px schema logo, self-study library keyword, and temporary pass admission fee are locked in", () => {
+  const nextCfg = read("next.config.ts");
+  for (const h of [
+    "X-Content-Type-Options",
+    "X-Frame-Options",
+    "Referrer-Policy",
+    "Permissions-Policy",
+    "includeSubDomains; preload",
+  ]) {
+    assert.ok(nextCfg.includes(h), `Missing security header ${h} in next.config.ts`);
+  }
+  assert.ok(read("app/manifest.ts").includes("icon-512.png"));
+  assert.ok(read("public/.well-known/security.txt").includes("resiliencereadingroom@gmail.com"));
+  const schema = read("lib/schema.ts");
+  assert.ok(schema.includes("icon-512.png"), "Organization logo should use 512x512 icon-512.png");
+  assert.ok(schema.includes("dateModified"), "WebPage schema should emit dateModified");
+  assert.match(schema, /self-study library/i);
+  assert.match(read("app/layout.tsx"), /llms\.txt/);
+  assert.match(read("lib/site-config.ts"), /No deposit · ₹250 admission fee/);
+  assert.match(read("app/plans-and-pricing/page.tsx"), /no deposit, ₹250 admission fee/i);
+  assert.match(read("app/guides/page.tsx"), /ഡെപ്പോസിറ്റ് ഇല്ല, ₹250 അഡ്മിഷൻ ഫീസ്/);
+  assert.match(read("app/guides/public-libraries-vs-paid-reading-rooms-trivandrum/page.tsx"), /self-study library/i);
+  assert.match(read("app/kuravankonam-study-cabins/page.tsx"), /resilience-exterior-signboard\.jpg/);
+  assert.match(read("app/guides/page.tsx"), /resilience-cabin-storage-locker\.jpg/);
+});
+
 test("All 16 indexable routes stay strictly within Bing/Google title (<=60c) and meta description (120-160c) limits", () => {
   const routeFiles = [
     ["/", "app/layout.tsx"],

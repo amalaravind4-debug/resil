@@ -6,6 +6,8 @@ import FaqAccordion from "@/components/FaqAccordion";
 import { siteConfig, type FAQItem } from "@/lib/site-config";
 import { buildPageMetadata } from "@/lib/metadata";
 
+export const revalidate = 1800;
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Peroorkada, Palayam & Thampanoor Reading Room",
   description:

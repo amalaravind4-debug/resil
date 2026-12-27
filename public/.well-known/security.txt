@@ -1,0 +1,5 @@
+Contact: mailto:resiliencereadingroom@gmail.com
+Expires: 2027-12-27T00:00:00.000Z
+Preferred-Languages: en, ml
+Canonical: https://resiliencereadingroom.in/.well-known/security.txt
+Policy: https://resiliencereadingroom.in/privacy-policy

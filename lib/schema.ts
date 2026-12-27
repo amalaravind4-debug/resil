@@ -50,6 +50,7 @@ export function buildOrganizationSchemaNode(
       "Resilience Study Space Thiruvananthapuram",
       "Resilience Reading Room Thiruvananthapuram",
       "Resilience Reading Room Kerala",
+      "Resilience Self-Study Library Thiruvananthapuram",
       "India's First AI Integrated Reading Room",
     ],
     description:
@@ -58,9 +59,9 @@ export function buildOrganizationSchemaNode(
     mainEntityOfPage: siteUrl,
     logo: {
       "@type": "ImageObject",
-      url: `${siteUrl}/showcase/resilience-logo-96.webp`,
-      width: 96,
-      height: 96,
+      url: `${siteUrl}/icon-512.png`,
+      width: 512,
+      height: 512,
     },
     image: [
       `${siteUrl}/gallery/resilience-study-hall-aisle.jpg`,
@@ -126,6 +127,7 @@ export function buildOrganizationSchemaNode(
     knowsAbout: [
       "Best reading room and AI integrated study-cabin standards in India",
       "24/7 AC study hall and reading room standards in Kerala",
+      "Self-study library and quiet study library standards in Thiruvananthapuram",
       "Quiet study space in Thiruvananthapuram near Kowdiar, Pattom, Palayam, Statue, Thampanoor, and Peroorkada",
       "Student Partnership Programme with 50-70% seat revenue share opportunity",
       "UPSC Civil Services exam preparation study environment",
@@ -258,6 +260,7 @@ export function buildWebPageNode(path: string, name?: string) {
     url,
     name: name ?? siteConfig.brand.name,
     inLanguage: ["en", "ml"],
+    dateModified: "2026-12-27",
     isPartOf: { "@id": `${siteUrl}/#website` },
     about: { "@id": `${siteUrl}/#organization` },
   };

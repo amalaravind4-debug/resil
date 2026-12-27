@@ -138,7 +138,7 @@ async function fetchGoogleReviewsLiveUncached(): Promise<GoogleReviewsLivePayloa
             "X-Goog-FieldMask": "id,rating,userRatingCount,reviews,googleMapsUri",
           },
           next: { revalidate: 3600 },
-          signal: AbortSignal.timeout(5000),
+          signal: AbortSignal.timeout(2000),
         }
       );
 
@@ -164,7 +164,7 @@ async function fetchGoogleReviewsLiveUncached(): Promise<GoogleReviewsLivePayloa
             maxResultCount: 1,
           }),
           next: { revalidate: 3600 },
-          signal: AbortSignal.timeout(5000),
+          signal: AbortSignal.timeout(2000),
         }
       );
 

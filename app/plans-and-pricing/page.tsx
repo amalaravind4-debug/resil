@@ -31,7 +31,7 @@ export default async function PlansAndPricingPage() {
       ]}
       eyebrow="BookMyCabin Live Tariffs · PIN 695003"
       title="Membership plans, shifts & self-print rates"
-      directAnswer="Resilience Reading Room in Kuravankonam, Kowdiar offers four membership options synced automatically with BookMyCabin: a 4-Hour Daily Pass at ₹800/month (₹250 deposit), a full-day Monthly Temporary Pass at ₹1,200/month (₹250 deposit), a dedicated private Monthly Seat at ₹1,800/month (₹500 deposit), and the Super Saver quarterly cabin plan at ₹4,800 for 3 months (₹1,600/month)."
+      directAnswer="Resilience Reading Room in Kuravankonam, Kowdiar offers four membership options synced automatically with BookMyCabin: a 4-Hour Daily Pass at ₹800/month (₹250 deposit), a full-day Monthly Temporary Pass at ₹1,200/month (no deposit, ₹250 admission fee), a dedicated private Monthly Seat at ₹1,800/month (₹500 deposit), and the Super Saver quarterly cabin plan at ₹4,800 for 3 months (₹1,600/month)."
       plans={livePlansData.plans}
       faqs={planFaqs}
     >

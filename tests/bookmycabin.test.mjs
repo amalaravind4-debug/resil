@@ -193,3 +193,29 @@ test("parseBookMyCabinPayload falls back cleanly when schemes and seats are empt
   assert.equal(payload.seatSummary, undefined);
   assert.equal(payload.seatLayout, undefined);
 });
+
+test("mapSchemeToPlan surfaces admission_fee when deposit is 0", () => {
+  const plan = mapSchemeToPlan(
+    {
+      id: "temp-adm",
+      kind: "hourly",
+      scheme_type: "monthly_duration",
+      billing_cycle: "monthly",
+      duration_months: 1,
+      effective_monthly_price: null,
+      name: "Monthly temperory pass",
+      hours: 24,
+      price: 1200,
+      deposit: 0,
+      admission_fee: 250,
+      validity_days: null,
+      active: true,
+      public_listing_enabled: true,
+      seating: "owner",
+    },
+    1800
+  );
+
+  assert.equal(plan.deposit, 0);
+  assert.equal(plan.billing, "24h full-day · No deposit · ₹250 admission fee");
+});

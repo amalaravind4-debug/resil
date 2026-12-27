@@ -14,6 +14,12 @@ interface BuildPageMetadataInput {
   path: string;
   ogTitle?: string;
   ogDescription?: string;
+  ogImage?: {
+    url: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
 }
 
 export function buildPageMetadata({
@@ -22,10 +28,12 @@ export function buildPageMetadata({
   path,
   ogTitle,
   ogDescription,
+  ogImage,
 }: BuildPageMetadataInput): Metadata {
   const canonicalUrl = `${siteConfig.urls.siteUrl}${path}`;
   const resolvedOgTitle = ogTitle ?? `${title} | ${siteConfig.brand.name}`;
   const resolvedOgDesc = ogDescription ?? description;
+  const resolvedImage = ogImage ?? DEFAULT_OG_IMAGE;
 
   return {
     title,
@@ -40,13 +48,13 @@ export function buildPageMetadata({
       url: canonicalUrl,
       title: resolvedOgTitle,
       description: resolvedOgDesc,
-      images: [DEFAULT_OG_IMAGE],
+      images: [resolvedImage],
     },
     twitter: {
       card: "summary_large_image",
       title: resolvedOgTitle,
       description: resolvedOgDesc,
-      images: [DEFAULT_OG_IMAGE.url],
+      images: [resolvedImage.url],
     },
   };
 }

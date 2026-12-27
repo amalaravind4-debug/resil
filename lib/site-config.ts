@@ -260,8 +260,8 @@ export const siteConfig = {
       badge: "Full Day Flexible",
       price: 1200,
       cycle: "/mo",
-      billing: "24h full-day · ₹250 deposit",
-      deposit: 250,
+      billing: "24h full-day · No deposit · ₹250 admission fee",
+      deposit: 0,
       highlight: "Full-day entry · Flexible desk",
       ctaText: "View on BookMyCabin",
     },
@@ -364,7 +364,7 @@ export const siteConfig = {
     {
       question: "What plans and prices are available?",
       answer:
-        "Synced live with BookMyCabin: 4-Hour Daily Pass (₹800/mo, ₹250 deposit), Monthly Temporary Pass (₹1,200/mo, ₹250 deposit), Monthly Seat (₹1,800/mo, ₹500 deposit), and Super Saver Quarterly (₹4,800 for 3 months / ₹1,600 per mo, ₹500 deposit).",
+        "Synced live with BookMyCabin: 4-Hour Daily Pass (₹800/mo, ₹250 deposit), Monthly Temporary Pass (₹1,200/mo, no deposit · ₹250 admission fee), Monthly Seat (₹1,800/mo, ₹500 deposit), and Super Saver Quarterly (₹4,800 for 3 months / ₹1,600 per mo, ₹500 deposit).",
     },
     {
       question: "How far is Resilience Reading Room from Kuravankonam Junction and Kowdiar?",

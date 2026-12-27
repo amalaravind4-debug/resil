@@ -38,6 +38,8 @@ export const metadata: Metadata = {
     "best reading room in Kuravankonam",
     "India's first AI integrated reading room",
     "reading room Kuravankonam Kowdiar",
+    "self-study library Thiruvananthapuram",
+    "study library near me Trivandrum",
     "24/7 AC study hall Thiruvananthapuram",
     "private study cabins Trivandrum",
     "reading room near Pattom Plammoodu Ambalamukku",
@@ -61,6 +63,12 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: siteConfig.urls.siteUrl,
+    types: {
+      "text/plain": [
+        { url: `${siteConfig.urls.siteUrl}/llms.txt`, title: "LLMs.txt — Resilience Reading Room" },
+        { url: `${siteConfig.urls.siteUrl}/llms-full.txt`, title: "Full AI Reference — Resilience Reading Room" },
+      ],
+    },
   },
   other: {
     "msvalidate.01": "1C48A12AE668CB83AA4E2A9AA3135B6B",
