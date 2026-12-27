@@ -63,6 +63,7 @@ export const metadata: Metadata = {
     canonical: siteConfig.urls.siteUrl,
   },
   other: {
+    "msvalidate.01": "1C48A12AE668CB83AA4E2A9AA3135B6B",
     "geo.region": "IN-KL",
     "geo.placename": "Kuravankonam, Kowdiar, Thiruvananthapuram",
     "geo.position": "8.525861;76.954972",
