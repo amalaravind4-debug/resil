@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
 import { DEFAULT_OG_IMAGE } from "@/lib/metadata";
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Resilience",
   },
   description:
-    "India's first AI integrated reading room in Kuravankonam, Kowdiar, Thiruvananthapuram. 130 24/7 AC cabins, ₹0.85/pg QR print & live booking from ₹800/mo.",
+    "India's first AI integrated reading room in Kuravankonam, Trivandrum (Thiruvananthapuram). 130 24/7 AC cabins, ₹0.85/pg QR print & booking from ₹800/mo.",
   keywords: [
     "Resilience Reading Room",
     "best reading room in India",
@@ -108,6 +109,7 @@ export default function RootLayout({
     <html lang="en" className={manrope.variable}>
       <body className="font-sans bg-[#161513] text-[#efe9de] antialiased selection:bg-[#72be59]/25 selection:text-[#efe9de]">
         {children}
+        <Analytics />
       </body>
     </html>
   );

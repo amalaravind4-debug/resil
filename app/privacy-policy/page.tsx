@@ -18,7 +18,7 @@ export const metadata: Metadata = buildPageMetadata({
     "How Resilience Reading Room in Kuravankonam, Thiruvananthapuram handles member onboarding data, CCTV footage, QR self-print files, payments, and website logs.",
 });
 
-const EFFECTIVE_DATE = "December 27, 2026";
+const EFFECTIVE_DATE = "December 28, 2026";
 
 const SUMMARY_PILLARS = [
   {
@@ -87,7 +87,7 @@ const POLICY_SECTIONS = [
     heading: "Website Cookies, Hosting Logs & Live Public Feeds",
     paragraphs: [
       "This website (https://resiliencereadingroom.in) does not place third-party advertising cookies, behavioral retargeting pixels, or cross-site ad trackers on your browser.",
-      "Standard server access logs (such as IP address, requested path, browser user agent, and timestamp) are automatically processed by our hosting provider (Vercel) to maintain site uptime, speed, and abuse protection. Our server routes also fetch public seat availability from BookMyCabin and public Google review counts without profiling individual visitors.",
+      "We use cookieless Vercel Web Analytics to count aggregate pageviews and understand basic site traffic without storing cookies or personally identifying visitors. Standard server access logs (such as IP address, requested path, browser user agent, and timestamp) are also automatically processed by our hosting provider (Vercel) to maintain site uptime, speed, and abuse protection. Our server routes fetch public seat availability from BookMyCabin and public Google review counts without profiling individual visitors.",
     ],
   },
   {

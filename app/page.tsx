@@ -25,7 +25,7 @@ export default async function Page() {
     pagePath: "/",
     pageTitle: "Reading Room in Trivandrum | Resilience Kuravankonam",
     pageDescription:
-      "India's first AI integrated reading room in Kuravankonam, Kowdiar, Thiruvananthapuram. 130 24/7 AC cabins, ₹0.85/pg QR print & live booking from ₹800/mo.",
+      "India's first AI integrated reading room in Kuravankonam, Trivandrum (Thiruvananthapuram). 130 24/7 AC cabins, ₹0.85/pg QR print & booking from ₹800/mo.",
     breadcrumbs: [{ name: "Home", path: "/" }],
     faqs: siteConfig.faqs,
   });

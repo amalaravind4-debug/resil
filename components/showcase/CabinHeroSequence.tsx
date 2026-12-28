@@ -220,10 +220,10 @@ export default function CabinHeroSequence({
                 Kuravankonam, Kowdiar · 130 cabins
               </p>
               <h1 className="text-[32px] sm:text-[46px] lg:text-[56px] font-normal tracking-[-0.03em] leading-[1.04] text-[#1f1b16]">
-                Private study cabins built for calm focus
+                Quiet reading room &amp; study cabins in Trivandrum
               </h1>
               <p className="text-[14px] sm:text-[16px] leading-[1.55] text-[#564e44] max-w-[29rem]">
-                130 wooden study cabins on a quiet upper floor in Kuravankonam. Open 24/7 with 13-hour AC and live booking from ₹800/mo.
+                A calm 24/7 reading room in Trivandrum with 130 wooden cabins on an upper floor in Kuravankonam, 13-hour AC, and live booking from ₹800/mo.
               </p>
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                 <a

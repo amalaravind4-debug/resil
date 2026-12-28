@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 const BASE = process.env.BASE_URL || "http://localhost:3000";
 
 const HTML_ROUTES = [
-  ["/", /Private study cabins built for calm focus/],
+  ["/", /Quiet reading room (&amp;|&) study cabins in Trivandrum/],
   ["/best-reading-room-thiruvananthapuram", /7-point reading room/],
   ["/student-partnership-programme", /Student Partnership Programme/i],
   ["/areas/medical-college-ulloor-kesavadasapuram-murinjapalam", /Medical College/i],
