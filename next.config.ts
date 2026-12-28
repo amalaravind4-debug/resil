@@ -39,6 +39,11 @@ const nextConfig: NextConfig = {
         key: "Strict-Transport-Security",
         value: "max-age=63072000; includeSubDomains; preload",
       },
+      {
+        key: "Link",
+        value:
+          '</llms.txt>; rel="alternate"; type="text/markdown", </llms-full.txt>; rel="alternate"; type="text/markdown"',
+      },
     ];
     return [
       { source: "/:path*", headers: securityHeaders },

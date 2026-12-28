@@ -77,6 +77,7 @@ export default async function GeoPageShell({
     reviews: includeAggregateRating ? reviews : undefined,
     pagePath: currentPath,
     pageTitle: title,
+    pageDescription: directAnswer,
     breadcrumbs,
     faqs,
   });

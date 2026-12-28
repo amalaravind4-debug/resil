@@ -250,7 +250,11 @@ export function buildFaqSchema(faqs: FAQItem[]) {
   };
 }
 
-export function buildWebPageNode(path: string, name?: string) {
+export function buildWebPageNode(
+  path: string,
+  name?: string,
+  description?: string
+) {
   const { siteUrl } = siteConfig.urls;
   const normalizedPath = path === "/" ? "" : path;
   const url = `${siteUrl}${normalizedPath}`;
@@ -259,8 +263,15 @@ export function buildWebPageNode(path: string, name?: string) {
     "@id": `${url}#webpage`,
     url,
     name: name ?? siteConfig.brand.name,
+    description:
+      description ??
+      "Resilience Reading Room — 24/7 AC reading room and self-study library on Market Road, Kuravankonam, Kowdiar, Thiruvananthapuram.",
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${siteUrl}/images/og-resilience.jpg`,
+    },
     inLanguage: ["en", "ml"],
-    dateModified: "2026-12-27",
+    dateModified: "2026-12-28",
     isPartOf: { "@id": `${siteUrl}/#website` },
     about: { "@id": `${siteUrl}/#organization` },
   };
@@ -274,6 +285,7 @@ export function buildPageGraph({
   seatSummary,
   pagePath = "/",
   pageTitle,
+  pageDescription,
   breadcrumbs,
   faqs,
 }: {
@@ -284,6 +296,7 @@ export function buildPageGraph({
   seatSummary?: BookMyCabinSeatSummary;
   pagePath?: string;
   pageTitle?: string;
+  pageDescription?: string;
   breadcrumbs?: BreadcrumbItem[];
   faqs?: FAQItem[];
 }) {
@@ -296,7 +309,7 @@ export function buildPageGraph({
       seatSummary
     ),
     buildWebsiteNode(),
-    buildWebPageNode(pagePath, pageTitle),
+    buildWebPageNode(pagePath, pageTitle, pageDescription),
   ];
 
   if (breadcrumbs && breadcrumbs.length > 0) {

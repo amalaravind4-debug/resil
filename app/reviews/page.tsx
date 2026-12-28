@@ -1,12 +1,55 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, CheckCircle2, RefreshCw, Star } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, CheckCircle2, RefreshCw, Star } from "lucide-react";
 import GeoPageShell from "@/components/GeoPageShell";
-import { siteConfig } from "@/lib/site-config";
+import FaqAccordion from "@/components/FaqAccordion";
+import { siteConfig, type FAQItem } from "@/lib/site-config";
 import { fetchBookMyCabinLivePlans } from "@/lib/bookmycabin";
 import { fetchGoogleReviewsLive } from "@/lib/google-reviews";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const revalidate = 1800;
+
+const RETENTION_HIGHLIGHTS = [
+  {
+    title: "Calm 130-Cabin Floor",
+    detail:
+      "Capped within our 50–150 seat distraction-free standard on an above-ground floor so aisles stay quiet even during peak UPSC, KAS, and NEET-PG exam months.",
+  },
+  {
+    title: "24/7 Access & 13h Split AC",
+    detail:
+      "Steady cooling from 8:30 AM to 9:30 PM paired with silent inverter backup lets night owls and early-morning aspirants keep unbroken routines year-round.",
+  },
+  {
+    title: "On-Site QR Print & Lockers",
+    detail:
+      "Lockable dual-shelf wooden cabinets keep reference books at your desk while the Konica Minolta bizhub 195 self-print station handles PDFs from ₹0.85/page.",
+  },
+  {
+    title: "Transparent Live Booking",
+    detail:
+      "Members pick their exact cabin number on BookMyCabin with real-time vacancy visibility, clear tariffs from ₹800/mo, and our Student Partnership Programme.",
+  },
+];
+
+const REVIEW_FAQS: FAQItem[] = [
+  {
+    question: "Where do Resilience Reading Room reviews come from?",
+    answer:
+      "All ratings and member reviews shown on this page reflect public Google Maps reviews left by students and aspirants studying at our Market Road, Kuravankonam, Thiruvananthapuram branch.",
+  },
+  {
+    question: "Can I visit the Kuravankonam study hall in person before booking?",
+    answer:
+      "Yes. Drop by TC 24/1816-4, Market Road, Kuravankonam (~320m from Kuravankonam Junction) or message +91 82812 08267 on WhatsApp to inspect the cabins, ergonomic chairs, discussion room, and dining space before reserving a seat.",
+  },
+  {
+    question: "What if all 130 dedicated cabins are currently full?",
+    answer:
+      "You can join the live online waitlist directly on BookMyCabin (bookmycabin.in/rooms/resilience-reading-room-kuravankonam) or start with a 4-Hour Daily Pass (₹800/mo) or Monthly Temporary Pass (₹1,200/mo, no deposit, ₹250 admission fee).",
+  },
+];
 
 export async function generateMetadata(): Promise<Metadata> {
   const liveReviews = await fetchGoogleReviewsLive();
@@ -40,6 +83,7 @@ export default async function ReviewsPage() {
       title={`Rated ${liveReviews.rating} out of 5 across ${liveReviews.reviewCount} Google reviews`}
       directAnswer={`Resilience Reading Room in Kuravankonam, Kowdiar maintains a ${liveReviews.rating}/5.0 average Google rating across ${liveReviews.reviewCount} public member reviews. Students highlight distraction-free silence across our compact 130-cabin layout, steady 13-hour air conditioning (8:30 AM – 9:30 PM), exhaust-ventilated washrooms, and personal desk sockets.`}
       plans={live.plans}
+      faqs={REVIEW_FAQS}
       includeAggregateRating={true}
       reviewStats={reviewStats}
       reviews={liveReviews.reviews}
@@ -158,6 +202,48 @@ export default async function ReviewsPage() {
           </div>
         </section>
       )}
+
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div className="space-y-1">
+            <h2 className="text-lg font-semibold text-white/95">
+              Why Aspirants Stay Across Full Exam Cycles
+            </h2>
+            <p className="text-xs sm:text-sm text-[#8f877b]">
+              Recurring themes across member reviews from Kuravankonam, Kowdiar, Pattom, and Medical College students.
+            </p>
+          </div>
+          <Link
+            href="/facilities"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#72be59] hover:text-[#8fd178]"
+          >
+            <span>Inspect cabin specs</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {RETENTION_HIGHLIGHTS.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-xl border border-[#efe9de]/[0.08] bg-[#1c1a18] p-5 space-y-1.5"
+            >
+              <h3 className="text-sm font-semibold text-[#72be59]">
+                {item.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#b4ac9f] leading-relaxed">
+                {item.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-semibold text-white/95">
+          Reviews &amp; Branch Visit FAQs
+        </h2>
+        <FaqAccordion items={REVIEW_FAQS} />
+      </section>
     </GeoPageShell>
   );
 }

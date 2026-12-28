@@ -196,6 +196,11 @@ test("Security headers, manifest, security.txt, 512px schema logo, self-study li
   assert.match(read("app/guides/public-libraries-vs-paid-reading-rooms-trivandrum/page.tsx"), /self-study library/i);
   assert.match(read("app/kuravankonam-study-cabins/page.tsx"), /resilience-exterior-signboard\.jpg/);
   assert.match(read("app/guides/page.tsx"), /resilience-cabin-storage-locker\.jpg/);
+  assert.ok(nextCfg.includes('rel="alternate"; type="text/markdown"'), "Missing Link Markdown header in next.config.ts");
+  const aiCatalog = JSON.parse(read("public/.well-known/ai-catalog.json"));
+  assert.equal(aiCatalog.homepage, "https://resiliencereadingroom.in");
+  assert.ok(schema.includes("primaryImageOfPage"), "WebPage schema should emit primaryImageOfPage");
+  assert.match(read("app/reviews/page.tsx"), /FaqAccordion/);
 });
 
 test("All 16 indexable routes stay strictly within Bing/Google title (<=60c) and meta description (120-160c) limits", () => {

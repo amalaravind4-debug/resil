@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "name": "Resilience Reading Room",
+  "description": "India's first AI integrated reading room and 24/7 AC self-study library at TC 24/1816-4, Market Road, Kuravankonam, Kowdiar P.O., Thiruvananthapuram, Kerala 695003.",
+  "homepage": "https://resiliencereadingroom.in",
+  "contact": {
+    "phone": "+918281208267",
+    "email": "resiliencereadingroom@gmail.com"
+  },
+  "location": {
+    "address": "TC 24/1816-4, Market Road, Kuravankonam, Kowdiar P.O., Thiruvananthapuram, Kerala 695003",
+    "latitude": 8.525861,
+    "longitude": 76.954972
+  },
+  "resources": [
+    {
+      "name": "llms-summary",
+      "url": "https://resiliencereadingroom.in/llms.txt",
+      "media_type": "text/markdown",
+      "description": "Concise verified entity profile, plans, and core pages."
+    },
+    {
+      "name": "llms-full",
+      "url": "https://resiliencereadingroom.in/llms-full.txt",
+      "media_type": "text/markdown",
+      "description": "Complete structured knowledge reference, FAQs, and catchment corridors."
+    },
+    {
+      "name": "live-plans-and-seats",
+      "url": "https://resiliencereadingroom.in/api/plans",
+      "media_type": "application/json",
+      "description": "Public live BookMyCabin-synced membership plans and 130-cabin availability summary."
+    },
+    {
+      "name": "public-reviews",
+      "url": "https://resiliencereadingroom.in/api/reviews",
+      "media_type": "application/json",
+      "description": "Public Google rating summary and verified student review highlights."
+    },
+    {
+      "name": "sitemap",
+      "url": "https://resiliencereadingroom.in/sitemap.xml",
+      "media_type": "application/xml",
+      "description": "Canonical indexable URLs and gallery images."
+    }
+  ],
+  "actions": [
+    {
+      "name": "reserve-cabin",
+      "url": "https://bookmycabin.in/rooms/resilience-reading-room-kuravankonam",
+      "description": "Inspect live 130-cabin floor plan and book a study seat on BookMyCabin."
+    }
+  ]
+}
