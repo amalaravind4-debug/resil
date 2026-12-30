@@ -226,7 +226,7 @@ export default async function BestReadingRoomTrivandrumPage() {
               </div>
               <p className="font-mono text-lg font-semibold text-[#72be59] shrink-0 tabular-nums">
                 ₹{plan.price.toLocaleString("en-IN")}
-                <span className="text-xs text-white/50 font-normal">{plan.cycle}</span>
+                <span className="text-xs text-white/50 font-normal">/{plan.cycle}</span>
               </p>
             </div>
           ))}

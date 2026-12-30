@@ -14,7 +14,7 @@ export async function GET() {
   const planLines = live.plans
     .map(
       (p) =>
-        `- **${p.name}**: ₹${p.price.toLocaleString("en-IN")}${p.cycle} (${p.billing}) — ${p.highlight}`
+        `- **${p.name}**: ₹${p.price.toLocaleString("en-IN")}/${p.cycle} (${p.billing}) — ${p.highlight}`
     )
     .join("\n");
 

@@ -274,7 +274,7 @@ export default async function StudentPartnershipProgrammePage() {
               <p className="font-mono text-lg font-semibold text-[#72be59] shrink-0 tabular-nums">
                 ₹{plan.price.toLocaleString("en-IN")}
                 <span className="text-xs text-[#8f877b] font-normal">
-                  {plan.cycle}
+                  /{plan.cycle}
                 </span>
               </p>
             </div>

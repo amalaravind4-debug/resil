@@ -239,7 +239,7 @@ export default async function MedicalCollegeUlloorCorridorPage() {
                   <td className="px-4 py-3.5 font-mono font-semibold text-[#72be59] tabular-nums whitespace-nowrap">
                     ₹{plan.price.toLocaleString("en-IN")}
                     <span className="text-xs font-normal text-[#8f877b]">
-                      {plan.cycle}
+                      /{plan.cycle}
                     </span>
                   </td>
                   <td className="px-4 py-3.5">{plan.billing}</td>

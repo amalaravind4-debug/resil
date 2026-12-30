@@ -201,6 +201,8 @@ test("Security headers, manifest, security.txt, 512px schema logo, self-study li
   assert.equal(aiCatalog.homepage, "https://resiliencereadingroom.in");
   assert.ok(schema.includes("primaryImageOfPage"), "WebPage schema should emit primaryImageOfPage");
   assert.match(read("app/reviews/page.tsx"), /FaqAccordion/);
+  assert.doesNotMatch(read("lib/bookmycabin.ts"), /"\/mo"/, 'Avoid "/mo" JS literal that Googlebot probes as 404');
+  assert.doesNotMatch(read("lib/site-config.ts"), /"\/mo"/, 'Avoid "/mo" JS literal that Googlebot probes as 404');
 });
 
 test("All 16 indexable routes stay strictly within Bing/Google title (<=60c) and meta description (120-160c) limits", () => {

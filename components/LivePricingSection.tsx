@@ -109,7 +109,7 @@ export default function LivePricingSection({
                 <span className="text-2xl sm:text-3xl font-semibold text-white tabular-nums">
                   ₹{plan.price.toLocaleString("en-IN")}
                 </span>
-                <span className="text-xs text-white/50">{plan.cycle}</span>
+                <span className="text-xs text-white/50">/{plan.cycle}</span>
               </div>
               <p className="mt-1 text-[11px] font-mono text-white/50">
                 {plan.billing}

@@ -334,7 +334,7 @@ export default function ZonesAndPlansBand({
                   <span className="text-2xl font-medium text-[#efe9de]">
                     ₹{plan.price.toLocaleString("en-IN")}
                   </span>
-                  <span className="text-xs text-[#8f877b]">{plan.cycle}</span>
+                  <span className="text-xs text-[#8f877b]">/{plan.cycle}</span>
                 </div>
 
                 <div className="md:col-span-4 lg:col-span-3 flex md:justify-end">

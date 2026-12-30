@@ -14,7 +14,7 @@ export async function GET() {
   const planDetails = live.plans
     .map(
       (p) =>
-        `### ${p.name}\n- Price: ₹${p.price.toLocaleString("en-IN")}${p.cycle}\n- Billing & Deposit: ${p.billing}\n- Inclusions: ${p.highlight}\n- Book / Inquire: ${siteConfig.urls.bookMyCabin.branchUrl}`
+        `### ${p.name}\n- Price: ₹${p.price.toLocaleString("en-IN")}/${p.cycle}\n- Billing & Deposit: ${p.billing}\n- Inclusions: ${p.highlight}\n- Book / Inquire: ${siteConfig.urls.bookMyCabin.branchUrl}`
     )
     .join("\n\n");
 
